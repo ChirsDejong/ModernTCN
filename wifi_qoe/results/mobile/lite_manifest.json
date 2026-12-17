@@ -1,0 +1,82 @@
+{
+  "file": "hilog.ms",
+  "sha256": "24673678f42c30b0dc50cd30099242beb90a2e39a345cb8d69e5ef750c02d446",
+  "bytes": 89624,
+  "source": "hilog.pt",
+  "source_sha256": "5fee9a763232706f2bccbef9e5ea9556c9cc76ceb901dc02530d2a35a2c38381",
+  "input": {
+    "name": "history",
+    "dtype": "float32",
+    "shape": [
+      1,
+      15,
+      15
+    ],
+    "fields": [
+      "ul_delay",
+      "rx",
+      "tx",
+      "rx_pps",
+      "tx_pps",
+      "tx_fail",
+      "has_delta",
+      "rx_drop",
+      "rtt",
+      "app_rtt",
+      "has_rtt",
+      "scan",
+      "wpa",
+      "disconnect",
+      "poll_age"
+    ],
+    "order": "batch,time_oldest_first,feature",
+    "step_seconds": 1,
+    "padding": "finite only: replace JSON null with the corresponding column mean",
+    "means": [
+      2.363245725631714,
+      11.469998359680176,
+      8.76666259765625,
+      5.193703651428223,
+      4.160706043243408,
+      0.010936209931969643,
+      0.9599350094795227,
+      1.3861134052276611,
+      3.952650547027588,
+      3.8612864017486572,
+      0.8719545006752014,
+      0.149431511759758,
+      0.03221439942717552,
+      0.0008121277205646038,
+      0.029778016731142998
+    ]
+  },
+  "output": {
+    "name": "risk",
+    "dtype": "float32",
+    "shape": [
+      1,
+      2
+    ],
+    "horizons_seconds": [
+      0,
+      3
+    ],
+    "compare": ">=",
+    "thresholds": [
+      0.6,
+      0.52
+    ]
+  },
+  "verification": {
+    "devices": 11,
+    "windows": 21336,
+    "cold_start_windows": 268,
+    "max_absolute_error": [
+      2.4437904357910156e-06,
+      2.1457672119140625e-06
+    ],
+    "decision_mismatches": 0
+  },
+  "runtime": "MindSpore Lite 2.6.0, Linux x64 CPU",
+  "optimize": "none"
+}

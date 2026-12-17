@@ -1,0 +1,1281 @@
+12-14 20:32:53.000 tick
+12-14 20:32:53.580 tick
+12-14 20:32:53.943 AdaBoostPredict# Ada,index:2,rssi:-63,chload:184,uldelay:1,rtt:49
+12-14 20:32:53.952 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:184,uldelay:1,rtt:33
+12-14 20:32:54.013 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:184,snr:24,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:10,rxBytes:1049047321,txBytes:631259878,rxPackets:982715,txPackets:663552,txFailed:2
+12-14 20:32:54.014 AIWifiInfo:txRate:1721,rxBytes:1049047321,txBytes:631259878,rxPackets:982715,txPackets:663552,txPpduRetryCnt:34,ppduPer:0.205882
+12-14 20:32:54.518 tick
+12-14 20:32:54.978 AdaBoostPredict# Ada,index:2,rssi:-63,chload:184,uldelay:1,rtt:19
+12-14 20:32:54.978 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:184,uldelay:1,rtt:13
+12-14 20:32:55.029 tick
+12-14 20:32:55.046 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:184,snr:24,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:10,rxBytes:1049047565,txBytes:631259878,rxPackets:982719,txPackets:663552,txFailed:2
+12-14 20:32:55.048 AIWifiInfo:txRate:1721,rxBytes:1049047565,txBytes:631259878,rxPackets:982719,txPackets:663552,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:32:55.527 tick
+12-14 20:32:56.017 tick
+12-14 20:32:56.018 AdaBoostPredict# Ada,index:2,rssi:-64,chload:184,uldelay:1,rtt:7
+12-14 20:32:56.018 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:184,uldelay:1,rtt:5
+12-14 20:32:56.079 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:184,snr:24,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:10,rxBytes:1049047629,txBytes:631259878,rxPackets:982720,txPackets:663552,txFailed:2
+12-14 20:32:56.080 AIWifiInfo:txRate:1721,rxBytes:1049047629,txBytes:631259878,rxPackets:982720,txPackets:663552,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:32:56.519 tick
+12-14 20:32:57.000 tick
+12-14 20:32:57.057 AdaBoostPredict# Ada,index:2,rssi:-65,chload:184,uldelay:1,rtt:27
+12-14 20:32:57.058 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:184,uldelay:1,rtt:27
+12-14 20:32:57.090 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:184,snr:35,ulDelay:6,txLinkSpeed:1721,rxLinkSpeed:878,rxBytes:1049047868,txBytes:631260150,rxPackets:982723,txPackets:663556,txFailed:2
+12-14 20:32:57.091 AIWifiInfo:txRate:1721,rxBytes:1049047868,txBytes:631260150,rxPackets:982723,txPackets:663556,txPpduRetryCnt:4,ppduPer:0.000000
+12-14 20:32:57.537 tick
+12-14 20:32:58.000 tick
+12-14 20:32:58.100 AdaBoostPredict# Ada,index:2,rssi:-64,chload:184,uldelay:6,rtt:10
+12-14 20:32:58.101 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:184,uldelay:6,rtt:10
+12-14 20:32:58.109 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:184,snr:55,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:878,rxBytes:1049048188,txBytes:631260400,rxPackets:982727,txPackets:663559,txFailed:2
+12-14 20:32:58.110 AIWifiInfo:txRate:1721,rxBytes:1049048188,txBytes:631260400,rxPackets:982727,txPackets:663559,txPpduRetryCnt:3,ppduPer:0.000000
+12-14 20:32:58.514 tick
+12-14 20:32:59.039 tick
+12-14 20:32:59.134 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:184,snr:30,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:878,rxBytes:1049049604,txBytes:631261719,rxPackets:982735,txPackets:663562,txFailed:2
+12-14 20:32:59.135 AIWifiInfo:txRate:1721,rxBytes:1049049604,txBytes:631261719,rxPackets:982735,txPackets:663562,txPpduRetryCnt:3,ppduPer:0.000000
+12-14 20:32:59.144 AdaBoostPredict# Ada,index:2,rssi:-64,chload:184,uldelay:1,rtt:19
+12-14 20:32:59.144 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:184,uldelay:1,rtt:19
+12-14 20:32:59.578 tick
+12-14 20:33:00.001 tick
+12-14 20:33:00.159 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:184,snr:30,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:878,rxBytes:1049049668,txBytes:631261719,rxPackets:982736,txPackets:663562,txFailed:2
+12-14 20:33:00.160 AIWifiInfo:txRate:1721,rxBytes:1049049668,txBytes:631261719,rxPackets:982736,txPackets:663562,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:00.182 AdaBoostPredict# Ada,index:2,rssi:-64,chload:184,uldelay:1,rtt:7
+12-14 20:33:00.182 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:184,uldelay:1,rtt:7
+12-14 20:33:00.519 tick
+12-14 20:33:01.021 tick
+12-14 20:33:01.162 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:184,snr:36,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1049322468,txBytes:631277527,rxPackets:982939,txPackets:663592,txFailed:2
+12-14 20:33:01.162 AIWifiInfo:txRate:1721,rxBytes:1049322468,txBytes:631277527,rxPackets:982939,txPackets:663592,txPpduRetryCnt:44,ppduPer:0.318182
+12-14 20:33:01.220 AdaBoostPredict# Ada,index:2,rssi:-63,chload:184,uldelay:1,rtt:17
+12-14 20:33:01.221 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:184,uldelay:1,rtt:15
+12-14 20:33:01.505 tick
+12-14 20:33:02.018 tick
+12-14 20:33:02.186 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:184,snr:34,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1049323092,txBytes:631277909,rxPackets:982946,txPackets:663597,txFailed:2
+12-14 20:33:02.187 AIWifiInfo:txRate:1721,rxBytes:1049323092,txBytes:631277909,rxPackets:982946,txPackets:663597,txPpduRetryCnt:5,ppduPer:0.000000
+12-14 20:33:02.261 AdaBoostPredict# Ada,index:2,rssi:-62,chload:184,uldelay:1,rtt:25
+12-14 20:33:02.261 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:184,uldelay:1,rtt:25
+12-14 20:33:02.518 tick
+12-14 20:33:03.009 tick
+12-14 20:33:03.205 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:184,snr:29,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1049323412,txBytes:631278001,rxPackets:982951,txPackets:663598,txFailed:2
+12-14 20:33:03.206 AIWifiInfo:txRate:1721,rxBytes:1049323412,txBytes:631278001,rxPackets:982951,txPackets:663598,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:03.302 AdaBoostPredict# Ada,index:2,rssi:-63,chload:184,uldelay:1,rtt:20
+12-14 20:33:03.310 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:184,uldelay:1,rtt:20
+12-14 20:33:03.601 tick
+12-14 20:33:04.019 tick
+12-14 20:33:04.210 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:184,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1049331807,txBytes:631281511,rxPackets:982974,txPackets:663626,txFailed:2
+12-14 20:33:04.211 AIWifiInfo:txRate:1721,rxBytes:1049331807,txBytes:631281511,rxPackets:982974,txPackets:663626,txPpduRetryCnt:31,ppduPer:0.064516
+12-14 20:33:04.342 AdaBoostPredict# Ada,index:2,rssi:-61,chload:184,uldelay:1,rtt:39
+12-14 20:33:04.343 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:184,uldelay:1,rtt:8
+12-14 20:33:04.519 tick
+12-14 20:33:05.026 tick
+12-14 20:33:05.228 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:184,snr:34,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1049332743,txBytes:631282500,rxPackets:982979,txPackets:663635,txFailed:2
+12-14 20:33:05.229 AIWifiInfo:txRate:1721,rxBytes:1049332743,txBytes:631282500,rxPackets:982979,txPackets:663635,txPpduRetryCnt:12,ppduPer:0.250000
+12-14 20:33:05.379 AdaBoostPredict# Ada,index:2,rssi:-61,chload:184,uldelay:1,rtt:43
+12-14 20:33:05.379 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:184,uldelay:1,rtt:3
+12-14 20:33:05.500 tick
+12-14 20:33:06.005 tick
+12-14 20:33:06.232 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-60,chload:184,snr:36,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1049335275,txBytes:631302634,rxPackets:983002,txPackets:663660,txFailed:2
+12-14 20:33:06.232 AIWifiInfo:txRate:1721,rxBytes:1049335275,txBytes:631302634,rxPackets:983002,txPackets:663660,txPpduRetryCnt:29,ppduPer:0.137931
+12-14 20:33:06.418 AdaBoostPredict# Ada,index:2,rssi:-60,chload:184,uldelay:1,rtt:34
+12-14 20:33:06.419 AdaBoostPredict# Ada_app,index:2,rssi:-60,chload:184,uldelay:1,rtt:18
+12-14 20:33:06.507 tick
+12-14 20:33:07.023 tick
+12-14 20:33:07.239 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:34,ulDelay:1,txLinkSpeed:1950,rxLinkSpeed:1950,rxBytes:1049343858,txBytes:631328476,rxPackets:983041,txPackets:663708,txFailed:2
+12-14 20:33:07.240 AIWifiInfo:txRate:1950,rxBytes:1049343858,txBytes:631328476,rxPackets:983041,txPackets:663708,txPpduRetryCnt:49,ppduPer:0.020408
+12-14 20:33:07.457 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:1,rtt:41
+12-14 20:33:07.458 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:1,rtt:35
+12-14 20:33:07.680 tick
+12-14 20:33:08.068 tick
+12-14 20:33:08.266 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:33,ulDelay:1,txLinkSpeed:1950,rxLinkSpeed:1950,rxBytes:1049344356,txBytes:631328476,rxPackets:983047,txPackets:663708,txFailed:2
+12-14 20:33:08.267 AIWifiInfo:txRate:1950,rxBytes:1049344356,txBytes:631328476,rxPackets:983047,txPackets:663708,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:08.499 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:1,rtt:16
+12-14 20:33:08.500 tick
+12-14 20:33:08.500 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:1,rtt:14
+12-14 20:33:09.098 tick
+12-14 20:33:09.276 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:37,ulDelay:1,txLinkSpeed:2438,rxLinkSpeed:1463,rxBytes:1049351017,txBytes:631330446,rxPackets:983057,txPackets:663718,txFailed:2
+12-14 20:33:09.277 AIWifiInfo:txRate:2438,rxBytes:1049351017,txBytes:631330446,rxPackets:983057,txPackets:663718,txPpduRetryCnt:11,ppduPer:0.090909
+12-14 20:33:09.539 tick
+12-14 20:33:09.539 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:1,rtt:99
+12-14 20:33:09.540 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:1,rtt:5
+12-14 20:33:10.001 tick
+12-14 20:33:10.288 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:35,ulDelay:1,txLinkSpeed:1755,rxLinkSpeed:1463,rxBytes:1049473466,txBytes:631357751,rxPackets:983168,txPackets:663797,txFailed:2
+12-14 20:33:10.288 AIWifiInfo:txRate:1755,rxBytes:1049473466,txBytes:631357751,rxPackets:983168,txPackets:663797,txPpduRetryCnt:207,ppduPer:0.666667
+12-14 20:33:10.500 tick
+12-14 20:33:10.577 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:1,rtt:54
+12-14 20:33:10.577 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:1,rtt:17
+12-14 20:33:11.022 tick
+12-14 20:33:11.295 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:35,ulDelay:29,txLinkSpeed:1721,rxLinkSpeed:1721,rxBytes:1052318130,txBytes:631414525,rxPackets:985124,txPackets:664574,txFailed:2
+12-14 20:33:11.295 AIWifiInfo:txRate:1721,rxBytes:1052318130,txBytes:631414525,rxPackets:985124,txPackets:664574,txPpduRetryCnt:883,ppduPer:0.177803
+12-14 20:33:11.623 tick
+12-14 20:33:11.624 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:29,rtt:37
+12-14 20:33:11.624 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:29,rtt:22
+12-14 20:33:12.004 tick
+12-14 20:33:12.317 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:33,ulDelay:6,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056734229,txBytes:631430233,rxPackets:988137,txPackets:664812,txFailed:2
+12-14 20:33:12.321 AIWifiInfo:txRate:1721,rxBytes:1056734229,txBytes:631430233,rxPackets:988137,txPackets:664812,txPpduRetryCnt:495,ppduPer:0.395960
+12-14 20:33:12.518 tick
+12-14 20:33:12.662 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:6,rtt:27
+12-14 20:33:12.662 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:6,rtt:21
+12-14 20:33:13.028 tick
+12-14 20:33:13.353 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-60,chload:259,snr:34,ulDelay:15,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056734759,txBytes:631435288,rxPackets:988145,txPackets:664818,txFailed:2
+12-14 20:33:13.354 AIWifiInfo:txRate:1721,rxBytes:1056734759,txBytes:631435288,rxPackets:988145,txPackets:664818,txPpduRetryCnt:9,ppduPer:0.333333
+12-14 20:33:13.558 tick
+12-14 20:33:13.700 AdaBoostPredict# Ada,index:2,rssi:-60,chload:259,uldelay:15,rtt:39
+12-14 20:33:13.703 AdaBoostPredict# Ada_app,index:2,rssi:-60,chload:259,uldelay:15,rtt:37
+12-14 20:33:14.022 tick
+12-14 20:33:14.362 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:35,ulDelay:2,txLinkSpeed:1950,rxLinkSpeed:1625,rxBytes:1056738295,txBytes:631450053,rxPackets:988162,txPackets:664831,txFailed:2
+12-14 20:33:14.363 AIWifiInfo:txRate:1950,rxBytes:1056738295,txBytes:631450053,rxPackets:988162,txPackets:664831,txPpduRetryCnt:20,ppduPer:0.350000
+12-14 20:33:14.519 tick
+12-14 20:33:14.749 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:2,rtt:15
+12-14 20:33:14.749 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:2,rtt:14
+12-14 20:33:15.007 tick
+12-14 20:33:15.411 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-60,chload:259,snr:31,ulDelay:1,txLinkSpeed:1950,rxLinkSpeed:1625,rxBytes:1056738359,txBytes:631450259,rxPackets:988163,txPackets:664834,txFailed:2
+12-14 20:33:15.417 AIWifiInfo:txRate:1950,rxBytes:1056738359,txBytes:631450259,rxPackets:988163,txPackets:664834,txPpduRetryCnt:3,ppduPer:0.000000
+12-14 20:33:15.558 tick
+12-14 20:33:15.781 AdaBoostPredict# Ada,index:2,rssi:-60,chload:259,uldelay:1,rtt:6
+12-14 20:33:15.782 AdaBoostPredict# Ada_app,index:2,rssi:-60,chload:259,uldelay:1,rtt:5
+12-14 20:33:16.022 tick
+12-14 20:33:16.448 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-60,chload:259,snr:34,ulDelay:1,txLinkSpeed:1950,rxLinkSpeed:1625,rxBytes:1056738532,txBytes:631450519,rxPackets:988165,txPackets:664838,txFailed:2
+12-14 20:33:16.449 AIWifiInfo:txRate:1950,rxBytes:1056738532,txBytes:631450519,rxPackets:988165,txPackets:664838,txPpduRetryCnt:9,ppduPer:0.555556
+12-14 20:33:16.500 tick
+12-14 20:33:16.819 AdaBoostPredict# Ada,index:2,rssi:-60,chload:259,uldelay:1,rtt:30
+12-14 20:33:16.819 AdaBoostPredict# Ada_app,index:2,rssi:-60,chload:259,uldelay:1,rtt:30
+12-14 20:33:17.219 tick
+12-14 20:33:17.460 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:36,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056739340,txBytes:631453585,rxPackets:988174,txPackets:664853,txFailed:2
+12-14 20:33:17.460 AIWifiInfo:txRate:1721,rxBytes:1056739340,txBytes:631453585,rxPackets:988174,txPackets:664853,txPpduRetryCnt:17,ppduPer:0.117647
+12-14 20:33:17.500 tick
+12-14 20:33:17.860 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:1,rtt:48
+12-14 20:33:17.860 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:1,rtt:12
+12-14 20:33:18.114 tick
+12-14 20:33:18.471 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:259,snr:37,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056742362,txBytes:631455368,rxPackets:988197,txPackets:664871,txFailed:2
+12-14 20:33:18.472 AIWifiInfo:txRate:1721,rxBytes:1056742362,txBytes:631455368,rxPackets:988197,txPackets:664871,txPpduRetryCnt:19,ppduPer:0.052632
+12-14 20:33:18.519 tick
+12-14 20:33:18.905 AdaBoostPredict# Ada,index:2,rssi:-61,chload:259,uldelay:1,rtt:19
+12-14 20:33:18.906 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:259,uldelay:1,rtt:4
+12-14 20:33:19.018 tick
+12-14 20:33:19.494 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056742589,txBytes:631455877,rxPackets:988199,txPackets:664876,txFailed:2
+12-14 20:33:19.495 AIWifiInfo:txRate:1721,rxBytes:1056742589,txBytes:631455877,rxPackets:988199,txPackets:664876,txPpduRetryCnt:12,ppduPer:0.583333
+12-14 20:33:19.734 tick
+12-14 20:33:19.938 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:1,rtt:7
+12-14 20:33:19.939 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:1,rtt:1
+12-14 20:33:20.021 tick
+12-14 20:33:20.519 tick
+12-14 20:33:20.527 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056742653,txBytes:631455877,rxPackets:988200,txPackets:664876,txFailed:2
+12-14 20:33:20.529 AIWifiInfo:txRate:1721,rxBytes:1056742653,txBytes:631455877,rxPackets:988200,txPackets:664876,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:20.977 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:2
+12-14 20:33:21.022 tick
+12-14 20:33:21.539 tick
+12-14 20:33:21.554 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056747196,txBytes:631461559,rxPackets:988214,txPackets:664891,txFailed:2
+12-14 20:33:21.559 AIWifiInfo:txRate:1721,rxBytes:1056747196,txBytes:631461559,rxPackets:988214,txPackets:664891,txPpduRetryCnt:17,ppduPer:0.117647
+12-14 20:33:22.023 tick
+12-14 20:33:22.023 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:1,rtt:22
+12-14 20:33:22.023 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:1,rtt:38
+12-14 20:33:22.521 tick
+12-14 20:33:22.590 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056747196,txBytes:631461559,rxPackets:988214,txPackets:664891,txFailed:2
+12-14 20:33:22.591 AIWifiInfo:txRate:1721,rxBytes:1056747196,txBytes:631461559,rxPackets:988214,txPackets:664891,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:23.060 tick
+12-14 20:33:23.060 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:8
+12-14 20:33:23.061 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:15
+12-14 20:33:23.556 tick
+12-14 20:33:23.626 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:63,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056747580,txBytes:631461559,rxPackets:988220,txPackets:664891,txFailed:2
+12-14 20:33:23.627 AIWifiInfo:txRate:1721,rxBytes:1056747580,txBytes:631461559,rxPackets:988220,txPackets:664891,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:24.001 tick
+12-14 20:33:24.100 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:1,rtt:35
+12-14 20:33:24.100 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:1,rtt:38
+12-14 20:33:24.519 tick
+12-14 20:33:24.651 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-60,chload:127,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056755466,txBytes:631467126,rxPackets:988242,txPackets:664907,txFailed:2
+12-14 20:33:24.652 AIWifiInfo:txRate:1721,rxBytes:1056755466,txBytes:631467126,rxPackets:988242,txPackets:664907,txPpduRetryCnt:22,ppduPer:0.272727
+12-14 20:33:25.002 tick
+12-14 20:33:25.140 AdaBoostPredict# Ada,index:2,rssi:-60,chload:127,uldelay:1,rtt:46
+12-14 20:33:25.140 AdaBoostPredict# Ada_app,index:2,rssi:-60,chload:127,uldelay:1,rtt:47
+12-14 20:33:25.684 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056755530,txBytes:631467126,rxPackets:988243,txPackets:664907,txFailed:2
+12-14 20:33:25.685 AIWifiInfo:txRate:1721,rxBytes:1056755530,txBytes:631467126,rxPackets:988243,txPackets:664907,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:26.026 tick
+12-14 20:33:26.180 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:18
+12-14 20:33:26.180 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:18
+12-14 20:33:26.518 tick
+12-14 20:33:26.708 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:32,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056755846,txBytes:631467448,rxPackets:988247,txPackets:664911,txFailed:2
+12-14 20:33:26.709 AIWifiInfo:txRate:1721,rxBytes:1056755846,txBytes:631467448,rxPackets:988247,txPackets:664911,txPpduRetryCnt:4,ppduPer:0.000000
+12-14 20:33:27.222 tick
+12-14 20:33:27.223 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:1,rtt:35
+12-14 20:33:27.223 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:1,rtt:35
+12-14 20:33:27.741 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056756036,txBytes:631467514,rxPackets:988250,txPackets:664912,txFailed:2
+12-14 20:33:27.743 AIWifiInfo:txRate:1721,rxBytes:1056756036,txBytes:631467514,rxPackets:988250,txPackets:664912,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:33:28.029 tick
+12-14 20:33:28.259 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:14
+12-14 20:33:28.259 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:14
+12-14 20:33:28.518 tick
+12-14 20:33:28.776 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-60,chload:127,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056756676,txBytes:631467710,rxPackets:988259,txPackets:664914,txFailed:2
+12-14 20:33:28.777 AIWifiInfo:txRate:1721,rxBytes:1056756676,txBytes:631467710,rxPackets:988259,txPackets:664914,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:33:29.021 tick
+12-14 20:33:29.305 AdaBoostPredict# Ada,index:2,rssi:-60,chload:127,uldelay:1,rtt:5
+12-14 20:33:29.305 AdaBoostPredict# Ada_app,index:2,rssi:-60,chload:127,uldelay:1,rtt:5
+12-14 20:33:29.519 tick
+12-14 20:33:29.804 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:127,snr:60,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056756676,txBytes:631467710,rxPackets:988259,txPackets:664914,txFailed:2
+12-14 20:33:29.806 AIWifiInfo:txRate:1721,rxBytes:1056756676,txBytes:631467710,rxPackets:988259,txPackets:664914,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:30.018 tick
+12-14 20:33:30.339 AdaBoostPredict# Ada,index:2,rssi:-63,chload:127,uldelay:1,rtt:17
+12-14 20:33:30.339 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:127,uldelay:1,rtt:17
+12-14 20:33:30.519 tick
+12-14 20:33:30.833 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1056761126,txBytes:631499778,rxPackets:988288,txPackets:664945,txFailed:2
+12-14 20:33:30.834 AIWifiInfo:txRate:1721,rxBytes:1056761126,txBytes:631499778,rxPackets:988288,txPackets:664945,txPpduRetryCnt:31,ppduPer:0.000000
+12-14 20:33:31.000 tick
+12-14 20:33:31.380 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:22
+12-14 20:33:31.380 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:22
+12-14 20:33:31.502 tick
+12-14 20:33:31.860 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:127,snr:32,ulDelay:3,txLinkSpeed:1721,rxLinkSpeed:1300,rxBytes:1056766334,txBytes:631505297,rxPackets:988329,txPackets:664978,txFailed:2
+12-14 20:33:31.862 AIWifiInfo:txRate:1721,rxBytes:1056766334,txBytes:631505297,rxPackets:988329,txPackets:664978,txPpduRetryCnt:89,ppduPer:0.629214
+12-14 20:33:32.038 tick
+12-14 20:33:32.423 AdaBoostPredict# Ada,index:2,rssi:-63,chload:127,uldelay:3,rtt:21
+12-14 20:33:32.423 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:127,uldelay:3,rtt:21
+12-14 20:33:32.519 tick
+12-14 20:33:32.886 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:36,ulDelay:6,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056769391,txBytes:631525464,rxPackets:988346,txPackets:665012,txFailed:2
+12-14 20:33:32.888 AIWifiInfo:txRate:1625,rxBytes:1056769391,txBytes:631525464,rxPackets:988346,txPackets:665012,txPpduRetryCnt:38,ppduPer:0.105263
+12-14 20:33:33.071 tick
+12-14 20:33:33.458 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:6,rtt:8
+12-14 20:33:33.459 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:6,rtt:8
+12-14 20:33:33.719 tick
+12-14 20:33:33.894 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-60,chload:127,snr:37,ulDelay:3,txLinkSpeed:1755,rxLinkSpeed:2194,rxBytes:1056772011,txBytes:631546181,rxPackets:988361,txPackets:665041,txFailed:2
+12-14 20:33:33.895 AIWifiInfo:txRate:1755,rxBytes:1056772011,txBytes:631546181,rxPackets:988361,txPackets:665041,txPpduRetryCnt:29,ppduPer:0.000000
+12-14 20:33:34.000 tick
+12-14 20:33:34.500 tick
+12-14 20:33:34.501 AdaBoostPredict# Ada,index:2,rssi:-60,chload:127,uldelay:3,rtt:16
+12-14 20:33:34.505 AdaBoostPredict# Ada_app,index:2,rssi:-60,chload:127,uldelay:3,rtt:16
+12-14 20:33:34.922 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:34,ulDelay:3,txLinkSpeed:1755,rxLinkSpeed:2194,rxBytes:1056777384,txBytes:631547819,rxPackets:988373,txPackets:665058,txFailed:2
+12-14 20:33:34.923 AIWifiInfo:txRate:1755,rxBytes:1056777384,txBytes:631547819,rxPackets:988373,txPackets:665058,txPpduRetryCnt:17,ppduPer:0.000000
+12-14 20:33:35.003 tick
+12-14 20:33:35.544 tick
+12-14 20:33:35.546 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:3,rtt:6
+12-14 20:33:35.546 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:3,rtt:6
+12-14 20:33:35.951 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:127,snr:34,ulDelay:3,txLinkSpeed:1755,rxLinkSpeed:2194,rxBytes:1056777448,txBytes:631547819,rxPackets:988374,txPackets:665058,txFailed:2
+12-14 20:33:35.953 AIWifiInfo:txRate:1755,rxBytes:1056777448,txBytes:631547819,rxPackets:988374,txPackets:665058,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:36.008 tick
+12-14 20:33:36.519 tick
+12-14 20:33:36.578 AdaBoostPredict# Ada,index:2,rssi:-63,chload:127,uldelay:3,rtt:40
+12-14 20:33:36.579 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:127,uldelay:3,rtt:40
+12-14 20:33:36.969 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:35,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056778569,txBytes:631548969,rxPackets:988386,txPackets:665071,txFailed:2
+12-14 20:33:36.971 AIWifiInfo:txRate:1625,rxBytes:1056778569,txBytes:631548969,rxPackets:988386,txPackets:665071,txPpduRetryCnt:14,ppduPer:0.071429
+12-14 20:33:37.019 tick
+12-14 20:33:37.500 tick
+12-14 20:33:37.620 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:58
+12-14 20:33:37.620 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:58
+12-14 20:33:37.988 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:35,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056778811,txBytes:631548969,rxPackets:988388,txPackets:665071,txFailed:2
+12-14 20:33:37.989 AIWifiInfo:txRate:1625,rxBytes:1056778811,txBytes:631548969,rxPackets:988388,txPackets:665071,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:38.151 tick
+12-14 20:33:38.518 tick
+12-14 20:33:38.658 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:23
+12-14 20:33:38.658 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:23
+12-14 20:33:39.025 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:31,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056779195,txBytes:631548969,rxPackets:988394,txPackets:665071,txFailed:2
+12-14 20:33:39.028 AIWifiInfo:txRate:1625,rxBytes:1056779195,txBytes:631548969,rxPackets:988394,txPackets:665071,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:39.588 tick
+12-14 20:33:39.700 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:1,rtt:9
+12-14 20:33:39.701 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:1,rtt:9
+12-14 20:33:40.016 tick
+12-14 20:33:40.061 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:35,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056779259,txBytes:631548969,rxPackets:988395,txPackets:665071,txFailed:2
+12-14 20:33:40.063 AIWifiInfo:txRate:1625,rxBytes:1056779259,txBytes:631548969,rxPackets:988395,txPackets:665071,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:40.518 tick
+12-14 20:33:40.740 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:1,rtt:3
+12-14 20:33:40.740 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:1,rtt:3
+12-14 20:33:41.024 tick
+12-14 20:33:41.065 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:127,snr:36,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056779455,txBytes:631551442,rxPackets:988398,txPackets:665073,txFailed:2
+12-14 20:33:41.065 AIWifiInfo:txRate:1625,rxBytes:1056779455,txBytes:631551442,rxPackets:988398,txPackets:665073,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:33:41.641 tick
+12-14 20:33:41.781 AdaBoostPredict# Ada,index:2,rssi:-63,chload:127,uldelay:1,rtt:16
+12-14 20:33:41.781 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:127,uldelay:1,rtt:16
+12-14 20:33:42.092 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:27,ulDelay:8,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056781769,txBytes:631551990,rxPackets:988405,txPackets:665081,txFailed:2
+12-14 20:33:42.093 AIWifiInfo:txRate:1625,rxBytes:1056781769,txBytes:631551990,rxPackets:988405,txPackets:665081,txPpduRetryCnt:8,ppduPer:0.000000
+12-14 20:33:42.519 tick
+12-14 20:33:42.820 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:8,rtt:6
+12-14 20:33:42.820 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:8,rtt:6
+12-14 20:33:43.029 tick
+12-14 20:33:43.098 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:27,ulDelay:8,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056781833,txBytes:631551990,rxPackets:988406,txPackets:665081,txFailed:2
+12-14 20:33:43.100 AIWifiInfo:txRate:1625,rxBytes:1056781833,txBytes:631551990,rxPackets:988406,txPackets:665081,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:43.633 tick
+12-14 20:33:43.859 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:8,rtt:2
+12-14 20:33:43.859 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:8,rtt:2
+12-14 20:33:44.007 tick
+12-14 20:33:44.134 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:36,ulDelay:8,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056781897,txBytes:631551990,rxPackets:988407,txPackets:665081,txFailed:2
+12-14 20:33:44.135 AIWifiInfo:txRate:1625,rxBytes:1056781897,txBytes:631551990,rxPackets:988407,txPackets:665081,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:44.518 tick
+12-14 20:33:45.001 tick
+12-14 20:33:45.147 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:33,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056782095,txBytes:631552188,rxPackets:988410,txPackets:665084,txFailed:2
+12-14 20:33:45.148 AIWifiInfo:txRate:1625,rxBytes:1056782095,txBytes:631552188,rxPackets:988410,txPackets:665084,txPpduRetryCnt:3,ppduPer:0.000000
+12-14 20:33:45.662 tick
+12-14 20:33:46.022 tick
+12-14 20:33:46.171 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:38,ulDelay:6,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056782095,txBytes:631552274,rxPackets:988410,txPackets:665085,txFailed:2
+12-14 20:33:46.172 AIWifiInfo:txRate:1625,rxBytes:1056782095,txBytes:631552274,rxPackets:988410,txPackets:665085,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:33:46.518 tick
+12-14 20:33:46.979 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:6,rtt:43
+12-14 20:33:46.979 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:6,rtt:43
+12-14 20:33:47.158 tick
+12-14 20:33:47.205 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:34,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056782419,txBytes:631552577,rxPackets:988414,txPackets:665089,txFailed:2
+12-14 20:33:47.207 AIWifiInfo:txRate:1625,rxBytes:1056782419,txBytes:631552577,rxPackets:988414,txPackets:665089,txPpduRetryCnt:4,ppduPer:0.000000
+12-14 20:33:47.502 tick
+12-14 20:33:48.020 tick
+12-14 20:33:48.020 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:17
+12-14 20:33:48.020 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:17
+12-14 20:33:48.237 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:37,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056783077,txBytes:631552716,rxPackets:988423,txPackets:665091,txFailed:2
+12-14 20:33:48.246 AIWifiInfo:txRate:1625,rxBytes:1056783077,txBytes:631552716,rxPackets:988423,txPackets:665091,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:33:48.519 tick
+12-14 20:33:49.030 tick
+12-14 20:33:49.062 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:1,rtt:6
+12-14 20:33:49.063 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:1,rtt:6
+12-14 20:33:49.259 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:127,snr:37,ulDelay:8,txLinkSpeed:1625,rxLinkSpeed:2194,rxBytes:1056783429,txBytes:631552806,rxPackets:988427,txPackets:665092,txFailed:2
+12-14 20:33:49.261 AIWifiInfo:txRate:1625,rxBytes:1056783429,txBytes:631552806,rxPackets:988427,txPackets:665092,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:33:49.594 tick
+12-14 20:33:50.000 tick
+12-14 20:33:50.099 AdaBoostPredict# Ada,index:2,rssi:-61,chload:127,uldelay:8,rtt:2
+12-14 20:33:50.100 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:127,uldelay:8,rtt:2
+12-14 20:33:50.292 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:127,snr:30,ulDelay:8,txLinkSpeed:1721,rxLinkSpeed:2194,rxBytes:1056783705,txBytes:631552890,rxPackets:988432,txPackets:665094,txFailed:2
+12-14 20:33:50.292 AIWifiInfo:txRate:1721,rxBytes:1056783705,txBytes:631552890,rxPackets:988432,txPackets:665094,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:50.516 tick
+12-14 20:33:51.021 tick
+12-14 20:33:51.139 AdaBoostPredict# Ada,index:2,rssi:-63,chload:127,uldelay:8,rtt:16
+12-14 20:33:51.139 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:127,uldelay:8,rtt:16
+12-14 20:33:51.296 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:38,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056786178,txBytes:631555779,rxPackets:988442,txPackets:665102,txFailed:2
+12-14 20:33:51.300 AIWifiInfo:txRate:1721,rxBytes:1056786178,txBytes:631555779,rxPackets:988442,txPackets:665102,txPpduRetryCnt:10,ppduPer:0.200000
+12-14 20:33:51.541 tick
+12-14 20:33:52.002 tick
+12-14 20:33:52.185 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:6
+12-14 20:33:52.186 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:6
+12-14 20:33:52.327 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:127,snr:36,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056786242,txBytes:631555779,rxPackets:988443,txPackets:665102,txFailed:2
+12-14 20:33:52.328 AIWifiInfo:txRate:1721,rxBytes:1056786242,txBytes:631555779,rxPackets:988443,txPackets:665102,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:52.519 tick
+12-14 20:33:53.039 tick
+12-14 20:33:53.219 AdaBoostPredict# Ada,index:2,rssi:-63,chload:127,uldelay:1,rtt:2
+12-14 20:33:53.219 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:127,uldelay:1,rtt:2
+12-14 20:33:53.354 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:127,snr:38,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056786562,txBytes:631555779,rxPackets:988448,txPackets:665102,txFailed:2
+12-14 20:33:53.356 AIWifiInfo:txRate:1721,rxBytes:1056786562,txBytes:631555779,rxPackets:988448,txPackets:665102,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:53.500 tick
+12-14 20:33:54.005 tick
+12-14 20:33:54.259 AdaBoostPredict# Ada,index:2,rssi:-62,chload:127,uldelay:1,rtt:22
+12-14 20:33:54.259 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:127,uldelay:1,rtt:22
+12-14 20:33:54.370 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:210,snr:32,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1056792616,txBytes:631580711,rxPackets:988478,txPackets:665132,txFailed:2
+12-14 20:33:54.372 AIWifiInfo:txRate:1721,rxBytes:1056792616,txBytes:631580711,rxPackets:988478,txPackets:665132,txPpduRetryCnt:34,ppduPer:0.147059
+12-14 20:33:54.518 tick
+12-14 20:33:55.011 tick
+12-14 20:33:55.301 AdaBoostPredict# Ada,index:2,rssi:-61,chload:210,uldelay:1,rtt:43
+12-14 20:33:55.301 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:210,uldelay:1,rtt:43
+12-14 20:33:55.378 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:210,snr:37,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056793049,txBytes:631580797,rxPackets:988482,txPackets:665133,txFailed:2
+12-14 20:33:55.380 AIWifiInfo:txRate:1721,rxBytes:1056793049,txBytes:631580797,rxPackets:988482,txPackets:665133,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:33:55.559 tick
+12-14 20:33:56.021 tick
+12-14 20:33:56.342 AdaBoostPredict# Ada,index:2,rssi:-62,chload:210,uldelay:1,rtt:17
+12-14 20:33:56.342 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:210,uldelay:1,rtt:17
+12-14 20:33:56.403 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:210,snr:32,ulDelay:6,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056793113,txBytes:631580883,rxPackets:988483,txPackets:665134,txFailed:2
+12-14 20:33:56.404 AIWifiInfo:txRate:1721,rxBytes:1056793113,txBytes:631580883,rxPackets:988483,txPackets:665134,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:33:56.500 tick
+12-14 20:33:57.029 tick
+12-14 20:33:57.380 AdaBoostPredict# Ada,index:2,rssi:-63,chload:210,uldelay:6,rtt:31
+12-14 20:33:57.381 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:210,uldelay:6,rtt:31
+12-14 20:33:57.434 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:210,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056793426,txBytes:631581101,rxPackets:988487,txPackets:665137,txFailed:2
+12-14 20:33:57.434 AIWifiInfo:txRate:1721,rxBytes:1056793426,txBytes:631581101,rxPackets:988487,txPackets:665137,txPpduRetryCnt:3,ppduPer:0.000000
+12-14 20:33:57.659 tick
+12-14 20:33:58.029 tick
+12-14 20:33:58.428 AdaBoostPredict# Ada,index:2,rssi:-63,chload:210,uldelay:1,rtt:12
+12-14 20:33:58.429 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:210,uldelay:1,rtt:12
+12-14 20:33:58.441 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:210,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056793904,txBytes:631581297,rxPackets:988494,txPackets:665139,txFailed:2
+12-14 20:33:58.444 AIWifiInfo:txRate:1721,rxBytes:1056793904,txBytes:631581297,rxPackets:988494,txPackets:665139,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:33:58.514 tick
+12-14 20:33:59.307 tick
+12-14 20:33:59.460 AdaBoostPredict# Ada,index:2,rssi:-62,chload:210,uldelay:1,rtt:4
+12-14 20:33:59.460 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:210,uldelay:1,rtt:4
+12-14 20:33:59.486 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:111,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056793904,txBytes:631581297,rxPackets:988494,txPackets:665139,txFailed:2
+12-14 20:33:59.489 AIWifiInfo:txRate:1721,rxBytes:1056793904,txBytes:631581297,rxPackets:988494,txPackets:665139,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:33:59.594 tick
+12-14 20:34:00.002 tick
+12-14 20:34:00.492 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:111,snr:36,ulDelay:6,txLinkSpeed:1721,rxLinkSpeed:1755,rxBytes:1056793904,txBytes:631581491,rxPackets:988494,txPackets:665142,txFailed:2
+12-14 20:34:00.493 AIWifiInfo:txRate:1721,rxBytes:1056793904,txBytes:631581491,rxPackets:988494,txPackets:665142,txPpduRetryCnt:4,ppduPer:0.250000
+12-14 20:34:00.498 AdaBoostPredict# Ada,index:2,rssi:-62,chload:111,uldelay:1,rtt:1
+12-14 20:34:00.499 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:111,uldelay:1,rtt:1
+12-14 20:34:00.502 tick
+12-14 20:34:01.019 tick
+12-14 20:34:01.502 tick
+12-14 20:34:01.520 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:92,snr:35,ulDelay:2,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056805417,txBytes:631591582,rxPackets:988526,txPackets:665181,txFailed:2
+12-14 20:34:01.522 AIWifiInfo:txRate:1721,rxBytes:1056805417,txBytes:631591582,rxPackets:988526,txPackets:665181,txPpduRetryCnt:70,ppduPer:0.457143
+12-14 20:34:01.540 AdaBoostPredict# Ada,index:2,rssi:-62,chload:111,uldelay:6,rtt:40
+12-14 20:34:01.541 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:111,uldelay:6,rtt:15
+12-14 20:34:02.113 tick
+12-14 20:34:02.518 tick
+12-14 20:34:02.525 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:92,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056806126,txBytes:631592438,rxPackets:988533,txPackets:665187,txFailed:2
+12-14 20:34:02.528 AIWifiInfo:txRate:1721,rxBytes:1056806126,txBytes:631592438,rxPackets:988533,txPackets:665187,txPpduRetryCnt:7,ppduPer:0.000000
+12-14 20:34:02.581 AdaBoostPredict# Ada,index:2,rssi:-61,chload:92,uldelay:1,rtt:69
+12-14 20:34:02.582 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:92,uldelay:1,rtt:6
+12-14 20:34:03.060 tick
+12-14 20:34:03.539 tick
+12-14 20:34:03.552 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:92,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056806446,txBytes:631592438,rxPackets:988538,txPackets:665187,txFailed:2
+12-14 20:34:03.553 AIWifiInfo:txRate:1721,rxBytes:1056806446,txBytes:631592438,rxPackets:988538,txPackets:665187,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:03.621 AdaBoostPredict# Ada,index:2,rssi:-62,chload:92,uldelay:1,rtt:27
+12-14 20:34:03.622 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:92,uldelay:1,rtt:2
+12-14 20:34:04.029 tick
+12-14 20:34:04.507 tick
+12-14 20:34:04.583 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:92,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056806446,txBytes:631592438,rxPackets:988538,txPackets:665187,txFailed:2
+12-14 20:34:04.583 AIWifiInfo:txRate:1721,rxBytes:1056806446,txBytes:631592438,rxPackets:988538,txPackets:665187,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:04.663 AdaBoostPredict# Ada,index:2,rssi:-63,chload:92,uldelay:1,rtt:10
+12-14 20:34:05.029 tick
+12-14 20:34:05.561 tick
+12-14 20:34:05.611 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:92,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056806446,txBytes:631592438,rxPackets:988538,txPackets:665187,txFailed:2
+12-14 20:34:05.616 AIWifiInfo:txRate:1721,rxBytes:1056806446,txBytes:631592438,rxPackets:988538,txPackets:665187,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:05.706 AdaBoostPredict# Ada,index:2,rssi:-64,chload:92,uldelay:1,rtt:4
+12-14 20:34:06.022 tick
+12-14 20:34:06.510 tick
+12-14 20:34:06.639 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:92,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056810574,txBytes:631617214,rxPackets:988569,txPackets:665223,txFailed:2
+12-14 20:34:06.648 AIWifiInfo:txRate:1721,rxBytes:1056810574,txBytes:631617214,rxPackets:988569,txPackets:665223,txPpduRetryCnt:38,ppduPer:0.052632
+12-14 20:34:06.738 AdaBoostPredict# Ada,index:2,rssi:-62,chload:92,uldelay:1,rtt:29
+12-14 20:34:06.739 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:92,uldelay:1,rtt:47
+12-14 20:34:07.001 tick
+12-14 20:34:07.571 tick
+12-14 20:34:07.649 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:129,snr:36,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056817290,txBytes:631632288,rxPackets:988592,txPackets:665246,txFailed:2
+12-14 20:34:07.652 AIWifiInfo:txRate:1721,rxBytes:1056817290,txBytes:631632288,rxPackets:988592,txPackets:665246,txPpduRetryCnt:23,ppduPer:0.000000
+12-14 20:34:07.779 AdaBoostPredict# Ada,index:2,rssi:-61,chload:129,uldelay:1,rtt:26
+12-14 20:34:07.779 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:129,uldelay:1,rtt:33
+12-14 20:34:08.159 tick
+12-14 20:34:08.519 tick
+12-14 20:34:08.689 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:129,snr:36,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056817610,txBytes:631632288,rxPackets:988597,txPackets:665246,txFailed:2
+12-14 20:34:08.690 AIWifiInfo:txRate:1721,rxBytes:1056817610,txBytes:631632288,rxPackets:988597,txPackets:665246,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:08.827 AdaBoostPredict# Ada,index:2,rssi:-62,chload:129,uldelay:1,rtt:10
+12-14 20:34:08.828 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:129,uldelay:1,rtt:13
+12-14 20:34:09.307 tick
+12-14 20:34:09.526 tick
+12-14 20:34:09.712 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:129,snr:31,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056817674,txBytes:631632288,rxPackets:988598,txPackets:665246,txFailed:2
+12-14 20:34:09.712 AIWifiInfo:txRate:1721,rxBytes:1056817674,txBytes:631632288,rxPackets:988598,txPackets:665246,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:09.859 AdaBoostPredict# Ada,index:2,rssi:-62,chload:129,uldelay:1,rtt:4
+12-14 20:34:09.859 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:129,uldelay:1,rtt:5
+12-14 20:34:10.009 tick
+12-14 20:34:10.519 tick
+12-14 20:34:10.755 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:129,snr:31,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1950,rxBytes:1056817738,txBytes:631632288,rxPackets:988599,txPackets:665246,txFailed:2
+12-14 20:34:10.755 AIWifiInfo:txRate:1721,rxBytes:1056817738,txBytes:631632288,rxPackets:988599,txPackets:665246,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:10.901 AdaBoostPredict# Ada,index:2,rssi:-64,chload:129,uldelay:1,rtt:1
+12-14 20:34:10.902 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:129,uldelay:1,rtt:2
+12-14 20:34:11.022 tick
+12-14 20:34:11.518 tick
+12-14 20:34:11.790 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:129,snr:29,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1056820200,txBytes:631635177,rxPackets:988608,txPackets:665254,txFailed:2
+12-14 20:34:11.791 AIWifiInfo:txRate:1721,rxBytes:1056820200,txBytes:631635177,rxPackets:988608,txPackets:665254,txPpduRetryCnt:9,ppduPer:0.111111
+12-14 20:34:11.944 AdaBoostPredict# Ada,index:2,rssi:-62,chload:129,uldelay:1,rtt:18
+12-14 20:34:11.944 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:129,uldelay:1,rtt:18
+12-14 20:34:12.118 tick
+12-14 20:34:12.518 tick
+12-14 20:34:12.811 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:129,snr:35,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1056820392,txBytes:631635177,rxPackets:988611,txPackets:665254,txFailed:2
+12-14 20:34:12.812 AIWifiInfo:txRate:1721,rxBytes:1056820392,txBytes:631635177,rxPackets:988611,txPackets:665254,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:12.979 AdaBoostPredict# Ada,index:2,rssi:-64,chload:129,uldelay:1,rtt:7
+12-14 20:34:12.980 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:129,uldelay:1,rtt:7
+12-14 20:34:13.029 tick
+12-14 20:34:13.620 tick
+12-14 20:34:13.843 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:129,snr:34,ulDelay:6,txLinkSpeed:1721,rxLinkSpeed:1463,rxBytes:1056821012,txBytes:631635329,rxPackets:988620,txPackets:665256,txFailed:2
+12-14 20:34:13.845 AIWifiInfo:txRate:1721,rxBytes:1056821012,txBytes:631635329,rxPackets:988620,txPackets:665256,txPpduRetryCnt:3,ppduPer:0.333333
+12-14 20:34:14.000 tick
+12-14 20:34:14.018 AdaBoostPredict# Ada,index:2,rssi:-62,chload:129,uldelay:6,rtt:19
+12-14 20:34:14.018 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:129,uldelay:6,rtt:19
+12-14 20:34:14.515 tick
+12-14 20:34:14.877 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:134,snr:37,ulDelay:10,txLinkSpeed:1549,rxLinkSpeed:1755,rxBytes:1058143787,txBytes:631733006,rxPackets:989605,txPackets:665627,txFailed:2
+12-14 20:34:14.880 AIWifiInfo:txRate:1549,rxBytes:1058143787,txBytes:631733006,rxPackets:989605,txPackets:665627,txPpduRetryCnt:607,ppduPer:0.388797
+12-14 20:34:15.000 tick
+12-14 20:34:15.059 AdaBoostPredict# Ada,index:2,rssi:-61,chload:134,uldelay:10,rtt:20
+12-14 20:34:15.059 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:134,uldelay:10,rtt:20
+12-14 20:34:15.718 tick
+12-14 20:34:15.896 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:134,snr:30,ulDelay:10,txLinkSpeed:1549,rxLinkSpeed:1755,rxBytes:1058143787,txBytes:631733006,rxPackets:989605,txPackets:665627,txFailed:2
+12-14 20:34:15.899 AIWifiInfo:txRate:1549,rxBytes:1058143787,txBytes:631733006,rxPackets:989605,txPackets:665627,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:16.001 tick
+12-14 20:34:16.098 AdaBoostPredict# Ada,index:2,rssi:-62,chload:134,uldelay:10,rtt:8
+12-14 20:34:16.099 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:134,uldelay:10,rtt:8
+12-14 20:34:16.518 tick
+12-14 20:34:16.949 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:134,snr:33,ulDelay:7,txLinkSpeed:1549,rxLinkSpeed:1755,rxBytes:1058143962,txBytes:631733224,rxPackets:989607,txPackets:665630,txFailed:2
+12-14 20:34:16.949 AIWifiInfo:txRate:1549,rxBytes:1058143962,txBytes:631733224,rxPackets:989607,txPackets:665630,txPpduRetryCnt:3,ppduPer:0.000000
+12-14 20:34:17.013 tick
+12-14 20:34:17.140 AdaBoostPredict# Ada,index:2,rssi:-62,chload:134,uldelay:7,rtt:27
+12-14 20:34:17.141 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:134,uldelay:7,rtt:27
+12-14 20:34:17.529 tick
+12-14 20:34:17.980 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:134,snr:36,ulDelay:28,txLinkSpeed:1549,rxLinkSpeed:1755,rxBytes:1058144214,txBytes:631733278,rxPackets:989611,txPackets:665631,txFailed:2
+12-14 20:34:17.982 AIWifiInfo:txRate:1549,rxBytes:1058144214,txBytes:631733278,rxPackets:989611,txPackets:665631,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:34:18.144 tick
+12-14 20:34:18.183 AdaBoostPredict# Ada,index:2,rssi:-62,chload:134,uldelay:28,rtt:10
+12-14 20:34:18.184 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:134,uldelay:28,rtt:10
+12-14 20:34:18.519 tick
+12-14 20:34:19.006 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:125,snr:35,ulDelay:28,txLinkSpeed:1549,rxLinkSpeed:10,rxBytes:1058144640,txBytes:631733320,rxPackets:989618,txPackets:665632,txFailed:2
+12-14 20:34:19.008 AIWifiInfo:txRate:1549,rxBytes:1058144640,txBytes:631733320,rxPackets:989618,txPackets:665632,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:19.220 AdaBoostPredict# Ada,index:2,rssi:-62,chload:125,uldelay:28,rtt:4
+12-14 20:34:19.220 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:125,uldelay:28,rtt:4
+12-14 20:34:19.731 tick
+12-14 20:34:20.007 tick
+12-14 20:34:20.034 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:125,snr:31,ulDelay:28,txLinkSpeed:1549,rxLinkSpeed:10,rxBytes:1058144640,txBytes:631733320,rxPackets:989618,txPackets:665632,txFailed:2
+12-14 20:34:20.034 AIWifiInfo:txRate:1549,rxBytes:1058144640,txBytes:631733320,rxPackets:989618,txPackets:665632,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:20.257 AdaBoostPredict# Ada,index:2,rssi:-63,chload:125,uldelay:28,rtt:1
+12-14 20:34:20.258 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:125,uldelay:28,rtt:1
+12-14 20:34:20.500 tick
+12-14 20:34:21.006 tick
+12-14 20:34:21.052 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:125,snr:34,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:731,rxBytes:1058484012,txBytes:631782165,rxPackets:989941,txPackets:665832,txFailed:2
+12-14 20:34:21.053 AIWifiInfo:txRate:1721,rxBytes:1058484012,txBytes:631782165,rxPackets:989941,txPackets:665832,txPpduRetryCnt:527,ppduPer:0.620493
+12-14 20:34:21.303 AdaBoostPredict# Ada,index:2,rssi:-62,chload:125,uldelay:1,rtt:52
+12-14 20:34:21.304 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:125,uldelay:1,rtt:52
+12-14 20:34:21.518 tick
+12-14 20:34:22.000 tick
+12-14 20:34:22.064 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:553,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1316,rxBytes:1058575093,txBytes:631811812,rxPackets:990048,txPackets:665934,txFailed:2
+12-14 20:34:22.065 AIWifiInfo:txRate:1721,rxBytes:1058575093,txBytes:631811812,rxPackets:990048,txPackets:665934,txPpduRetryCnt:139,ppduPer:0.258993
+12-14 20:34:22.339 AdaBoostPredict# Ada,index:2,rssi:-63,chload:553,uldelay:1,rtt:57
+12-14 20:34:22.340 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:553,uldelay:1,rtt:77
+12-14 20:34:22.510 tick
+12-14 20:34:23.018 tick
+12-14 20:34:23.087 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:115,snr:30,ulDelay:7,txLinkSpeed:1463,rxLinkSpeed:878,rxBytes:1058586746,txBytes:631860782,rxPackets:990097,txPackets:665999,txFailed:2
+12-14 20:34:23.087 AIWifiInfo:txRate:1463,rxBytes:1058586746,txBytes:631860782,rxPackets:990097,txPackets:665999,txPpduRetryCnt:117,ppduPer:0.444444
+12-14 20:34:23.379 AdaBoostPredict# Ada,index:2,rssi:-62,chload:115,uldelay:7,rtt:50
+12-14 20:34:23.379 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:115,uldelay:7,rtt:43
+12-14 20:34:23.608 tick
+12-14 20:34:24.102 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:115,snr:33,ulDelay:2,txLinkSpeed:1463,rxLinkSpeed:975,rxBytes:1058586970,txBytes:631861329,rxPackets:990099,txPackets:666005,txFailed:2
+12-14 20:34:24.103 AIWifiInfo:txRate:1463,rxBytes:1058586970,txBytes:631861329,rxPackets:990099,txPackets:666005,txPpduRetryCnt:6,ppduPer:0.000000
+12-14 20:34:24.422 AdaBoostPredict# Ada,index:2,rssi:-62,chload:115,uldelay:2,rtt:59
+12-14 20:34:24.422 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:115,uldelay:2,rtt:56
+12-14 20:34:24.519 tick
+12-14 20:34:25.006 tick
+12-14 20:34:25.108 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:161,snr:33,ulDelay:2,txLinkSpeed:1463,rxLinkSpeed:1219,rxBytes:1058589988,txBytes:631867870,rxPackets:990118,txPackets:666027,txFailed:2
+12-14 20:34:25.108 AIWifiInfo:txRate:1463,rxBytes:1058589988,txBytes:631867870,rxPackets:990118,txPackets:666027,txPpduRetryCnt:30,ppduPer:0.266667
+12-14 20:34:25.458 AdaBoostPredict# Ada,index:2,rssi:-61,chload:161,uldelay:2,rtt:38
+12-14 20:34:25.459 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:161,uldelay:2,rtt:37
+12-14 20:34:25.502 tick
+12-14 20:34:26.024 tick
+12-14 20:34:26.120 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:269,snr:34,ulDelay:6,txLinkSpeed:1950,rxLinkSpeed:1316,rxBytes:1059261192,txBytes:631908665,rxPackets:990611,txPackets:666236,txFailed:2
+12-14 20:34:26.121 AIWifiInfo:txRate:1950,rxBytes:1059261192,txBytes:631908665,rxPackets:990611,txPackets:666236,txPpduRetryCnt:305,ppduPer:0.314754
+12-14 20:34:26.500 tick
+12-14 20:34:26.500 AdaBoostPredict# Ada,index:2,rssi:-61,chload:269,uldelay:6,rtt:27
+12-14 20:34:26.501 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:269,uldelay:6,rtt:26
+12-14 20:34:27.000 tick
+12-14 20:34:27.132 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:404,snr:30,ulDelay:1,txLinkSpeed:2065,rxLinkSpeed:1755,rxBytes:1060345116,txBytes:631969713,rxPackets:991423,txPackets:666528,txFailed:2
+12-14 20:34:27.134 AIWifiInfo:txRate:2065,rxBytes:1060345116,txBytes:631969713,rxPackets:991423,txPackets:666528,txPpduRetryCnt:504,ppduPer:0.424603
+12-14 20:34:27.539 tick
+12-14 20:34:27.540 AdaBoostPredict# Ada,index:2,rssi:-62,chload:404,uldelay:1,rtt:22
+12-14 20:34:27.540 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:404,uldelay:1,rtt:22
+12-14 20:34:28.028 tick
+12-14 20:34:28.143 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:446,snr:33,ulDelay:7,txLinkSpeed:2065,rxLinkSpeed:1463,rxBytes:1062517660,txBytes:632009669,rxPackets:992939,txPackets:666993,txFailed:2
+12-14 20:34:28.145 AIWifiInfo:txRate:2065,rxBytes:1062517660,txBytes:632009669,rxPackets:992939,txPackets:666993,txPpduRetryCnt:619,ppduPer:0.260097
+12-14 20:34:28.518 tick
+12-14 20:34:28.584 AdaBoostPredict# Ada,index:2,rssi:-63,chload:446,uldelay:7,rtt:20
+12-14 20:34:28.584 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:446,uldelay:7,rtt:20
+12-14 20:34:29.001 tick
+12-14 20:34:29.149 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:257,snr:32,ulDelay:10,txLinkSpeed:1755,rxLinkSpeed:1463,rxBytes:1063966123,txBytes:632037093,rxPackets:993945,txPackets:667373,txFailed:2
+12-14 20:34:29.151 AIWifiInfo:txRate:1755,rxBytes:1063966123,txBytes:632037093,rxPackets:993945,txPackets:667373,txPpduRetryCnt:703,ppduPer:0.466572
+12-14 20:34:29.518 tick
+12-14 20:34:29.617 AdaBoostPredict# Ada,index:2,rssi:-62,chload:257,uldelay:10,rtt:19
+12-14 20:34:29.617 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:257,uldelay:10,rtt:19
+12-14 20:34:30.028 tick
+12-14 20:34:30.188 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:257,snr:29,ulDelay:5,txLinkSpeed:1950,rxLinkSpeed:1755,rxBytes:1064488999,txBytes:632057594,rxPackets:994327,txPackets:667479,txFailed:2
+12-14 20:34:30.189 AIWifiInfo:txRate:1950,rxBytes:1064488999,txBytes:632057594,rxPackets:994327,txPackets:667479,txPpduRetryCnt:206,ppduPer:0.417476
+12-14 20:34:30.503 tick
+12-14 20:34:30.663 AdaBoostPredict# Ada,index:2,rssi:-62,chload:257,uldelay:5,rtt:23
+12-14 20:34:30.665 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:257,uldelay:5,rtt:23
+12-14 20:34:31.022 tick
+12-14 20:34:31.203 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:293,snr:34,ulDelay:6,txLinkSpeed:1950,rxLinkSpeed:1755,rxBytes:1064493113,txBytes:632124800,rxPackets:994361,txPackets:667533,txFailed:2
+12-14 20:34:31.203 AIWifiInfo:txRate:1950,rxBytes:1064493113,txBytes:632124800,rxPackets:994361,txPackets:667533,txPpduRetryCnt:68,ppduPer:0.205882
+12-14 20:34:31.519 tick
+12-14 20:34:31.698 AdaBoostPredict# Ada,index:2,rssi:-63,chload:293,uldelay:6,rtt:9
+12-14 20:34:31.698 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:293,uldelay:6,rtt:9
+12-14 20:34:32.000 tick
+12-14 20:34:32.232 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:163,snr:29,ulDelay:3,txLinkSpeed:1950,rxLinkSpeed:1755,rxBytes:1064493282,txBytes:632124956,rxPackets:994363,txPackets:667535,txFailed:2
+12-14 20:34:32.233 AIWifiInfo:txRate:1950,rxBytes:1064493282,txBytes:632124956,rxPackets:994363,txPackets:667535,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:34:32.519 tick
+12-14 20:34:32.739 AdaBoostPredict# Ada,index:2,rssi:-64,chload:163,uldelay:3,rtt:3
+12-14 20:34:32.739 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:163,uldelay:3,rtt:3
+12-14 20:34:33.063 tick
+12-14 20:34:33.241 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:163,snr:28,ulDelay:4,txLinkSpeed:1950,rxLinkSpeed:1463,rxBytes:1065153406,txBytes:632137218,rxPackets:994825,txPackets:667691,txFailed:2
+12-14 20:34:33.242 AIWifiInfo:txRate:1950,rxBytes:1065153406,txBytes:632137218,rxPackets:994825,txPackets:667691,txPpduRetryCnt:391,ppduPer:0.641944
+12-14 20:34:33.619 tick
+12-14 20:34:33.781 AdaBoostPredict# Ada,index:2,rssi:-65,chload:163,uldelay:4,rtt:32
+12-14 20:34:33.782 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:163,uldelay:4,rtt:32
+12-14 20:34:34.029 tick
+12-14 20:34:34.263 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:163,snr:22,ulDelay:19,txLinkSpeed:1625,rxLinkSpeed:1463,rxBytes:1065154750,txBytes:632137350,rxPackets:994846,txPackets:667693,txFailed:2
+12-14 20:34:34.265 AIWifiInfo:txRate:1625,rxBytes:1065154750,txBytes:632137350,rxPackets:994846,txPackets:667693,txPpduRetryCnt:54,ppduPer:0.666667
+12-14 20:34:34.519 tick
+12-14 20:34:34.820 AdaBoostPredict# Ada,index:2,rssi:-63,chload:163,uldelay:19,rtt:12
+12-14 20:34:34.820 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:163,uldelay:19,rtt:12
+12-14 20:34:35.008 tick
+12-14 20:34:35.276 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:163,snr:24,ulDelay:6,txLinkSpeed:1755,rxLinkSpeed:1463,rxBytes:1065154814,txBytes:632137440,rxPackets:994847,txPackets:667694,txFailed:2
+12-14 20:34:35.279 AIWifiInfo:txRate:1755,rxBytes:1065154814,txBytes:632137440,rxPackets:994847,txPackets:667694,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:34:35.589 tick
+12-14 20:34:35.859 AdaBoostPredict# Ada,index:2,rssi:-64,chload:163,uldelay:6,rtt:4
+12-14 20:34:35.859 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:163,uldelay:6,rtt:4
+12-14 20:34:36.021 tick
+12-14 20:34:36.290 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:34,ulDelay:1,txLinkSpeed:1755,rxLinkSpeed:1463,rxBytes:1065154923,txBytes:632137658,rxPackets:994848,txPackets:667697,txFailed:2
+12-14 20:34:36.291 AIWifiInfo:txRate:1755,rxBytes:1065154923,txBytes:632137658,rxPackets:994848,txPackets:667697,txPpduRetryCnt:14,ppduPer:0.785714
+12-14 20:34:36.518 tick
+12-14 20:34:36.898 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:1,rtt:14
+12-14 20:34:36.900 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:1,rtt:14
+12-14 20:34:37.029 tick
+12-14 20:34:37.295 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:32,ulDelay:1,txLinkSpeed:1755,rxLinkSpeed:1463,rxBytes:1065157101,txBytes:632140567,rxPackets:994864,txPackets:667716,txFailed:2
+12-14 20:34:37.300 AIWifiInfo:txRate:1755,rxBytes:1065157101,txBytes:632140567,rxPackets:994864,txPackets:667716,txPpduRetryCnt:47,ppduPer:0.595745
+12-14 20:34:37.638 tick
+12-14 20:34:37.942 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:1,rtt:30
+12-14 20:34:37.942 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:1,rtt:30
+12-14 20:34:38.001 tick
+12-14 20:34:38.322 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-66,chload:321,snr:25,ulDelay:6,txLinkSpeed:1755,rxLinkSpeed:1463,rxBytes:1065157655,txBytes:632140633,rxPackets:994871,txPackets:667717,txFailed:2
+12-14 20:34:38.323 AIWifiInfo:txRate:1755,rxBytes:1065157655,txBytes:632140633,rxPackets:994871,txPackets:667717,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:34:38.350 wlan0: Event SCAN_STARTED
+12-14 20:34:38.507 tick
+12-14 20:34:38.978 AdaBoostPredict# Ada,index:2,rssi:-66,chload:321,uldelay:6,rtt:12
+12-14 20:34:38.978 AdaBoostPredict# Ada_app,index:2,rssi:-66,chload:321,uldelay:6,rtt:12
+12-14 20:34:39.000 tick
+12-14 20:34:39.346 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:29,ulDelay:6,txLinkSpeed:1755,rxLinkSpeed:1463,rxBytes:1065157715,txBytes:632140633,rxPackets:994872,txPackets:667717,txFailed:2
+12-14 20:34:39.347 AIWifiInfo:txRate:1755,rxBytes:1065157715,txBytes:632140633,rxPackets:994872,txPackets:667717,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:39.501 tick
+12-14 20:34:40.020 tick
+12-14 20:34:40.020 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:6,rtt:19
+12-14 20:34:40.021 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:6,rtt:19
+12-14 20:34:40.372 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:30,ulDelay:1,txLinkSpeed:1316,rxLinkSpeed:878,rxBytes:1065164077,txBytes:632161142,rxPackets:994894,txPackets:667744,txFailed:2
+12-14 20:34:40.373 AIWifiInfo:txRate:1316,rxBytes:1065164077,txBytes:632161142,rxPackets:994894,txPackets:667744,txPpduRetryCnt:129,ppduPer:0.790698
+12-14 20:34:40.518 tick
+12-14 20:34:41.025 tick
+12-14 20:34:41.065 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:21
+12-14 20:34:41.066 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:21
+12-14 20:34:41.399 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:35,ulDelay:1,txLinkSpeed:1316,rxLinkSpeed:878,rxBytes:1065164250,txBytes:632161294,rxPackets:994896,txPackets:667746,txFailed:2
+12-14 20:34:41.400 AIWifiInfo:txRate:1316,rxBytes:1065164250,txBytes:632161294,rxPackets:994896,txPackets:667746,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:34:41.599 tick
+12-14 20:34:42.000 tick
+12-14 20:34:42.098 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:8
+12-14 20:34:42.099 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:8
+12-14 20:34:42.422 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:35,ulDelay:4,txLinkSpeed:1316,rxLinkSpeed:878,rxBytes:1065164250,txBytes:632161384,rxPackets:994896,txPackets:667747,txFailed:2
+12-14 20:34:42.424 AIWifiInfo:txRate:1316,rxBytes:1065164250,txBytes:632161384,rxPackets:994896,txPackets:667747,txPpduRetryCnt:3,ppduPer:0.666667
+12-14 20:34:42.519 tick
+12-14 20:34:43.018 tick
+12-14 20:34:43.140 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:4,rtt:3
+12-14 20:34:43.140 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:4,rtt:3
+12-14 20:34:43.443 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:27,ulDelay:4,txLinkSpeed:1316,rxLinkSpeed:878,rxBytes:1065164570,txBytes:632161384,rxPackets:994901,txPackets:667747,txFailed:2
+12-14 20:34:43.446 AIWifiInfo:txRate:1316,rxBytes:1065164570,txBytes:632161384,rxPackets:994901,txPackets:667747,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:43.598 tick
+12-14 20:34:44.119 tick
+12-14 20:34:44.180 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:4,rtt:1
+12-14 20:34:44.190 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:4,rtt:1
+12-14 20:34:44.461 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:32,ulDelay:2,txLinkSpeed:1032,rxLinkSpeed:878,rxBytes:1065164782,txBytes:632161458,rxPackets:994904,txPackets:667748,txFailed:2
+12-14 20:34:44.462 AIWifiInfo:txRate:1032,rxBytes:1065164782,txBytes:632161458,rxPackets:994904,txPackets:667748,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:34:44.518 tick
+12-14 20:34:45.008 tick
+12-14 20:34:45.218 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:2,rtt:21
+12-14 20:34:45.218 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:2,rtt:21
+12-14 20:34:45.481 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:58,ulDelay:2,txLinkSpeed:1032,rxLinkSpeed:878,rxBytes:1065164782,txBytes:632161458,rxPackets:994904,txPackets:667748,txFailed:2
+12-14 20:34:45.482 AIWifiInfo:txRate:1032,rxBytes:1065164782,txBytes:632161458,rxPackets:994904,txPackets:667748,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:45.500 tick
+12-14 20:34:46.015 tick
+12-14 20:34:46.260 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:2,rtt:8
+12-14 20:34:46.261 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:2,rtt:8
+12-14 20:34:46.494 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:30,ulDelay:1,txLinkSpeed:1316,rxLinkSpeed:878,rxBytes:1065164955,txBytes:632161695,rxPackets:994906,txPackets:667751,txFailed:2
+12-14 20:34:46.496 AIWifiInfo:txRate:1316,rxBytes:1065164955,txBytes:632161695,rxPackets:994906,txPackets:667751,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:34:46.511 tick
+12-14 20:34:47.003 tick
+12-14 20:34:47.300 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:1,rtt:27
+12-14 20:34:47.301 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:1,rtt:27
+12-14 20:34:47.500 tick
+12-14 20:34:47.512 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:34,ulDelay:5,txLinkSpeed:1083,rxLinkSpeed:878,rxBytes:1065165410,txBytes:632161815,rxPackets:994913,txPackets:667753,txFailed:2
+12-14 20:34:47.512 AIWifiInfo:txRate:1083,rxBytes:1065165410,txBytes:632161815,rxPackets:994913,txPackets:667753,txPpduRetryCnt:7,ppduPer:0.571429
+12-14 20:34:48.107 tick
+12-14 20:34:48.340 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:5,rtt:10
+12-14 20:34:48.340 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:5,rtt:10
+12-14 20:34:48.519 tick
+12-14 20:34:48.543 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:34,ulDelay:5,txLinkSpeed:1083,rxLinkSpeed:878,rxBytes:1065165966,txBytes:632161815,rxPackets:994922,txPackets:667753,txFailed:2
+12-14 20:34:48.544 AIWifiInfo:txRate:1083,rxBytes:1065165966,txBytes:632161815,rxPackets:994922,txPackets:667753,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:49.009 tick
+12-14 20:34:49.385 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:5,rtt:90
+12-14 20:34:49.385 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:5,rtt:4
+12-14 20:34:49.573 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:321,snr:33,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1170,rxBytes:1065172743,txBytes:632163733,rxPackets:994934,txPackets:667762,txFailed:2
+12-14 20:34:49.574 AIWifiInfo:txRate:1376,rxBytes:1065172743,txBytes:632163733,rxPackets:994934,txPackets:667762,txPpduRetryCnt:12,ppduPer:0.250000
+12-14 20:34:50.020 tick
+12-14 20:34:50.424 AdaBoostPredict# Ada,index:2,rssi:-62,chload:321,uldelay:1,rtt:36
+12-14 20:34:50.426 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:321,uldelay:1,rtt:1
+12-14 20:34:50.509 tick
+12-14 20:34:50.580 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:33,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:878,rxBytes:1065172848,txBytes:632163928,rxPackets:994935,txPackets:667764,txFailed:2
+12-14 20:34:50.583 AIWifiInfo:txRate:1376,rxBytes:1065172848,txBytes:632163928,rxPackets:994935,txPackets:667764,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:34:51.005 tick
+12-14 20:34:51.458 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:49
+12-14 20:34:51.459 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:34
+12-14 20:34:51.534 tick
+12-14 20:34:51.603 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:32,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:878,rxBytes:1065173299,txBytes:632164612,rxPackets:994941,txPackets:667774,txFailed:2
+12-14 20:34:51.607 AIWifiInfo:txRate:1376,rxBytes:1065173299,txBytes:632164612,rxPackets:994941,txPackets:667774,txPpduRetryCnt:11,ppduPer:0.090909
+12-14 20:34:52.024 tick
+12-14 20:34:52.499 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:19
+12-14 20:34:52.499 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:13
+12-14 20:34:52.500 tick
+12-14 20:34:52.624 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:34,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:878,rxBytes:1065173483,txBytes:632164612,rxPackets:994944,txPackets:667774,txFailed:2
+12-14 20:34:52.626 AIWifiInfo:txRate:1376,rxBytes:1065173483,txBytes:632164612,rxPackets:994944,txPackets:667774,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:53.095 tick
+12-14 20:34:53.541 tick
+12-14 20:34:53.542 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:7
+12-14 20:34:53.546 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:5
+12-14 20:34:53.651 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:34,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:878,rxBytes:1065173927,txBytes:632164612,rxPackets:994951,txPackets:667774,txFailed:2
+12-14 20:34:53.652 AIWifiInfo:txRate:1376,rxBytes:1065173927,txBytes:632164612,rxPackets:994951,txPackets:667774,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:54.015 tick
+12-14 20:34:54.519 tick
+12-14 20:34:54.581 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:2
+12-14 20:34:54.581 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:2
+12-14 20:34:54.660 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:32,ulDelay:5,txLinkSpeed:1376,rxLinkSpeed:10,rxBytes:1065173991,txBytes:632164923,rxPackets:994952,txPackets:667777,txFailed:2
+12-14 20:34:54.661 AIWifiInfo:txRate:1376,rxBytes:1065173991,txBytes:632164923,rxPackets:994952,txPackets:667777,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:34:55.005 tick
+12-14 20:34:55.500 tick
+12-14 20:34:55.617 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:5,rtt:31
+12-14 20:34:55.618 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:5,rtt:31
+12-14 20:34:55.683 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:34,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065176912,txBytes:632170435,rxPackets:994970,txPackets:667793,txFailed:2
+12-14 20:34:55.684 AIWifiInfo:txRate:1376,rxBytes:1065176912,txBytes:632170435,rxPackets:994970,txPackets:667793,txPpduRetryCnt:21,ppduPer:0.190476
+12-14 20:34:56.022 tick
+12-14 20:34:56.523 tick
+12-14 20:34:56.663 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:12
+12-14 20:34:56.664 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:12
+12-14 20:34:56.708 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:33,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:10,rxBytes:1065177169,txBytes:632170671,rxPackets:994974,txPackets:667797,txFailed:2
+12-14 20:34:56.708 AIWifiInfo:txRate:1376,rxBytes:1065177169,txBytes:632170671,rxPackets:994974,txPackets:667797,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:34:57.138 tick
+12-14 20:34:57.561 tick
+12-14 20:34:57.707 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:23
+12-14 20:34:57.707 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:23
+12-14 20:34:57.714 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:32,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065177483,txBytes:632170791,rxPackets:994979,txPackets:667799,txFailed:2
+12-14 20:34:57.715 AIWifiInfo:txRate:1376,rxBytes:1065177483,txBytes:632170791,rxPackets:994979,txPackets:667799,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:34:58.029 tick
+12-14 20:34:58.500 tick
+12-14 20:34:58.732 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:321,snr:32,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065177803,txBytes:632170791,rxPackets:994984,txPackets:667799,txFailed:2
+12-14 20:34:58.732 AIWifiInfo:txRate:1376,rxBytes:1065177803,txBytes:632170791,rxPackets:994984,txPackets:667799,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:34:58.737 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:9
+12-14 20:34:58.737 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:9
+12-14 20:34:59.000 tick
+12-14 20:34:59.565 tick
+12-14 20:34:59.761 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:308,snr:31,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065184548,txBytes:632172796,rxPackets:994995,txPackets:667809,txFailed:2
+12-14 20:34:59.764 AIWifiInfo:txRate:1376,rxBytes:1065184548,txBytes:632172796,rxPackets:994995,txPackets:667809,txPpduRetryCnt:11,ppduPer:0.090909
+12-14 20:34:59.779 AdaBoostPredict# Ada,index:2,rssi:-64,chload:321,uldelay:1,rtt:76
+12-14 20:34:59.780 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:321,uldelay:1,rtt:3
+12-14 20:35:00.001 tick
+12-14 20:35:00.500 tick
+12-14 20:35:00.767 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:308,snr:34,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1065196656,txBytes:632208280,rxPackets:995037,txPackets:667863,txFailed:2
+12-14 20:35:00.767 AIWifiInfo:txRate:1376,rxBytes:1065196656,txBytes:632208280,rxPackets:995037,txPackets:667863,txPpduRetryCnt:73,ppduPer:0.260274
+12-14 20:35:00.817 AdaBoostPredict# Ada,index:2,rssi:-63,chload:308,uldelay:1,rtt:52
+12-14 20:35:00.817 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:308,uldelay:1,rtt:20
+12-14 20:35:01.015 tick
+12-14 20:35:01.685 tick
+12-14 20:35:01.782 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:130,snr:33,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065200429,txBytes:632214117,rxPackets:995065,txPackets:667892,txFailed:2
+12-14 20:35:01.783 AIWifiInfo:txRate:1376,rxBytes:1065200429,txBytes:632214117,rxPackets:995065,txPackets:667892,txPpduRetryCnt:34,ppduPer:0.147059
+12-14 20:35:01.861 AdaBoostPredict# Ada,index:2,rssi:-63,chload:130,uldelay:1,rtt:51
+12-14 20:35:01.862 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:130,uldelay:1,rtt:8
+12-14 20:35:02.156 tick
+12-14 20:35:02.519 tick
+12-14 20:35:02.798 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:130,snr:33,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065200493,txBytes:632214117,rxPackets:995066,txPackets:667892,txFailed:2
+12-14 20:35:02.799 AIWifiInfo:txRate:1376,rxBytes:1065200493,txBytes:632214117,rxPackets:995066,txPackets:667892,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:35:02.904 AdaBoostPredict# Ada,index:2,rssi:-65,chload:130,uldelay:1,rtt:20
+12-14 20:35:02.904 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:130,uldelay:1,rtt:3
+12-14 20:35:03.019 tick
+12-14 20:35:03.500 tick
+12-14 20:35:03.839 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:130,snr:33,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065200813,txBytes:632214117,rxPackets:995071,txPackets:667892,txFailed:2
+12-14 20:35:03.840 AIWifiInfo:txRate:1376,rxBytes:1065200813,txBytes:632214117,rxPackets:995071,txPackets:667892,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:35:03.947 AdaBoostPredict# Ada,index:2,rssi:-65,chload:130,uldelay:1,rtt:8
+12-14 20:35:03.947 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:130,uldelay:1,rtt:1
+12-14 20:35:04.029 tick
+12-14 20:35:04.519 tick
+12-14 20:35:04.880 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:130,snr:30,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065200937,txBytes:632214315,rxPackets:995073,txPackets:667895,txFailed:2
+12-14 20:35:04.881 AIWifiInfo:txRate:1376,rxBytes:1065200937,txBytes:632214315,rxPackets:995073,txPackets:667895,txPpduRetryCnt:3,ppduPer:0.000000
+12-14 20:35:04.986 AdaBoostPredict# Ada,index:2,rssi:-63,chload:130,uldelay:1,rtt:3
+12-14 20:35:05.001 tick
+12-14 20:35:05.523 tick
+12-14 20:35:05.907 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:130,snr:30,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065201117,txBytes:632214315,rxPackets:995076,txPackets:667895,txFailed:2
+12-14 20:35:05.908 AIWifiInfo:txRate:1376,rxBytes:1065201117,txBytes:632214315,rxPackets:995076,txPackets:667895,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:35:06.000 tick
+12-14 20:35:06.027 AdaBoostPredict# Ada,index:2,rssi:-65,chload:130,uldelay:1,rtt:1
+12-14 20:35:06.518 tick
+12-14 20:35:06.940 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:130,snr:32,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065205267,txBytes:632234912,rxPackets:995108,txPackets:667926,txFailed:2
+12-14 20:35:06.943 AIWifiInfo:txRate:1376,rxBytes:1065205267,txBytes:632234912,rxPackets:995108,txPackets:667926,txPpduRetryCnt:40,ppduPer:0.225000
+12-14 20:35:07.029 tick
+12-14 20:35:07.060 AdaBoostPredict# Ada,index:2,rssi:-63,chload:130,uldelay:1,rtt:19
+12-14 20:35:07.060 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:130,uldelay:1,rtt:33
+12-14 20:35:07.639 tick
+12-14 20:35:07.966 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:130,snr:29,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065205890,txBytes:632235341,rxPackets:995114,txPackets:667930,txFailed:2
+12-14 20:35:07.968 AIWifiInfo:txRate:1376,rxBytes:1065205890,txBytes:632235341,rxPackets:995114,txPackets:667930,txPpduRetryCnt:4,ppduPer:0.000000
+12-14 20:35:08.001 tick
+12-14 20:35:08.105 AdaBoostPredict# Ada,index:2,rssi:-65,chload:130,uldelay:1,rtt:7
+12-14 20:35:08.105 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:130,uldelay:1,rtt:13
+12-14 20:35:08.519 tick
+12-14 20:35:09.002 tick
+12-14 20:35:09.004 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-66,chload:130,snr:32,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065207070,txBytes:632235341,rxPackets:995121,txPackets:667930,txFailed:2
+12-14 20:35:09.006 AIWifiInfo:txRate:1376,rxBytes:1065207070,txBytes:632235341,rxPackets:995121,txPackets:667930,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:35:09.042 wlan0: Event SCAN_STARTED
+12-14 20:35:09.140 AdaBoostPredict# Ada,index:2,rssi:-66,chload:130,uldelay:1,rtt:2
+12-14 20:35:09.140 AdaBoostPredict# Ada_app,index:2,rssi:-66,chload:130,uldelay:1,rtt:5
+12-14 20:35:09.667 tick
+12-14 20:35:10.011 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:130,snr:35,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1065207934,txBytes:632235341,rxPackets:995123,txPackets:667930,txFailed:2
+12-14 20:35:10.016 AIWifiInfo:txRate:1376,rxBytes:1065207934,txBytes:632235341,rxPackets:995123,txPackets:667930,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:35:10.178 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:130,uldelay:1,rtt:2
+12-14 20:35:10.518 tick
+12-14 20:35:11.000 tick
+12-14 20:35:11.018 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:130,snr:33,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1065433173,txBytes:632244788,rxPackets:995287,txPackets:668029,txFailed:2
+12-14 20:35:11.018 AIWifiInfo:txRate:1376,rxBytes:1065433173,txBytes:632244788,rxPackets:995287,txPackets:668029,txPpduRetryCnt:111,ppduPer:0.108108
+12-14 20:35:11.217 AdaBoostPredict# Ada,index:2,rssi:-63,chload:130,uldelay:1,rtt:37
+12-14 20:35:11.217 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:130,uldelay:1,rtt:22
+12-14 20:35:11.500 tick
+12-14 20:35:12.024 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:260,snr:33,ulDelay:11,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1066723618,txBytes:632376315,rxPackets:996264,txPackets:668485,txFailed:2
+12-14 20:35:12.025 AIWifiInfo:txRate:1376,rxBytes:1066723618,txBytes:632376315,rxPackets:996264,txPackets:668485,txPpduRetryCnt:731,ppduPer:0.376197
+12-14 20:35:12.258 AdaBoostPredict# Ada,index:2,rssi:-63,chload:260,uldelay:11,rtt:42
+12-14 20:35:12.259 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:260,uldelay:11,rtt:36
+12-14 20:35:12.501 tick
+12-14 20:35:13.000 tick
+12-14 20:35:13.028 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:260,snr:33,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1067073692,txBytes:632404514,rxPackets:996547,txPackets:668610,txFailed:2
+12-14 20:35:13.030 AIWifiInfo:txRate:1376,rxBytes:1067073692,txBytes:632404514,rxPackets:996547,txPackets:668610,txPpduRetryCnt:151,ppduPer:0.172185
+12-14 20:35:13.299 AdaBoostPredict# Ada,index:2,rssi:-63,chload:260,uldelay:1,rtt:37
+12-14 20:35:13.302 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:260,uldelay:1,rtt:35
+12-14 20:35:13.519 tick
+12-14 20:35:14.050 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:260,snr:29,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1067074405,txBytes:632411848,rxPackets:996551,txPackets:668619,txFailed:2
+12-14 20:35:14.051 AIWifiInfo:txRate:1376,rxBytes:1067074405,txBytes:632411848,rxPackets:996551,txPackets:668619,txPpduRetryCnt:10,ppduPer:0.100000
+12-14 20:35:14.340 AdaBoostPredict# Ada,index:2,rssi:-63,chload:260,uldelay:1,rtt:14
+12-14 20:35:14.340 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:260,uldelay:1,rtt:14
+12-14 20:35:14.519 tick
+12-14 20:35:15.005 tick
+12-14 20:35:15.076 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:260,snr:53,ulDelay:5,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1067074602,txBytes:632411988,rxPackets:996553,txPackets:668621,txFailed:2
+12-14 20:35:15.077 AIWifiInfo:txRate:1376,rxBytes:1067074602,txBytes:632411988,rxPackets:996553,txPackets:668621,txPpduRetryCnt:2,ppduPer:0.000000
+12-14 20:35:15.379 AdaBoostPredict# Ada,index:2,rssi:-64,chload:260,uldelay:5,rtt:5
+12-14 20:35:15.379 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:260,uldelay:5,rtt:5
+12-14 20:35:15.524 tick
+12-14 20:35:16.021 tick
+12-14 20:35:16.085 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:260,snr:34,ulDelay:2,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1067089746,txBytes:632416002,rxPackets:996588,txPackets:668642,txFailed:2
+12-14 20:35:16.085 AIWifiInfo:txRate:1376,rxBytes:1067089746,txBytes:632416002,rxPackets:996588,txPackets:668642,txPpduRetryCnt:23,ppduPer:0.086957
+12-14 20:35:16.418 AdaBoostPredict# Ada,index:2,rssi:-63,chload:260,uldelay:2,rtt:33
+12-14 20:35:16.419 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:260,uldelay:2,rtt:33
+12-14 20:35:16.518 tick
+12-14 20:35:17.119 tick
+12-14 20:35:17.134 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:301,snr:32,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1067921355,txBytes:632444050,rxPackets:997168,txPackets:668992,txFailed:2
+12-14 20:35:17.135 AIWifiInfo:txRate:1376,rxBytes:1067921355,txBytes:632444050,rxPackets:997168,txPackets:668992,txPpduRetryCnt:375,ppduPer:0.069333
+12-14 20:35:17.467 AdaBoostPredict# Ada,index:2,rssi:-64,chload:301,uldelay:1,rtt:58
+12-14 20:35:17.467 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:301,uldelay:1,rtt:58
+12-14 20:35:17.540 tick
+12-14 20:35:18.000 tick
+12-14 20:35:18.143 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:327,snr:32,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1068200003,txBytes:632455458,rxPackets:997400,txPackets:669105,txFailed:2
+12-14 20:35:18.144 AIWifiInfo:txRate:1376,rxBytes:1068200003,txBytes:632455458,rxPackets:997400,txPackets:669105,txPpduRetryCnt:158,ppduPer:0.278481
+12-14 20:35:18.498 AdaBoostPredict# Ada,index:2,rssi:-63,chload:327,uldelay:1,rtt:58
+12-14 20:35:18.498 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:327,uldelay:1,rtt:58
+12-14 20:35:18.500 tick
+12-14 20:35:19.000 tick
+12-14 20:35:19.183 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:224,snr:34,ulDelay:5,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1068544479,txBytes:632466310,rxPackets:997659,txPackets:669231,txFailed:2
+12-14 20:35:19.186 AIWifiInfo:txRate:1376,rxBytes:1068544479,txBytes:632466310,rxPackets:997659,txPackets:669231,txPpduRetryCnt:210,ppduPer:0.400000
+12-14 20:35:19.540 tick
+12-14 20:35:19.540 AdaBoostPredict# Ada,index:2,rssi:-64,chload:224,uldelay:5,rtt:62
+12-14 20:35:19.541 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:224,uldelay:5,rtt:62
+12-14 20:35:20.008 tick
+12-14 20:35:20.199 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:309,snr:33,ulDelay:36,txLinkSpeed:1376,rxLinkSpeed:1463,rxBytes:1068596772,txBytes:632476561,rxPackets:997720,txPackets:669275,txFailed:2
+12-14 20:35:20.200 AIWifiInfo:txRate:1376,rxBytes:1068596772,txBytes:632476561,rxPackets:997720,txPackets:669275,txPpduRetryCnt:52,ppduPer:0.250000
+12-14 20:35:20.518 tick
+12-14 20:35:20.577 AdaBoostPredict# Ada,index:2,rssi:-64,chload:309,uldelay:36,rtt:168
+12-14 20:35:20.577 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:309,uldelay:36,rtt:168
+12-14 20:35:21.021 tick
+12-14 20:35:21.215 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:396,snr:33,ulDelay:4,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1069142867,txBytes:632508321,rxPackets:998129,txPackets:669488,txFailed:2
+12-14 20:35:21.216 AIWifiInfo:txRate:1376,rxBytes:1069142867,txBytes:632508321,rxPackets:998129,txPackets:669488,txPpduRetryCnt:248,ppduPer:0.125000
+12-14 20:35:21.618 tick
+12-14 20:35:21.619 AdaBoostPredict# Ada,index:2,rssi:-64,chload:396,uldelay:4,rtt:147
+12-14 20:35:21.619 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:396,uldelay:4,rtt:147
+12-14 20:35:22.028 tick
+12-14 20:35:22.255 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:473,snr:58,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:878,rxBytes:1069572171,txBytes:632523293,rxPackets:998450,txPackets:669651,txFailed:2
+12-14 20:35:22.256 AIWifiInfo:txRate:1376,rxBytes:1069572171,txBytes:632523293,rxPackets:998450,txPackets:669651,txPpduRetryCnt:228,ppduPer:0.280702
+12-14 20:35:22.502 tick
+12-14 20:35:22.659 AdaBoostPredict# Ada,index:2,rssi:-64,chload:473,uldelay:1,rtt:95
+12-14 20:35:22.659 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:473,uldelay:1,rtt:95
+12-14 20:35:23.095 tick
+12-14 20:35:23.289 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:473,snr:55,ulDelay:1,txLinkSpeed:1376,rxLinkSpeed:1316,rxBytes:1069576990,txBytes:632523993,rxPackets:998461,txPackets:669657,txFailed:2
+12-14 20:35:23.291 AIWifiInfo:txRate:1376,rxBytes:1069576990,txBytes:632523993,rxPackets:998461,txPackets:669657,txPpduRetryCnt:6,ppduPer:0.000000
+12-14 20:35:23.584 tick
+12-14 20:35:23.700 AdaBoostPredict# Ada,index:2,rssi:-65,chload:473,uldelay:1,rtt:38
+12-14 20:35:23.700 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:473,uldelay:1,rtt:38
+12-14 20:35:24.017 tick
+12-14 20:35:24.307 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:96,snr:31,ulDelay:1,txLinkSpeed:1463,rxLinkSpeed:1316,rxBytes:1069579497,txBytes:632525922,rxPackets:998472,txPackets:669667,txFailed:2
+12-14 20:35:24.307 AIWifiInfo:txRate:1463,rxBytes:1069579497,txBytes:632525922,rxPackets:998472,txPackets:669667,txPpduRetryCnt:10,ppduPer:0.000000
+12-14 20:35:24.519 tick
+12-14 20:35:24.739 AdaBoostPredict# Ada,index:2,rssi:-64,chload:96,uldelay:1,rtt:76
+12-14 20:35:24.739 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:96,uldelay:1,rtt:76
+12-14 20:35:25.000 tick
+12-14 20:35:25.311 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:96,snr:31,ulDelay:1,txLinkSpeed:1463,rxLinkSpeed:1219,rxBytes:1070031220,txBytes:632569376,rxPackets:998849,txPackets:669894,txFailed:2
+12-14 20:35:25.311 AIWifiInfo:txRate:1463,rxBytes:1070031220,txBytes:632569376,rxPackets:998849,txPackets:669894,txPpduRetryCnt:300,ppduPer:0.243333
+12-14 20:35:25.513 tick
+12-14 20:35:25.781 AdaBoostPredict# Ada,index:2,rssi:-63,chload:96,uldelay:1,rtt:62
+12-14 20:35:25.784 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:96,uldelay:1,rtt:62
+12-14 20:35:26.022 tick
+12-14 20:35:26.317 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:171,snr:33,ulDelay:7,txLinkSpeed:1463,rxLinkSpeed:1219,rxBytes:1070042294,txBytes:632591673,rxPackets:998883,txPackets:669935,txFailed:2
+12-14 20:35:26.318 AIWifiInfo:txRate:1463,rxBytes:1070042294,txBytes:632591673,rxPackets:998883,txPackets:669935,txPpduRetryCnt:51,ppduPer:0.196078
+12-14 20:35:26.519 tick
+12-14 20:35:26.820 AdaBoostPredict# Ada,index:2,rssi:-63,chload:171,uldelay:7,rtt:168
+12-14 20:35:26.820 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:171,uldelay:7,rtt:168
+12-14 20:35:27.017 tick
+12-14 20:35:27.326 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:171,snr:32,ulDelay:1,txLinkSpeed:1549,rxLinkSpeed:1219,rxBytes:1070120273,txBytes:632594592,rxPackets:998940,txPackets:669959,txFailed:2
+12-14 20:35:27.327 AIWifiInfo:txRate:1549,rxBytes:1070120273,txBytes:632594592,rxPackets:998940,txPackets:669959,txPpduRetryCnt:34,ppduPer:0.411765
+12-14 20:35:27.518 tick
+12-14 20:35:27.857 AdaBoostPredict# Ada,index:2,rssi:-63,chload:171,uldelay:1,rtt:179
+12-14 20:35:27.857 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:171,uldelay:1,rtt:179
+12-14 20:35:28.000 tick
+12-14 20:35:28.331 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:661,snr:32,ulDelay:1,txLinkSpeed:1549,rxLinkSpeed:1219,rxBytes:1070730367,txBytes:632612832,rxPackets:999389,txPackets:670146,txFailed:2
+12-14 20:35:28.331 AIWifiInfo:txRate:1549,rxBytes:1070730367,txBytes:632612832,rxPackets:999389,txPackets:670146,txPpduRetryCnt:224,ppduPer:0.147321
+12-14 20:35:28.517 tick
+12-14 20:35:28.908 AdaBoostPredict# Ada,index:2,rssi:-63,chload:661,uldelay:1,rtt:86
+12-14 20:35:28.909 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:661,uldelay:1,rtt:86
+12-14 20:35:29.007 tick
+12-14 20:35:29.362 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:205,snr:31,ulDelay:1,txLinkSpeed:1549,rxLinkSpeed:1434,rxBytes:1071015126,txBytes:632627862,rxPackets:999628,txPackets:670271,txFailed:2
+12-14 20:35:29.363 AIWifiInfo:txRate:1549,rxBytes:1071015126,txBytes:632627862,rxPackets:999628,txPackets:670271,txPpduRetryCnt:159,ppduPer:0.213836
+12-14 20:35:29.618 tick
+12-14 20:35:29.937 AdaBoostPredict# Ada,index:2,rssi:-63,chload:205,uldelay:1,rtt:51
+12-14 20:35:29.938 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:205,uldelay:1,rtt:51
+12-14 20:35:30.023 tick
+12-14 20:35:30.374 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:308,snr:31,ulDelay:2,txLinkSpeed:1549,rxLinkSpeed:1434,rxBytes:1071166888,txBytes:632684844,rxPackets:999773,txPackets:670368,txFailed:2
+12-14 20:35:30.375 AIWifiInfo:txRate:1549,rxBytes:1071166888,txBytes:632684844,rxPackets:999773,txPackets:670368,txPpduRetryCnt:139,ppduPer:0.302158
+12-14 20:35:30.500 tick
+12-14 20:35:30.977 AdaBoostPredict# Ada,index:2,rssi:-63,chload:308,uldelay:2,rtt:43
+12-14 20:35:30.977 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:308,uldelay:2,rtt:43
+12-14 20:35:31.018 tick
+12-14 20:35:31.382 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:155,snr:33,ulDelay:1,txLinkSpeed:1549,rxLinkSpeed:1434,rxBytes:1071364757,txBytes:632737779,rxPackets:999945,txPackets:670469,txFailed:2
+12-14 20:35:31.385 AIWifiInfo:txRate:1549,rxBytes:1071364757,txBytes:632737779,rxPackets:999945,txPackets:670469,txPpduRetryCnt:107,ppduPer:0.056075
+12-14 20:35:31.606 tick
+12-14 20:35:32.018 tick
+12-14 20:35:32.019 AdaBoostPredict# Ada,index:2,rssi:-63,chload:155,uldelay:1,rtt:48
+12-14 20:35:32.021 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:155,uldelay:1,rtt:42
+12-14 20:35:32.411 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:155,snr:32,ulDelay:2,txLinkSpeed:1549,rxLinkSpeed:1434,rxBytes:1071412295,txBytes:632759422,rxPackets:1000002,txPackets:670511,txFailed:2
+12-14 20:35:32.413 AIWifiInfo:txRate:1549,rxBytes:1071412295,txBytes:632759422,rxPackets:1000002,txPackets:670511,txPpduRetryCnt:48,ppduPer:0.125000
+12-14 20:35:32.519 tick
+12-14 20:35:33.022 tick
+12-14 20:35:33.057 AdaBoostPredict# Ada,index:2,rssi:-63,chload:155,uldelay:2,rtt:35
+12-14 20:35:33.057 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:155,uldelay:2,rtt:32
+12-14 20:35:33.427 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:451,snr:35,ulDelay:1,txLinkSpeed:1549,rxLinkSpeed:1434,rxBytes:1071473529,txBytes:632798863,rxPackets:1000064,txPackets:670566,txFailed:2
+12-14 20:35:33.428 AIWifiInfo:txRate:1549,rxBytes:1071473529,txBytes:632798863,rxPackets:1000064,txPackets:670566,txPpduRetryCnt:75,ppduPer:0.266667
+12-14 20:35:33.533 tick
+12-14 20:35:34.029 tick
+12-14 20:35:34.097 AdaBoostPredict# Ada,index:2,rssi:-62,chload:451,uldelay:1,rtt:38
+12-14 20:35:34.097 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:451,uldelay:1,rtt:36
+12-14 20:35:34.456 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:661,snr:32,ulDelay:24,txLinkSpeed:1549,rxLinkSpeed:1434,rxBytes:1071680672,txBytes:632819053,rxPackets:1000239,txPackets:670661,txFailed:2
+12-14 20:35:34.458 AIWifiInfo:txRate:1549,rxBytes:1071680672,txBytes:632819053,rxPackets:1000239,txPackets:670661,txPpduRetryCnt:120,ppduPer:0.233333
+12-14 20:35:34.498 AVCODEC_JANK_FAULT LAST_FLUSH_TIME:1797251733591574#DURATION:906343
+12-14 20:35:34.500 tick
+12-14 20:35:35.003 tick
+12-14 20:35:35.138 AdaBoostPredict# Ada,index:2,rssi:-62,chload:661,uldelay:24,rtt:43
+12-14 20:35:35.138 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:661,uldelay:24,rtt:42
+12-14 20:35:35.469 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-61,chload:419,snr:32,ulDelay:1,txLinkSpeed:1549,rxLinkSpeed:1434,rxBytes:1071957760,txBytes:632831431,rxPackets:1000454,txPackets:670751,txFailed:2
+12-14 20:35:35.470 AIWifiInfo:txRate:1549,rxBytes:1071957760,txBytes:632831431,rxPackets:1000454,txPackets:670751,txPpduRetryCnt:132,ppduPer:0.295455
+12-14 20:35:35.517 tick
+12-14 20:35:36.022 tick
+12-14 20:35:36.180 AdaBoostPredict# Ada,index:2,rssi:-61,chload:419,uldelay:1,rtt:45
+12-14 20:35:36.180 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:419,uldelay:1,rtt:44
+12-14 20:35:36.473 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:241,snr:32,ulDelay:1,txLinkSpeed:1549,rxLinkSpeed:1434,rxBytes:1072029908,txBytes:632834491,rxPackets:1000522,txPackets:670793,txFailed:2
+12-14 20:35:36.474 AIWifiInfo:txRate:1549,rxBytes:1072029908,txBytes:632834491,rxPackets:1000522,txPackets:670793,txPpduRetryCnt:49,ppduPer:0.142857
+12-14 20:35:36.512 tick
+12-14 20:35:37.029 tick
+12-14 20:35:37.219 AdaBoostPredict# Ada,index:2,rssi:-62,chload:241,uldelay:1,rtt:45
+12-14 20:35:37.219 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:241,uldelay:1,rtt:44
+12-14 20:35:37.487 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:241,snr:33,ulDelay:1,txLinkSpeed:1463,rxLinkSpeed:1434,rxBytes:1072149205,txBytes:632837640,rxPackets:1000621,txPackets:670835,txFailed:2
+12-14 20:35:37.489 AIWifiInfo:txRate:1463,rxBytes:1072149205,txBytes:632837640,rxPackets:1000621,txPackets:670835,txPpduRetryCnt:55,ppduPer:0.236364
+12-14 20:35:37.502 tick
+12-14 20:35:38.009 tick
+12-14 20:35:38.259 AdaBoostPredict# Ada,index:2,rssi:-63,chload:241,uldelay:1,rtt:43
+12-14 20:35:38.259 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:241,uldelay:1,rtt:42
+12-14 20:35:38.501 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:307,snr:31,ulDelay:2,txLinkSpeed:1625,rxLinkSpeed:1434,rxBytes:1072751133,txBytes:632887231,rxPackets:1001127,txPackets:671118,txFailed:2
+12-14 20:35:38.504 AIWifiInfo:txRate:1625,rxBytes:1072751133,txBytes:632887231,rxPackets:1001127,txPackets:671118,txPpduRetryCnt:722,ppduPer:0.619114
+12-14 20:35:39.000 tick
+12-14 20:35:39.300 AdaBoostPredict# Ada,index:2,rssi:-63,chload:307,uldelay:2,rtt:41
+12-14 20:35:39.300 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:307,uldelay:2,rtt:40
+12-14 20:35:39.509 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:31,ulDelay:1,txLinkSpeed:1316,rxLinkSpeed:1434,rxBytes:1073582335,txBytes:632917931,rxPackets:1001726,txPackets:671415,txFailed:2
+12-14 20:35:39.509 AIWifiInfo:txRate:1316,rxBytes:1073582335,txBytes:632917931,rxPackets:1001726,txPackets:671415,txPpduRetryCnt:745,ppduPer:0.591946
+12-14 20:35:40.006 tick
+12-14 20:35:40.339 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:47
+12-14 20:35:40.339 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:47
+12-14 20:35:40.502 tick
+12-14 20:35:40.524 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:321,snr:31,ulDelay:1,txLinkSpeed:1316,rxLinkSpeed:1434,rxBytes:1073872109,txBytes:632933888,rxPackets:1001951,txPackets:671539,txFailed:2
+12-14 20:35:40.524 AIWifiInfo:txRate:1316,rxBytes:1073872109,txBytes:632933888,rxPackets:1001951,txPackets:671539,txPpduRetryCnt:148,ppduPer:0.168919
+12-14 20:35:41.006 tick
+12-14 20:35:41.379 AdaBoostPredict# Ada,index:2,rssi:-63,chload:321,uldelay:1,rtt:43
+12-14 20:35:41.379 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:321,uldelay:1,rtt:43
+12-14 20:35:41.517 tick
+12-14 20:35:41.542 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:203,snr:30,ulDelay:1,txLinkSpeed:1463,rxLinkSpeed:1434,rxBytes:1074207519,txBytes:632959505,rxPackets:1002201,txPackets:671660,txFailed:2
+12-14 20:35:41.545 AIWifiInfo:txRate:1463,rxBytes:1074207519,txBytes:632959505,rxPackets:1002201,txPackets:671660,txPpduRetryCnt:279,ppduPer:0.562724
+12-14 20:35:42.078 tick
+12-14 20:35:42.421 AdaBoostPredict# Ada,index:2,rssi:-62,chload:203,uldelay:1,rtt:47
+12-14 20:35:42.421 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:203,uldelay:1,rtt:47
+12-14 20:35:42.503 tick
+12-14 20:35:42.547 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:203,snr:32,ulDelay:1,txLinkSpeed:1463,rxLinkSpeed:1434,rxBytes:1074219813,txBytes:632961051,rxPackets:1002216,txPackets:671672,txFailed:2
+12-14 20:35:42.547 AIWifiInfo:txRate:1463,rxBytes:1074219813,txBytes:632961051,rxPackets:1002216,txPackets:671672,txPpduRetryCnt:15,ppduPer:0.200000
+12-14 20:35:43.002 tick
+12-14 20:35:43.458 AdaBoostPredict# Ada,index:2,rssi:-63,chload:203,uldelay:1,rtt:44
+12-14 20:35:43.459 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:203,uldelay:1,rtt:44
+12-14 20:35:43.500 tick
+12-14 20:35:43.556 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:484,snr:30,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1097,rxBytes:1075064845,txBytes:633046027,rxPackets:1002874,txPackets:671980,txFailed:2
+12-14 20:35:43.563 AIWifiInfo:txRate:1721,rxBytes:1075064845,txBytes:633046027,rxPackets:1002874,txPackets:671980,txPpduRetryCnt:635,ppduPer:0.514961
+12-14 20:35:44.058 tick
+12-14 20:35:44.498 AdaBoostPredict# Ada,index:2,rssi:-63,chload:484,uldelay:1,rtt:35
+12-14 20:35:44.499 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:484,uldelay:1,rtt:35
+12-14 20:35:44.503 tick
+12-14 20:35:44.569 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:562,snr:31,ulDelay:2,txLinkSpeed:1549,rxLinkSpeed:1219,rxBytes:1076366219,txBytes:633071805,rxPackets:1003784,txPackets:672314,txFailed:2
+12-14 20:35:44.570 AIWifiInfo:txRate:1549,rxBytes:1076366219,txBytes:633071805,rxPackets:1003784,txPackets:672314,txPpduRetryCnt:520,ppduPer:0.357692
+12-14 20:35:45.000 tick
+12-14 20:35:45.538 tick
+12-14 20:35:45.541 AdaBoostPredict# Ada,index:2,rssi:-63,chload:562,uldelay:2,rtt:43
+12-14 20:35:45.543 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:562,uldelay:2,rtt:43
+12-14 20:35:45.575 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:418,snr:29,ulDelay:5,txLinkSpeed:1625,rxLinkSpeed:1434,rxBytes:1076661825,txBytes:633084020,rxPackets:1004016,txPackets:672437,txFailed:2
+12-14 20:35:45.575 AIWifiInfo:txRate:1625,rxBytes:1076661825,txBytes:633084020,rxPackets:1004016,txPackets:672437,txPpduRetryCnt:142,ppduPer:0.133803
+12-14 20:35:46.022 tick
+12-14 20:35:46.518 tick
+12-14 20:35:46.585 AdaBoostPredict# Ada,index:2,rssi:-64,chload:418,uldelay:5,rtt:44
+12-14 20:35:46.585 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:418,uldelay:5,rtt:44
+12-14 20:35:46.593 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:169,snr:30,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1219,rxBytes:1077486699,txBytes:633105126,rxPackets:1004602,txPackets:672677,txFailed:2
+12-14 20:35:46.594 AIWifiInfo:txRate:1721,rxBytes:1077486699,txBytes:633105126,rxPackets:1004602,txPackets:672677,txPpduRetryCnt:282,ppduPer:0.148936
+12-14 20:35:47.008 tick
+12-14 20:35:47.504 tick
+12-14 20:35:47.602 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:140,snr:31,ulDelay:6,txLinkSpeed:1721,rxLinkSpeed:1434,rxBytes:1078073069,txBytes:633146026,rxPackets:1005054,txPackets:672931,txFailed:2
+12-14 20:35:47.603 AIWifiInfo:txRate:1721,rxBytes:1078073069,txBytes:633146026,rxPackets:1005054,txPackets:672931,txPpduRetryCnt:679,ppduPer:0.643593
+12-14 20:35:47.624 AdaBoostPredict# Ada,index:2,rssi:-63,chload:169,uldelay:1,rtt:36
+12-14 20:35:47.625 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:169,uldelay:1,rtt:36
+12-14 20:35:48.013 tick
+12-14 20:35:48.517 tick
+12-14 20:35:48.623 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:221,snr:33,ulDelay:3,txLinkSpeed:1625,rxLinkSpeed:1549,rxBytes:1078688560,txBytes:633157506,rxPackets:1005504,txPackets:673072,txFailed:2
+12-14 20:35:48.625 AIWifiInfo:txRate:1625,rxBytes:1078688560,txBytes:633157506,rxPackets:1005504,txPackets:673072,txPpduRetryCnt:650,ppduPer:0.764615
+12-14 20:35:48.658 AdaBoostPredict# Ada,index:2,rssi:-62,chload:140,uldelay:6,rtt:30
+12-14 20:35:48.659 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:140,uldelay:6,rtt:30
+12-14 20:35:49.029 tick
+12-14 20:35:49.500 tick
+12-14 20:35:49.628 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:221,snr:32,ulDelay:6,txLinkSpeed:1625,rxLinkSpeed:1376,rxBytes:1078700718,txBytes:633162836,rxPackets:1005554,txPackets:673111,txFailed:2
+12-14 20:35:49.630 AIWifiInfo:txRate:1625,rxBytes:1078700718,txBytes:633162836,rxPackets:1005554,txPackets:673111,txPpduRetryCnt:53,ppduPer:0.264151
+12-14 20:35:49.700 AdaBoostPredict# Ada,index:2,rssi:-63,chload:221,uldelay:6,rtt:56
+12-14 20:35:49.700 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:221,uldelay:6,rtt:56
+12-14 20:35:50.027 tick
+12-14 20:35:50.519 tick
+12-14 20:35:50.670 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:115,snr:31,ulDelay:1,txLinkSpeed:1463,rxLinkSpeed:1376,rxBytes:1078702105,txBytes:633165877,rxPackets:1005563,txPackets:673129,txFailed:2
+12-14 20:35:50.671 AIWifiInfo:txRate:1463,rxBytes:1078702105,txBytes:633165877,rxPackets:1005563,txPackets:673129,txPpduRetryCnt:30,ppduPer:0.400000
+12-14 20:35:50.740 AdaBoostPredict# Ada,index:2,rssi:-63,chload:115,uldelay:1,rtt:77
+12-14 20:35:50.740 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:115,uldelay:1,rtt:22
+12-14 20:35:51.022 tick
+12-14 20:35:51.513 tick
+12-14 20:35:51.690 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:115,snr:28,ulDelay:1,txLinkSpeed:1463,rxLinkSpeed:1376,rxBytes:1078707428,txBytes:633169272,rxPackets:1005579,txPackets:673153,txFailed:2
+12-14 20:35:51.693 AIWifiInfo:txRate:1463,rxBytes:1078707428,txBytes:633169272,rxPackets:1005579,txPackets:673153,txPpduRetryCnt:26,ppduPer:0.076923
+12-14 20:35:51.782 AdaBoostPredict# Ada,index:2,rssi:-63,chload:115,uldelay:1,rtt:52
+12-14 20:35:51.783 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:115,uldelay:1,rtt:30
+12-14 20:35:52.008 tick
+12-14 20:35:52.514 tick
+12-14 20:35:52.702 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:115,snr:32,ulDelay:1,txLinkSpeed:1625,rxLinkSpeed:1376,rxBytes:1079100027,txBytes:633181013,rxPackets:1005868,txPackets:673286,txFailed:2
+12-14 20:35:52.704 AIWifiInfo:txRate:1625,rxBytes:1079100027,txBytes:633181013,rxPackets:1005868,txPackets:673286,txPpduRetryCnt:241,ppduPer:0.460581
+12-14 20:35:52.830 AdaBoostPredict# Ada,index:2,rssi:-64,chload:115,uldelay:1,rtt:35
+12-14 20:35:52.831 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:115,uldelay:1,rtt:27
+12-14 20:35:53.098 tick
+12-14 20:35:53.514 tick
+12-14 20:35:53.709 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:115,snr:33,ulDelay:1,txLinkSpeed:1721,rxLinkSpeed:1625,rxBytes:1079112094,txBytes:633186214,rxPackets:1005898,txPackets:673319,txFailed:2
+12-14 20:35:53.710 AIWifiInfo:txRate:1721,rxBytes:1079112094,txBytes:633186214,rxPackets:1005898,txPackets:673319,txPpduRetryCnt:37,ppduPer:0.027027
+12-14 20:35:53.874 AdaBoostPredict# Ada,index:2,rssi:-64,chload:115,uldelay:1,rtt:212
+12-14 20:35:53.874 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:115,uldelay:1,rtt:50
+12-14 20:35:54.000 tick
+12-14 20:35:54.509 tick
+12-14 20:35:54.713 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-60,chload:150,snr:36,ulDelay:4,txLinkSpeed:1721,rxLinkSpeed:86,rxBytes:1079132809,txBytes:633189269,rxPackets:1005923,txPackets:673341,txFailed:2
+12-14 20:35:54.714 AIWifiInfo:txRate:1721,rxBytes:1079132809,txBytes:633189269,rxPackets:1005923,txPackets:673341,txPpduRetryCnt:22,ppduPer:0.045455
+12-14 20:35:54.899 AdaBoostPredict# Ada,index:2,rssi:-60,chload:150,uldelay:4,rtt:392
+12-14 20:35:54.900 AdaBoostPredict# Ada_app,index:2,rssi:-60,chload:150,uldelay:4,rtt:71
+12-14 20:35:55.002 tick
+12-14 20:35:55.573 tick
+12-14 20:35:55.725 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:150,snr:35,ulDelay:5,txLinkSpeed:1950,rxLinkSpeed:1625,rxBytes:1079497158,txBytes:633200291,rxPackets:1006175,txPackets:673461,txFailed:2
+12-14 20:35:55.726 AIWifiInfo:txRate:1950,rxBytes:1079497158,txBytes:633200291,rxPackets:1006175,txPackets:673461,txPpduRetryCnt:155,ppduPer:0.225806
+12-14 20:35:55.951 AdaBoostPredict# Ada,index:2,rssi:-64,chload:150,uldelay:5,rtt:206
+12-14 20:35:55.951 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:150,uldelay:5,rtt:78
+12-14 20:35:56.002 tick
+12-14 20:35:56.520 tick
+12-14 20:35:56.735 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:150,snr:32,ulDelay:1,txLinkSpeed:1950,rxLinkSpeed:1950,rxBytes:1079516274,txBytes:633205548,rxPackets:1006217,txPackets:673502,txFailed:2
+12-14 20:35:56.736 AIWifiInfo:txRate:1950,rxBytes:1079516274,txBytes:633205548,rxPackets:1006217,txPackets:673502,txPpduRetryCnt:66,ppduPer:0.378788
+12-14 20:35:56.982 AdaBoostPredict# Ada,index:2,rssi:-63,chload:150,uldelay:1,rtt:103
+12-14 20:35:56.983 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:150,uldelay:1,rtt:44
+12-14 20:35:57.210 tick
+12-14 20:35:57.718 tick
+12-14 20:35:57.749 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:161,snr:34,ulDelay:1,txLinkSpeed:2065,rxLinkSpeed:1625,rxBytes:1080293036,txBytes:633220168,rxPackets:1006774,txPackets:673670,txFailed:2
+12-14 20:35:57.750 AIWifiInfo:txRate:2065,rxBytes:1080293036,txBytes:633220168,rxPackets:1006774,txPackets:673670,txPpduRetryCnt:259,ppduPer:0.351351
+12-14 20:35:58.014 tick
+12-14 20:35:58.019 AdaBoostPredict# Ada,index:2,rssi:-62,chload:161,uldelay:1,rtt:54
+12-14 20:35:58.019 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:161,uldelay:1,rtt:30
+12-14 20:35:58.515 tick
+12-14 20:35:58.778 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:161,snr:58,ulDelay:1,txLinkSpeed:2065,rxLinkSpeed:1625,rxBytes:1080293292,txBytes:633220168,rxPackets:1006778,txPackets:673670,txFailed:2
+12-14 20:35:58.779 AIWifiInfo:txRate:2065,rxBytes:1080293292,txBytes:633220168,rxPackets:1006778,txPackets:673670,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:35:59.059 tick
+12-14 20:35:59.059 AdaBoostPredict# Ada,index:2,rssi:-63,chload:161,uldelay:1,rtt:21
+12-14 20:35:59.064 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:161,uldelay:1,rtt:12
+12-14 20:35:59.504 tick
+12-14 20:35:59.808 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:161,snr:34,ulDelay:1,txLinkSpeed:2065,rxLinkSpeed:1625,rxBytes:1080293480,txBytes:633220168,rxPackets:1006781,txPackets:673670,txFailed:2
+12-14 20:35:59.809 AIWifiInfo:txRate:2065,rxBytes:1080293480,txBytes:633220168,rxPackets:1006781,txPackets:673670,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:00.002 tick
+12-14 20:36:00.100 AdaBoostPredict# Ada,index:2,rssi:-63,chload:161,uldelay:1,rtt:8
+12-14 20:36:00.101 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:161,uldelay:1,rtt:4
+12-14 20:36:00.518 tick
+12-14 20:36:00.813 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:161,snr:33,ulDelay:1,txLinkSpeed:2065,rxLinkSpeed:1625,rxBytes:1080298126,txBytes:633226315,rxPackets:1006789,txPackets:673684,txFailed:2
+12-14 20:36:00.815 AIWifiInfo:txRate:2065,rxBytes:1080298126,txBytes:633226315,rxPackets:1006789,txPackets:673684,txPpduRetryCnt:25,ppduPer:0.440000
+12-14 20:36:01.001 tick
+12-14 20:36:01.138 AdaBoostPredict# Ada,index:2,rssi:-62,chload:161,uldelay:1,rtt:33
+12-14 20:36:01.138 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:161,uldelay:1,rtt:22
+12-14 20:36:01.500 tick
+12-14 20:36:01.864 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-62,chload:125,snr:31,ulDelay:1,txLinkSpeed:2065,rxLinkSpeed:1755,rxBytes:1080700764,txBytes:633254460,rxPackets:1007101,txPackets:673802,txFailed:2
+12-14 20:36:01.868 AIWifiInfo:txRate:2065,rxBytes:1080700764,txBytes:633254460,rxPackets:1007101,txPackets:673802,txPpduRetryCnt:138,ppduPer:0.144928
+12-14 20:36:02.098 tick
+12-14 20:36:02.177 AdaBoostPredict# Ada,index:2,rssi:-62,chload:125,uldelay:1,rtt:26
+12-14 20:36:02.178 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:125,uldelay:1,rtt:21
+12-14 20:36:02.519 tick
+12-14 20:36:02.893 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:125,snr:31,ulDelay:1,txLinkSpeed:2065,rxLinkSpeed:1755,rxBytes:1080700828,txBytes:633254460,rxPackets:1007102,txPackets:673802,txFailed:2
+12-14 20:36:02.894 AIWifiInfo:txRate:2065,rxBytes:1080700828,txBytes:633254460,rxPackets:1007102,txPackets:673802,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:03.113 tick
+12-14 20:36:03.218 AdaBoostPredict# Ada,index:2,rssi:-63,chload:125,uldelay:1,rtt:10
+12-14 20:36:03.218 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:125,uldelay:1,rtt:8
+12-14 20:36:03.598 tick
+12-14 20:36:03.926 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:125,snr:32,ulDelay:8,txLinkSpeed:2065,rxLinkSpeed:1755,rxBytes:1080701309,txBytes:633254552,rxPackets:1007108,txPackets:673803,txFailed:2
+12-14 20:36:03.927 AIWifiInfo:txRate:2065,rxBytes:1080701309,txBytes:633254552,rxPackets:1007108,txPackets:673803,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:36:04.019 tick
+12-14 20:36:04.260 AdaBoostPredict# Ada,index:2,rssi:-63,chload:125,uldelay:8,rtt:4
+12-14 20:36:04.261 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:125,uldelay:8,rtt:3
+12-14 20:36:04.518 tick
+12-14 20:36:04.960 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:125,snr:28,ulDelay:8,txLinkSpeed:2065,rxLinkSpeed:1755,rxBytes:1080701437,txBytes:633254552,rxPackets:1007110,txPackets:673803,txFailed:2
+12-14 20:36:04.960 AIWifiInfo:txRate:2065,rxBytes:1080701437,txBytes:633254552,rxPackets:1007110,txPackets:673803,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:05.002 tick
+12-14 20:36:05.304 AdaBoostPredict# Ada,index:2,rssi:-63,chload:125,uldelay:8,rtt:1
+12-14 20:36:05.304 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:125,uldelay:8,rtt:1
+12-14 20:36:05.563 tick
+12-14 20:36:05.988 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:125,snr:27,ulDelay:8,txLinkSpeed:2065,rxLinkSpeed:1755,rxBytes:1080701501,txBytes:633254552,rxPackets:1007111,txPackets:673803,txFailed:2
+12-14 20:36:05.989 AIWifiInfo:txRate:2065,rxBytes:1080701501,txBytes:633254552,rxPackets:1007111,txPackets:673803,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:06.003 tick
+12-14 20:36:06.340 AdaBoostPredict# Ada,index:2,rssi:-63,chload:125,uldelay:8,rtt:20
+12-14 20:36:06.341 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:125,uldelay:8,rtt:20
+12-14 20:36:06.519 tick
+12-14 20:36:07.010 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:172,snr:28,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:2194,rxBytes:1080713885,txBytes:633287882,rxPackets:1007162,txPackets:673856,txFailed:2
+12-14 20:36:07.011 AIWifiInfo:txRate:2167,rxBytes:1080713885,txBytes:633287882,rxPackets:1007162,txPackets:673856,txPpduRetryCnt:68,ppduPer:0.220588
+12-14 20:36:07.381 AdaBoostPredict# Ada,index:2,rssi:-63,chload:172,uldelay:1,rtt:24
+12-14 20:36:07.381 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:172,uldelay:1,rtt:24
+12-14 20:36:07.522 tick
+12-14 20:36:08.001 tick
+12-14 20:36:08.015 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:172,snr:32,ulDelay:3,txLinkSpeed:2167,rxLinkSpeed:2194,rxBytes:1080715758,txBytes:633292799,rxPackets:1007179,txPackets:673871,txFailed:2
+12-14 20:36:08.015 AIWifiInfo:txRate:2167,rxBytes:1080715758,txBytes:633292799,rxPackets:1007179,txPackets:673871,txPpduRetryCnt:17,ppduPer:0.117647
+12-14 20:36:08.419 AdaBoostPredict# Ada,index:2,rssi:-63,chload:172,uldelay:3,rtt:39
+12-14 20:36:08.421 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:172,uldelay:3,rtt:39
+12-14 20:36:08.519 tick
+12-14 20:36:09.000 tick
+12-14 20:36:09.032 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:286,snr:32,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:2194,rxBytes:1080717705,txBytes:633294015,rxPackets:1007189,txPackets:673875,txFailed:2
+12-14 20:36:09.033 AIWifiInfo:txRate:2167,rxBytes:1080717705,txBytes:633294015,rxPackets:1007189,txPackets:673875,txPpduRetryCnt:5,ppduPer:0.200000
+12-14 20:36:09.469 AdaBoostPredict# Ada,index:2,rssi:-63,chload:286,uldelay:1,rtt:15
+12-14 20:36:09.469 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:286,uldelay:1,rtt:15
+12-14 20:36:09.567 tick
+12-14 20:36:10.000 tick
+12-14 20:36:10.060 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:286,snr:32,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:2194,rxBytes:1080717769,txBytes:633294015,rxPackets:1007190,txPackets:673875,txFailed:2
+12-14 20:36:10.061 AIWifiInfo:txRate:2167,rxBytes:1080717769,txBytes:633294015,rxPackets:1007190,txPackets:673875,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:10.502 tick
+12-14 20:36:10.502 AdaBoostPredict# Ada,index:2,rssi:-63,chload:286,uldelay:1,rtt:6
+12-14 20:36:10.502 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:286,uldelay:1,rtt:6
+12-14 20:36:11.022 tick
+12-14 20:36:11.086 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:286,snr:33,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:2194,rxBytes:1080717833,txBytes:633294015,rxPackets:1007191,txPackets:673875,txFailed:2
+12-14 20:36:11.087 AIWifiInfo:txRate:2167,rxBytes:1080717833,txBytes:633294015,rxPackets:1007191,txPackets:673875,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:11.538 tick
+12-14 20:36:11.538 AdaBoostPredict# Ada,index:2,rssi:-63,chload:286,uldelay:1,rtt:2
+12-14 20:36:11.540 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:286,uldelay:1,rtt:2
+12-14 20:36:12.095 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:286,snr:30,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:2194,rxBytes:1080724494,txBytes:633296100,rxPackets:1007201,txPackets:673886,txFailed:2
+12-14 20:36:12.095 AIWifiInfo:txRate:2167,rxBytes:1080724494,txBytes:633296100,rxPackets:1007201,txPackets:673886,txPpduRetryCnt:20,ppduPer:0.450000
+12-14 20:36:12.520 tick
+12-14 20:36:12.582 AdaBoostPredict# Ada,index:2,rssi:-63,chload:286,uldelay:1,rtt:121
+12-14 20:36:13.029 tick
+12-14 20:36:13.101 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:286,snr:33,ulDelay:5,txLinkSpeed:2167,rxLinkSpeed:2194,rxBytes:1080725007,txBytes:633296318,rxPackets:1007209,txPackets:673889,txFailed:2
+12-14 20:36:13.104 AIWifiInfo:txRate:2167,rxBytes:1080725007,txBytes:633296318,rxPackets:1007209,txPackets:673889,txPpduRetryCnt:3,ppduPer:0.000000
+12-14 20:36:13.563 tick
+12-14 20:36:13.621 AdaBoostPredict# Ada,index:2,rssi:-64,chload:286,uldelay:5,rtt:48
+12-14 20:36:14.031 tick
+12-14 20:36:14.122 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-63,chload:286,snr:32,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:1950,rxBytes:1080729911,txBytes:633297516,rxPackets:1007218,txPackets:673897,txFailed:2
+12-14 20:36:14.123 AIWifiInfo:txRate:2167,rxBytes:1080729911,txBytes:633297516,rxPackets:1007218,txPackets:673897,txPpduRetryCnt:13,ppduPer:0.384615
+12-14 20:36:14.519 tick
+12-14 20:36:14.668 AdaBoostPredict# Ada,index:2,rssi:-63,chload:286,uldelay:1,rtt:50
+12-14 20:36:14.668 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:286,uldelay:1,rtt:53
+12-14 20:36:15.002 tick
+12-14 20:36:15.155 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:286,snr:30,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:1755,rxBytes:1081119157,txBytes:633306428,rxPackets:1007498,txPackets:674015,txFailed:2
+12-14 20:36:15.156 AIWifiInfo:txRate:2167,rxBytes:1081119157,txBytes:633306428,rxPackets:1007498,txPackets:674015,txPpduRetryCnt:198,ppduPer:0.404040
+12-14 20:36:15.520 tick
+12-14 20:36:15.703 AdaBoostPredict# Ada,index:2,rssi:-64,chload:286,uldelay:1,rtt:54
+12-14 20:36:15.703 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:286,uldelay:1,rtt:55
+12-14 20:36:16.022 tick
+12-14 20:36:16.166 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:286,snr:30,ulDelay:7,txLinkSpeed:2167,rxLinkSpeed:1755,rxBytes:1081119221,txBytes:633306514,rxPackets:1007499,txPackets:674016,txFailed:2
+12-14 20:36:16.168 AIWifiInfo:txRate:2167,rxBytes:1081119221,txBytes:633306514,rxPackets:1007499,txPackets:674016,txPpduRetryCnt:1,ppduPer:0.000000
+12-14 20:36:16.518 tick
+12-14 20:36:16.749 AdaBoostPredict# Ada,index:2,rssi:-64,chload:286,uldelay:7,rtt:21
+12-14 20:36:16.749 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:286,uldelay:7,rtt:22
+12-14 20:36:17.039 tick
+12-14 20:36:17.186 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:286,snr:29,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:1755,rxBytes:1081119632,txBytes:633306732,rxPackets:1007504,txPackets:674019,txFailed:2
+12-14 20:36:17.196 AIWifiInfo:txRate:2167,rxBytes:1081119632,txBytes:633306732,rxPackets:1007504,txPackets:674019,txPpduRetryCnt:5,ppduPer:0.400000
+12-14 20:36:17.670 tick
+12-14 20:36:17.779 AdaBoostPredict# Ada,index:2,rssi:-65,chload:286,uldelay:1,rtt:37
+12-14 20:36:17.779 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:286,uldelay:1,rtt:37
+12-14 20:36:18.209 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:286,snr:30,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:1755,rxBytes:1081120076,txBytes:633306774,rxPackets:1007511,txPackets:674020,txFailed:2
+12-14 20:36:18.209 AIWifiInfo:txRate:2167,rxBytes:1081120076,txBytes:633306774,rxPackets:1007511,txPackets:674020,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:18.520 tick
+12-14 20:36:18.822 AdaBoostPredict# Ada,index:2,rssi:-65,chload:286,uldelay:1,rtt:14
+12-14 20:36:18.822 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:286,uldelay:1,rtt:14
+12-14 20:36:19.029 tick
+12-14 20:36:19.251 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:286,snr:28,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:10,rxBytes:1081120182,txBytes:633306774,rxPackets:1007513,txPackets:674020,txFailed:2
+12-14 20:36:19.252 AIWifiInfo:txRate:2167,rxBytes:1081120182,txBytes:633306774,rxPackets:1007513,txPackets:674020,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:19.559 tick
+12-14 20:36:19.864 AdaBoostPredict# Ada,index:2,rssi:-65,chload:286,uldelay:1,rtt:5
+12-14 20:36:19.865 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:286,uldelay:1,rtt:5
+12-14 20:36:20.021 tick
+12-14 20:36:20.266 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:286,snr:31,ulDelay:3,txLinkSpeed:2167,rxLinkSpeed:10,rxBytes:1081120288,txBytes:633307022,rxPackets:1007515,txPackets:674024,txFailed:2
+12-14 20:36:20.267 AIWifiInfo:txRate:2167,rxBytes:1081120288,txBytes:633307022,rxPackets:1007515,txPackets:674024,txPpduRetryCnt:18,ppduPer:0.833333
+12-14 20:36:20.518 tick
+12-14 20:36:20.899 AdaBoostPredict# Ada,index:2,rssi:-64,chload:286,uldelay:3,rtt:2
+12-14 20:36:20.899 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:286,uldelay:3,rtt:2
+12-14 20:36:21.022 tick
+12-14 20:36:21.280 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:286,snr:28,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:1755,rxBytes:1081120805,txBytes:633312236,rxPackets:1007522,txPackets:674032,txFailed:2
+12-14 20:36:21.282 AIWifiInfo:txRate:2167,rxBytes:1081120805,txBytes:633312236,rxPackets:1007522,txPackets:674032,txPpduRetryCnt:11,ppduPer:0.272727
+12-14 20:36:21.512 tick
+12-14 20:36:21.940 AdaBoostPredict# Ada,index:2,rssi:-65,chload:286,uldelay:1,rtt:13
+12-14 20:36:21.940 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:286,uldelay:1,rtt:13
+12-14 20:36:22.029 tick
+12-14 20:36:22.323 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:286,snr:28,ulDelay:4,txLinkSpeed:2167,rxLinkSpeed:1950,rxBytes:1081124297,txBytes:633327082,rxPackets:1007539,txPackets:674046,txFailed:2
+12-14 20:36:22.327 AIWifiInfo:txRate:2167,rxBytes:1081124297,txBytes:633327082,rxPackets:1007539,txPackets:674046,txPpduRetryCnt:18,ppduPer:0.222222
+12-14 20:36:22.500 tick
+12-14 20:36:22.981 AdaBoostPredict# Ada,index:2,rssi:-65,chload:286,uldelay:4,rtt:5
+12-14 20:36:22.983 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:286,uldelay:4,rtt:5
+12-14 20:36:23.032 tick
+12-14 20:36:23.350 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:286,snr:28,ulDelay:4,txLinkSpeed:2167,rxLinkSpeed:1950,rxBytes:1081124737,txBytes:633327082,rxPackets:1007546,txPackets:674046,txFailed:2
+12-14 20:36:23.352 AIWifiInfo:txRate:2167,rxBytes:1081124737,txBytes:633327082,rxPackets:1007546,txPackets:674046,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:23.611 tick
+12-14 20:36:24.021 tick
+12-14 20:36:24.021 AdaBoostPredict# Ada,index:2,rssi:-65,chload:286,uldelay:4,rtt:2
+12-14 20:36:24.022 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:286,uldelay:4,rtt:2
+12-14 20:36:24.387 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-66,chload:286,snr:28,ulDelay:4,txLinkSpeed:2167,rxLinkSpeed:1950,rxBytes:1081124801,txBytes:633327082,rxPackets:1007547,txPackets:674046,txFailed:2
+12-14 20:36:24.389 AIWifiInfo:txRate:2167,rxBytes:1081124801,txBytes:633327082,rxPackets:1007547,txPackets:674046,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:24.439 wlan0: Event SCAN_STARTED
+12-14 20:36:24.501 tick
+12-14 20:36:25.002 tick
+12-14 20:36:25.412 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:286,snr:31,ulDelay:4,txLinkSpeed:2167,rxLinkSpeed:1950,rxBytes:1081124861,txBytes:633327082,rxPackets:1007548,txPackets:674046,txFailed:2
+12-14 20:36:25.413 AIWifiInfo:txRate:2167,rxBytes:1081124861,txBytes:633327082,rxPackets:1007548,txPackets:674046,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:25.500 tick
+12-14 20:36:26.022 tick
+12-14 20:36:26.443 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:286,snr:29,ulDelay:1,txLinkSpeed:2167,rxLinkSpeed:1755,rxBytes:1081129874,txBytes:633328432,rxPackets:1007558,txPackets:674056,txFailed:2
+12-14 20:36:26.444 AIWifiInfo:txRate:2167,rxBytes:1081129874,txBytes:633328432,rxPackets:1007558,txPackets:674056,txPpduRetryCnt:23,ppduPer:0.565217
+12-14 20:36:26.519 tick
+12-14 20:36:27.001 tick
+12-14 20:36:27.145 AdaBoostPredict# Ada,index:2,rssi:-64,chload:286,uldelay:1,rtt:53
+12-14 20:36:27.145 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:286,uldelay:1,rtt:53
+12-14 20:36:27.473 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:196,snr:29,ulDelay:1,txLinkSpeed:2294,rxLinkSpeed:1755,rxBytes:1081146629,txBytes:633331833,rxPackets:1007591,txPackets:674084,txFailed:2
+12-14 20:36:27.473 AIWifiInfo:txRate:2294,rxBytes:1081146629,txBytes:633331833,rxPackets:1007591,txPackets:674084,txPpduRetryCnt:34,ppduPer:0.205882
+12-14 20:36:27.540 tick
+12-14 20:36:28.029 tick
+12-14 20:36:28.180 AdaBoostPredict# Ada,index:2,rssi:-64,chload:196,uldelay:1,rtt:66
+12-14 20:36:28.180 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:196,uldelay:1,rtt:66
+12-14 20:36:28.504 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-66,chload:258,snr:30,ulDelay:1,txLinkSpeed:2294,rxLinkSpeed:1755,rxBytes:1081523808,txBytes:633341309,rxPackets:1007857,txPackets:674178,txFailed:2
+12-14 20:36:28.505 AIWifiInfo:txRate:2294,rxBytes:1081523808,txBytes:633341309,rxPackets:1007857,txPackets:674178,txPpduRetryCnt:144,ppduPer:0.340278
+12-14 20:36:28.542 wlan0: Event SCAN_STARTED
+12-14 20:36:29.128 tick
+12-14 20:36:29.191 wlan0: Event SCAN_STARTED
+12-14 20:36:29.219 AdaBoostPredict# Ada,index:2,rssi:-66,chload:258,uldelay:1,rtt:72
+12-14 20:36:29.219 AdaBoostPredict# Ada_app,index:2,rssi:-66,chload:258,uldelay:1,rtt:72
+12-14 20:36:29.530 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:258,snr:29,ulDelay:15,txLinkSpeed:1950,rxLinkSpeed:1755,rxBytes:1081525920,txBytes:633354059,rxPackets:1007868,txPackets:674189,txFailed:2
+12-14 20:36:29.532 AIWifiInfo:txRate:1950,rxBytes:1081525920,txBytes:633354059,rxPackets:1007868,txPackets:674189,txPpduRetryCnt:20,ppduPer:0.450000
+12-14 20:36:30.018 tick
+12-14 20:36:30.261 AdaBoostPredict# Ada,index:2,rssi:-65,chload:258,uldelay:15,rtt:46
+12-14 20:36:30.261 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:258,uldelay:15,rtt:46
+12-14 20:36:30.500 tick
+12-14 20:36:30.534 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:258,snr:29,ulDelay:2,txLinkSpeed:2294,rxLinkSpeed:1950,rxBytes:1081532707,txBytes:633428535,rxPackets:1007926,txPackets:674253,txFailed:2
+12-14 20:36:30.535 AIWifiInfo:txRate:2294,rxBytes:1081532707,txBytes:633428535,rxPackets:1007926,txPackets:674253,txPpduRetryCnt:109,ppduPer:0.412844
+12-14 20:36:31.000 tick
+12-14 20:36:31.298 AdaBoostPredict# Ada,index:2,rssi:-64,chload:258,uldelay:2,rtt:40
+12-14 20:36:31.298 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:258,uldelay:2,rtt:40
+12-14 20:36:31.562 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:827,snr:30,ulDelay:1,txLinkSpeed:2294,rxLinkSpeed:1950,rxBytes:1081534038,txBytes:633428819,rxPackets:1007932,txPackets:674257,txFailed:2
+12-14 20:36:31.563 AIWifiInfo:txRate:2294,rxBytes:1081534038,txBytes:633428819,rxPackets:1007932,txPackets:674257,txPpduRetryCnt:6,ppduPer:0.333333
+12-14 20:36:32.020 tick
+12-14 20:36:32.340 AdaBoostPredict# Ada,index:2,rssi:-64,chload:827,uldelay:1,rtt:16
+12-14 20:36:32.344 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:827,uldelay:1,rtt:16
+12-14 20:36:32.519 tick
+12-14 20:36:32.615 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-65,chload:827,snr:30,ulDelay:1,txLinkSpeed:2294,rxLinkSpeed:1950,rxBytes:1081534102,txBytes:633428819,rxPackets:1007933,txPackets:674257,txFailed:2
+12-14 20:36:32.617 AIWifiInfo:txRate:2294,rxBytes:1081534102,txBytes:633428819,rxPackets:1007933,txPackets:674257,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:33.091 tick
+12-14 20:36:33.387 AdaBoostPredict# Ada,index:2,rssi:-65,chload:827,uldelay:1,rtt:6
+12-14 20:36:33.387 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:827,uldelay:1,rtt:6
+12-14 20:36:33.616 tick
+12-14 20:36:33.650 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-66,chload:827,snr:29,ulDelay:1,txLinkSpeed:2294,rxLinkSpeed:1950,rxBytes:1081534482,txBytes:633428819,rxPackets:1007939,txPackets:674257,txFailed:2
+12-14 20:36:33.650 AIWifiInfo:txRate:2294,rxBytes:1081534482,txBytes:633428819,rxPackets:1007939,txPackets:674257,txPpduRetryCnt:0,ppduPer:0.000000
+12-14 20:36:33.689 wlan0: Event SCAN_STARTED
+12-14 20:36:34.007 tick
+12-14 20:36:34.336 wlan0: Event SCAN_STARTED
+12-14 20:36:34.419 AdaBoostPredict# Ada,index:2,rssi:-66,chload:827,uldelay:1,rtt:2
+12-14 20:36:34.419 AdaBoostPredict# Ada_app,index:2,rssi:-66,chload:827,uldelay:1,rtt:2
+12-14 20:36:34.503 tick
+12-14 20:36:34.684 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:827,snr:2,ulDelay:1,txLinkSpeed:2294,rxLinkSpeed:1950,rxBytes:1081534742,txBytes:633429015,rxPackets:1007942,txPackets:674259,txFailed:2
+12-14 20:36:34.687 AIWifiInfo:txRate:2294,rxBytes:1081534742,txBytes:633429015,rxPackets:1007942,txPackets:674259,txPpduRetryCnt:3,ppduPer:0.333333
+12-14 20:36:35.000 tick
+12-14 20:36:35.501 tick
+12-14 20:36:35.713 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:2462,wifiLinkType:0,rssi:-64,chload:827,snr:2,ulDelay:1,txLinkSpeed:2294,rxLinkSpeed:1950,rxBytes:1081534742,txBytes:633429015,rxPackets:1007942,txPackets:674259,txFailed:2
+12-14 20:36:35.714 AIWifiInfo:txRate:2294,rxBytes:1081534742,txBytes:633429015,rxPackets:1007942,txPackets:674259,txPpduRetryCnt:0,ppduPer:0.000000

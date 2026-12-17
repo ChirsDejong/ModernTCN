@@ -1,0 +1,227 @@
+{
+  "started": "2026-12-16T23:58:35+08:00",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 4060 Ti",
+  "seed": 20261216,
+  "extract": {
+    "seconds": 21.6566
+  },
+  "load_training": {
+    "seconds": 0.6426
+  },
+  "inputs": {
+    "devices": 11,
+    "hilog": {
+      "files": 333,
+      "bytes": 1568967461
+    },
+    "kmsg": {
+      "files": 284,
+      "bytes": 1203392564
+    },
+    "observed": 22677,
+    "valid": 21361
+  },
+  "training": {
+    "high": {
+      "windows": 3694,
+      "groups": 4,
+      "sessions": 7,
+      "events": 92,
+      "by_session": {
+        "ecnu_live": 675,
+        "ecnu_weak": 872,
+        "fudan": 800,
+        "fudan_patch": 671,
+        "sjtu": 363,
+        "taobao_w1": 184,
+        "taobao_w2": 129
+      },
+      "now": {
+        "positive": 524,
+        "negative": 3170,
+        "ignored": 0
+      },
+      "future": {
+        "positive": 512,
+        "negative": 3128,
+        "ignored": 54
+      }
+    },
+    "probe": {
+      "windows": 2364,
+      "groups": 3,
+      "sessions": 12,
+      "events": 17
+    },
+    "proxy": {
+      "windows": 674,
+      "groups": 1,
+      "sessions": 1,
+      "events": 38
+    }
+  },
+  "search": {
+    "hilog": {
+      "seconds": 32.6329,
+      "allocated_bytes": 67845120,
+      "reserved_bytes": 98566144
+    },
+    "fused": {
+      "seconds": 26.7904,
+      "allocated_bytes": 89135616,
+      "reserved_bytes": 119537664
+    },
+    "framework": {
+      "seconds": 27.1315,
+      "allocated_bytes": 60642816,
+      "reserved_bytes": 77594624
+    }
+  },
+  "load_holdout": {
+    "seconds": 0.0185
+  },
+  "holdout": {
+    "high": {
+      "windows": 1313,
+      "groups": 1,
+      "sessions": 2,
+      "events": 52,
+      "by_session": {
+        "ecnu_roam_pm_video": 655,
+        "ecnu_roam_video": 658
+      },
+      "now": {
+        "positive": 234,
+        "negative": 1079,
+        "ignored": 0
+      },
+      "future": {
+        "positive": 214,
+        "negative": 1047,
+        "ignored": 52
+      }
+    }
+  },
+  "evaluation": {
+    "hilog": {
+      "seconds": 1.0017
+    },
+    "fused": {
+      "seconds": 1.1805
+    },
+    "framework": {
+      "seconds": 0.9804
+    }
+  },
+  "fixed": {
+    "hilog": {
+      "config": {
+        "window": 15,
+        "width": 8,
+        "kernel": 9,
+        "lr": 0.001,
+        "inputs": "compact"
+      },
+      "epochs": 14,
+      "thresholds": [
+        0.6,
+        0.52
+      ],
+      "updates": 210,
+      "times": [
+        {
+          "seconds": 1.3763,
+          "allocated_bytes": 67845120,
+          "reserved_bytes": 96468992
+        },
+        {
+          "seconds": 1.2056,
+          "allocated_bytes": 67845120,
+          "reserved_bytes": 96468992
+        },
+        {
+          "seconds": 1.2569,
+          "allocated_bytes": 67845120,
+          "reserved_bytes": 96468992
+        }
+      ],
+      "median_s": 1.2569,
+      "matches_original_weights": true
+    },
+    "fused": {
+      "config": {
+        "window": 15,
+        "width": 8,
+        "kernel": 9,
+        "lr": 0.001,
+        "inputs": "compact"
+      },
+      "epochs": 14,
+      "thresholds": [
+        0.64,
+        0.54
+      ],
+      "updates": 210,
+      "times": [
+        {
+          "seconds": 1.1236,
+          "allocated_bytes": 88207872,
+          "reserved_bytes": 111149056
+        },
+        {
+          "seconds": 1.0726,
+          "allocated_bytes": 88207872,
+          "reserved_bytes": 111149056
+        },
+        {
+          "seconds": 1.1184,
+          "allocated_bytes": 88207872,
+          "reserved_bytes": 111149056
+        }
+      ],
+      "median_s": 1.1184,
+      "matches_original_weights": true
+    },
+    "framework": {
+      "config": {
+        "window": 10,
+        "width": 4,
+        "kernel": 7,
+        "lr": 0.002,
+        "inputs": "all"
+      },
+      "epochs": 7,
+      "thresholds": [
+        0.58,
+        0.54
+      ],
+      "updates": 105,
+      "times": [
+        {
+          "seconds": 0.4517,
+          "allocated_bytes": 41302016,
+          "reserved_bytes": 52428800
+        },
+        {
+          "seconds": 0.4642,
+          "allocated_bytes": 41302016,
+          "reserved_bytes": 52428800
+        },
+        {
+          "seconds": 0.4739,
+          "allocated_bytes": 41302016,
+          "reserved_bytes": 52428800
+        }
+      ],
+      "median_s": 0.4642,
+      "matches_original_weights": true
+    }
+  },
+  "stage_totals_s": {
+    "cached_fixed_hilog": 2.9197,
+    "cached_search_hilog": 34.2957,
+    "full_search_all": 112.0351
+  }
+}

@@ -1,0 +1,248 @@
+"""One pass over the raw streams. Only observations available by second end are used."""
+
+import heapq
+import re
+from collections import deque
+from datetime import datetime, timedelta
+from itertools import groupby
+from math import log1p
+from pathlib import Path
+
+from .kmsg import KMSG_FIELDS, parse_kmsg, wlan0_kmsg
+
+
+EPOCH = datetime(1970, 1, 1)  # local wall-clock seconds throughout, independent of host TZ
+STAMP = re.compile(rb"^\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}")
+FILE_TIME = re.compile(r"(20\d{6})-\d{6}")
+NUMBERS = re.compile(rb"\b(\w+):(-?\d+(?:\.\d+)?)")
+COUNTERS = (b"rxBytes", b"txBytes", b"rxPackets", b"txPackets", b"txFailed")
+SIGNAL = (b"rssi", b"chload", b"snr", b"ulDelay", b"txLinkSpeed", b"rxLinkSpeed")
+HILOG = ("rssi", "load", "snr", "ul_delay", "tx_speed", "rx_speed", "poll_age",
+         "rx", "tx", "rx_pps", "tx_pps", "tx_fail", "has_delta", "rx_drop",
+         "ppdu", "has_ppdu", "rtt", "app_rtt", "has_rtt", "scan", "wpa", "disconnect")
+FUSED = HILOG + KMSG_FIELDS
+CALLBACK = re.compile(rb"OnConnectChangedCallBack status:([12]), code=\d+, bssid=([^,]+),\s+instId=([01])")
+LINKED = re.compile(rb"AfterApLinkedprocess, Receive bssid=(\S+) m_instId = ([01])")
+
+
+def seconds(value):
+    return (datetime.fromisoformat(value) - EPOCH).total_seconds()
+
+
+def wall(t):
+    return (EPOCH + timedelta(seconds=int(t))).isoformat(" ")
+
+
+def buckets(streams, source, on_signal=None, half=False):
+    """Emit closed seconds. Discard lines arriving after their second was emitted."""
+    current = None
+    prefix = None
+    interfaces = {}
+    for lines, year in streams:
+        for line in lines:
+            if line[:14] != prefix or (half and (line[15:16] >= b"5") != bool(current % 1)):
+                if not STAMP.match(line):
+                    continue
+                try:
+                    t = int(seconds(f"{year}-{line[:14].decode('ascii')}"))
+                    if half and line[15:16] >= b"5":
+                        t += 0.5
+                except ValueError:
+                    continue
+                if current is not None and t < current:
+                    continue
+                if current is not None:
+                    yield current, bucket
+                if current is not None and t > current + 4:
+                    interfaces.clear()
+                current, prefix = t, line[:14]
+                bucket = {"polls": [], "ai": {}, "rtts": []}
+            if source == "kmsg" or (source == "mixed" and line[19:20] == b"<"):
+                if obs := parse_kmsg(line):
+                    bucket.setdefault("kernel", []).append(obs)
+                continue
+
+            bucket["hilog"] = 1
+            if b"OnConnectChangedCallBack status:" in line:
+                if m := CALLBACK.search(line):
+                    interfaces[m[3]] = m[2] if m[1] == b"1" else None
+                    if m[3] == b"0":
+                        bucket["connected"] = m[1] == b"1"
+                        if not bucket["connected"]:
+                            # Preserve an interruption even if a later callback reconnects this second.
+                            # The model's disconnect column is reserved for CTRL-EVENT-DISCONNECTED.
+                            bucket["main_disconnect"] = True
+                            if on_signal:
+                                on_signal(current, line, bucket)
+            elif b"AfterApLinkedprocess, Receive bssid=" in line:
+                if m := LINKED.search(line):
+                    interfaces[m[2]] = m[1]
+                    if m[2] == b"0":
+                        bucket["connected"] = True
+            elif b"StaStateMachine: SignalPoll,bssid:" in line:
+                data = dict(NUMBERS.findall(line))
+                if not all(k in data for k in SIGNAL + COUNTERS) or not line[15:18].isdigit():
+                    continue
+                # A radio switch can jump to another counter bank even on the same BSSID.
+                link = (line.split(b"bssid:", 1)[1].split(b",", 1)[0], data.get(b"networkId"),
+                        data.get(b"freq"), data.get(b"wifiLinkType"))
+                iface = re.search(rb"(?:ifName|ifaceName|iface)\s*[:=]\s*(wlan\d+)\b", line)
+                if link[0] == interfaces.get(b"1") or (iface and iface[1] != b"wlan0"):
+                    continue
+                main = link[0] == interfaces.get(b"0") or iface is not None
+                signal = tuple(float(data[k]) for k in SIGNAL)
+                counts = tuple(int(data[k]) for k in COUNTERS if data[k].isdigit())
+                if -128 < signal[0] < 0 and len(counts) == len(COUNTERS):
+                    bucket["polls"].append((link, int(current) + int(line[15:18]) / 1000, signal, counts, main))
+                    if on_signal:
+                        on_signal(current, line, bucket)
+            elif b"AIWifiInfo:txRate:" in line:
+                data = dict(NUMBERS.findall(line))
+                retry = float(data.get(b"ppduPer", -1))
+                if all(data.get(k, b"").isdigit() for k in COUNTERS[:4]):
+                    signature = tuple(int(data[k]) for k in COUNTERS[:4])
+                    valid = 0 <= retry <= 1 and float(data.get(b"txPpduRetryCnt", 0)) > 0
+                    bucket["ai"][signature] = retry if valid else None
+                    if on_signal:
+                        on_signal(current, line, bucket)
+            elif b"AdaBoostPredict# Ada" in line and b",index:2," in line and b",rssi:" in line:
+                data = dict(NUMBERS.findall(line))
+                rtt = float(data.get(b"rtt", 0))
+                if 0 < rtt < 60000:
+                    signature = tuple(float(data.get(k, -999)) for k in (b"rssi", b"chload", b"uldelay"))
+                    bucket["rtts"].append((signature, "app_rtt" if b"Ada_app," in line else "rtt", rtt))
+            elif b"wlan0: Event SCAN_STARTED" in line:
+                bucket["scan"] = 1
+            elif b"wlan0: State: " in line:
+                bucket["wpa"] = 1
+            elif b"wlan0: CTRL-EVENT-DISCONNECTED" in line:
+                bucket["disconnect"] = 1
+                bucket["connected"] = False
+                if on_signal:
+                    on_signal(current, line, bucket)
+            elif b"wlan0: CTRL-EVENT-CONNECTED" in line:
+                bucket["connected"] = True
+    if current is not None:
+        yield current, bucket
+
+
+def file_streams(path, pattern, year=None):
+    files = [path] if path.is_file() else list(path.glob(pattern))
+    if not files:
+        raise FileNotFoundError(f"{path} 下没有 {pattern}")
+
+    def date(p):
+        m = FILE_TIME.search(p.name)
+        return m[0] if m else ""
+
+    for p in sorted(files, key=date):
+        stamp = date(p)
+        if not stamp and not year:
+            raise ValueError("文件名缺少年份，请提供 --year")
+        with p.open("rb") as f:
+            yield f, int(stamp[:4]) if stamp else year
+
+
+def recordings(path, kmsg=None, year=None, on_signal=None):
+    path = Path(path)
+    if (path / "hilog").is_dir():
+        path = path / "hilog"
+    hi = buckets(file_streams(path, "hilog.*.txt", year), "hilog", on_signal)
+    if kmsg is None:
+        yield from hi
+        return
+    kernel = buckets(file_streams(Path(kmsg), "hilog_kmsg.*", year), "kmsg")
+    for t, items in groupby(heapq.merge(hi, kernel, key=lambda v: v[0]), key=lambda v: v[0]):
+        combined = {}
+        for _, b in items:
+            if b.get("hilog"):
+                combined.update(b)
+            else:
+                combined["kernel"] = b.get("kernel", [])
+        if combined.get("hilog"):
+            yield t, combined
+
+
+def primary(rows):
+    """Bind by interface events or identical AIWiFi counters, never by band or traffic."""
+    bound = None
+    last = None
+    for t, b in rows:
+        if last is None or t != last + 1:
+            bound, down = None, False
+        if "connected" in b:
+            down = not b["connected"]
+            if down:
+                bound = None
+        last = t
+        selected = []
+        for link, ts, signal, counts, main in b["polls"]:
+            if not (main or counts[:4] in b["ai"] or link[:2] == bound):
+                continue
+            bound = link[:2]
+            if "connected" not in b:
+                down = False
+            selected.append((link, ts, signal, counts))
+        b["down"] = down
+        b["polls"] = selected
+        yield t, b
+
+
+def features(rows, *, state=None, on_disconnect=None):
+    """Keep causal history. No polling means unknown, not good."""
+    if state is None:
+        state = FeatureState()
+    for t, b in primary(rows):
+        if b.get("main_disconnect") and on_disconnect:
+            on_disconnect(t)
+        yield state.update(t, b)
+
+
+class FeatureState:
+    """One device's feature history, advanced once per closed observation second."""
+
+    def __init__(self):
+        self.history = deque(maxlen=12)
+        self.signatures = deque(maxlen=4)
+        self.previous = self.last_poll = self.last_t = self.signal = None
+
+    def update(self, t, b):
+        if self.last_t is None or t != self.last_t + 1:
+            self.previous = self.last_poll = None
+            self.signatures.clear()
+            self.history.clear()
+        self.last_t = t
+        delta = None
+        retry = None
+        for link, ts, signal, counts in b["polls"]:
+            delta = None
+            if self.previous and self.previous[0] == link and 0.2 <= ts - self.previous[1] <= 4:
+                diff = [(n - p) / (ts - self.previous[1]) for n, p in zip(counts, self.previous[2])]
+                if min(diff) >= 0:
+                    delta = diff
+            self.previous = link, ts, counts
+            retry = b["ai"].get(counts[:4])
+            self.signatures.append((t, (signal[0], signal[1], signal[3])))
+            self.signal = signal
+            self.last_poll = t
+        if self.last_poll is None or t - self.last_poll > 4:
+            self.history.clear()
+            return t, None, b["down"]
+        for signature, name, value in b["rtts"]:
+            if any(t - sec <= 2 and signature == sig for sec, sig in self.signatures):
+                b[name] = value
+        rssi, load, snr, delay, tx_speed, rx_speed = self.signal
+        rx, tx, rx_pps, tx_pps, fail = delta or (0,) * 5
+        drop = max(0, log1p(max(self.history, default=0)) - log1p(rx)) if delta else 0
+        if delta:
+            self.history.append(rx)
+        values = (rssi, load, snr, log1p(max(delay, 0)), log1p(max(tx_speed, 0)),
+                  log1p(max(rx_speed, 0)), t - self.last_poll, log1p(rx), log1p(tx),
+                  log1p(rx_pps), log1p(tx_pps), log1p(fail), int(delta is not None), drop,
+                  retry or 0, int(retry is not None), log1p(b.get("rtt", 0)),
+                  log1p(b.get("app_rtt", 0)), int("rtt" in b or "app_rtt" in b),
+                  b.get("scan", 0), b.get("wpa", 0), b.get("disconnect", 0))
+        k = wlan0_kmsg(b.get("kernel", []), self.signal[:3]) if t == self.last_poll else {}
+        kernel = tuple(log1p(max(0, k.get(name, 0))) if name in ("k_scan_ms", "k_station_cost")
+                       else k.get(name, 0) for name in KMSG_FIELDS)
+        return t, values + kernel, b["down"]

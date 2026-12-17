@@ -1,4 +1,25 @@
 # ModernTCN (ICLR 2024 Spotlight)
+
+## OpenHarmony WiFi 体验预测
+
+**[技术穿刺汇报](wifi_qoe/results/briefing.html) · [换机演示与日志清单](wifi_qoe/DEMO.md)**
+
+克隆仓库后，汇报和离线回放用浏览器就能展示，无需 Python 或手机。运行模型需先按 [一键启动说明](wifi_qoe/LAUNCH.md) 准备环境。
+
+| 入口 | 用途 |
+|---|---|
+| [WiFi-QoE-Report.cmd](WiFi-QoE-Report.cmd) | 全屏演示 8 页技术汇报，内含可交互的真实案例 |
+| [WiFi-QoE-Replay.cmd](WiFi-QoE-Replay.cmd) | 离线回放 22 个日志窗口，浏览器直接打开，免装 Python |
+| [WiFi-QoE.cmd](WiFi-QoE.cmd) | 用历史 hilog 模拟手机，无 Python 环境时转到离线回放 |
+| [WiFi-QoE-Label.cmd](WiFi-QoE-Label.cmd) | 看预标候选，填开始和结束时间添加卡顿，导出 CSV |
+| [WiFi-QoE-USB.cmd](WiFi-QoE-USB.cmd) | 读取已授权的真机日志，显示预测与观测。没有实时卡顿真值 |
+
+[卡顿标注](wifi_qoe/ANNOTATE.md) · [运行与训练](wifi_qoe/README.md) · [手机部署](wifi_qoe/MOBILE.md) · [回测报告](wifi_qoe/REPORT.md) · [每轮调整](wifi_qoe/STRATEGY.md)
+
+仓库归档代码、模型、测试向量、去除设备标识的案例指标与回测结果。演示用的 hilog 与 kmsg 已截取并脱敏。完整日志、虚拟环境、设备工具和人工标注草稿仅保留在本机。公开的结果含场景、采集时间和按秒统计值。
+
+## Original ModernTCN
+
 This is an official implementation of paper: [ModernTCN: A Modern Pure Convolution Structure for General Time Series Analysis](https://openreview.net/forum?id=vpJMJerXHU#).
 
 ## Our Paper

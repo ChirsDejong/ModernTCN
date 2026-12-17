@@ -1,0 +1,87 @@
+"""The demo bundle works without local captures and never replaces training inputs."""
+import io
+import json
+from contextlib import redirect_stdout
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from wifi_qoe import data, log_paths, prepare
+from wifi_qoe.__main__ import main
+from wifi_qoe.annotation_store import Store
+from wifi_qoe.test_label_signals import STATION, kernel, poll
+
+
+class DemoLogsTest(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        base = Path(folder.name).resolve()
+        self.raw = base / "上网慢日志"
+        self.demo = base / "demo_logs"
+        self.device = self.demo / "a"
+        self.pattern = data.cases()["taobao_w1"][0]["path"]
+        env = patch.multiple(log_paths, ORIGINAL=self.raw, DEMO=self.demo)
+        env.start()
+        self.addCleanup(env.stop)
+        (self.device / "hilog").mkdir(parents=True)
+        (self.device / "kmsg").mkdir()
+        (self.demo / "index.json").write_text(
+            json.dumps({"devices": {self.pattern: "a"}}), encoding="utf-8")
+        (self.device / "hilog/hilog.001.20261119-200200.txt").write_bytes(
+            poll(0, 0, 0) + poll(1, 500, 2))
+        (self.device / "kmsg/hilog_kmsg.001.20261119-200200").write_bytes(kernel(1, 2, STATION))
+
+    def test_default_missing_empty_and_explicit_demo(self):
+        self.assertEqual(data.device_path(self.raw, self.pattern), self.device)
+        self.raw.mkdir()
+        self.assertEqual(data.device_path(self.raw, self.pattern), self.device)
+        self.assertEqual(data.device_path(self.demo, self.pattern), self.device)
+        with self.assertRaises(ValueError):
+            data.device_path(self.raw.parent / "custom", self.pattern)
+        store = Store(self.raw, self.raw.parent / "drafts")
+        packet = store.load("taobao_w1")
+        self.assertTrue(packet["kernel"])
+        self.assertTrue(packet["obs"][-1][5])
+
+    def test_playback_input_and_isolated_cache(self):
+        for mode in ([], ["--fused"]):
+            argv = ["wifi_qoe", "--root", str(self.raw), "--case", "taobao_w1", *mode]
+            with patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(main(), 0)
+            self.assertIn("2026-11-19 20:02:01", out.getvalue())
+            self.assertTrue(out.getvalue().strip().endswith("模型,1" if mode else "模型,0"))
+        with patch.object(prepare, "WORK", self.raw.parent / "cache"), redirect_stdout(io.StringIO()):
+            prepare.extract(self.raw)
+            cache = prepare.cache_name(self.device, self.raw)
+            self.assertTrue(cache.is_file())
+            self.assertTrue(cache.name.startswith("demo-"))
+        for root in (self.raw, self.demo):
+            with self.assertRaisesRegex(ValueError, "演示切片"):
+                data.samples(root)
+
+    def test_original_takes_precedence_and_no_mixing(self):
+        original = self.raw / "logs/淘宝卡顿test/co+test"
+        (original / "hilog").mkdir(parents=True)
+        (original / "hilog/hilog.000.20261119-200200.txt").write_bytes(poll(0, 0, 0))
+        self.assertEqual(data.device_path(self.raw, self.pattern), original)
+        self.assertEqual(log_paths.replay_root(self.raw), self.raw)
+        with self.assertRaises(ValueError):
+            data.device_path(self.raw, "missing")
+
+    def test_bad_index_entry_cannot_escape_the_demo_directory(self):
+        (self.demo / "index.json").write_text(
+            json.dumps({"devices": {self.pattern: "../other"}}), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "越界"):
+            data.device_path(self.raw, self.pattern)
+
+class BundledCaptureTest(unittest.TestCase):
+    def test_all_cases_resolve_and_only_replay_fields_are_published(self):
+        from wifi_qoe.check_demo import privacy_check
+        groups = {r[0]["path"] for r in [*data.cases().values(), *data.cases("holdout.csv").values()]}
+        for pattern in groups:
+            folder = data.device_path(log_paths.DEMO, pattern)
+            self.assertTrue(any((folder / "hilog").glob("hilog.*.txt")))
+            self.assertEqual(privacy_check(folder), 0)

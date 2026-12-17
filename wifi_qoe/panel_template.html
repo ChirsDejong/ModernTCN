@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiFi 体验回放 · ModernTCN</title>
+<style>
+:root{--ink:#14263c;--soft:#566b81;--line:#dae4ee;--blue:#245de0;--teal:#007e70;--bad:#c7354d;--warn:#aa570c;--muted:#f2f6fb}
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#12263e;color:white}header>div,main{width:min(1240px,95%);margin:auto}
+header>div,.flex,.buttons,.segment,.summary,.legend,.stathead{display:flex;align-items:center;gap:12px}
+header>div{height:61px}header svg{width:32px}h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:.3px}h2{font-size:16px}
+.mark{font-weight:700;color:#85e6d8;font-size:17px;border-right:1px solid #496079;padding-right:15px}
+.right{margin-left:auto}header small{color:#c2d4e4}main{padding:19px 0 40px}
+select,button,input{font:inherit;cursor:pointer;color:inherit}button,select{background:white;border:1px solid #cddbe9;border-radius:7px;padding:7px 12px;white-space:nowrap;min-height:36px}button:hover,select:hover{border-color:#7495d3;background:#f4f8ff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #7aacfe;outline-offset:2px}
+.segment{background:#e2eaf4;border-radius:9px;padding:3px;gap:1px}.segment button{border:0;background:none;color:#4c617a;font-size:13px;padding:4px 14px;min-height:32px}
+.segment .selected{color:var(--blue);background:white;font-weight:650;box-shadow:0 1px 4px #182e491a;border-radius:6px}
+.toolbar{flex-wrap:wrap;margin:0 0 13px}.toolbar #case{min-width:265px;font-weight:600}small,.note{color:var(--soft);font-size:12px}
+.box{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #1b3f7005}
+.summary{gap:0;display:grid;grid-template-columns:1.2fr .96fr 1fr .85fr 1.13fr;padding:16px 2px}
+.summary>div{padding:0 21px;border-left:1px solid #e4eaf2;min-width:0}.summary>div:first-child{border:0}
+.summary span{display:block;color:var(--soft);font-size:13px}.summary strong{display:block;font-weight:650;font-size:21px;line-height:1.35;margin:4px 0}
+.summary #clock{font:600 28px/1.02 Consolas,monospace;letter-spacing:1px}
+.good{color:var(--teal)}.bad{color:var(--bad)}.warn{color:var(--warn)}.blue{color:var(--blue)}.dim{color:var(--soft)}
+.chart{margin-top:13px;padding:17px 21px 14px}.stathead{justify-content:space-between;flex-wrap:wrap;gap:6px}
+.legend{font-size:12px;color:var(--soft);flex-wrap:wrap;gap:14px}.legend span:before{content:"";display:inline-block;vertical-align:0;width:9px;height:9px;background:var(--color);border-radius:2px;margin-right:5px}
+.graph{position:relative;margin-top:6px}.graph canvas{display:block;width:100%;height:240px;cursor:crosshair;touch-action:none}
+#hover{position:absolute;pointer-events:none;display:none;top:10px;background:#152b47ef;color:white;border-radius:6px;padding:8px 12px;font-size:12px;white-space:pre-line}
+#scrub{width:100%;display:block;accent-color:var(--blue);margin:6px 0 11px;height:15px}
+.buttons{flex-wrap:wrap;gap:7px}.buttons button{font-size:13px}.buttons select{padding:6px}.primary{color:white;background:var(--blue);border-color:var(--blue);min-width:83px;font-weight:600}.primary:hover{background:#194cbe}
+.note{margin-top:9px}.pill{background:#e8f0ff;color:#174ab8;border-radius:5px;padding:3px 7px;font-size:12px;font-weight:500}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:13px;margin-top:13px}.two>.box{padding:18px 21px;min-width:0}
+.numbers,.signals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.numbers>div,.signals>div{background:#f4f7fb;padding:10px 12px;border-radius:8px}.numbers b,.signals b{display:block;font-size:18px;font-weight:600;white-space:nowrap}.signals{grid-template-columns:repeat(3,1fr)}.signals b{font-size:16px}
+.table{overflow:auto;max-height:205px;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;font-weight:400;padding:7px 5px;border-bottom:1px solid #e4ebf2;white-space:nowrap}th{color:var(--soft);background:white;position:sticky;top:0}td button{color:var(--blue);padding:1px 3px;min-height:0;font:600 14px Consolas,monospace;border:0;background:none}tr.active,tr:hover{background:#edf4ff}
+details{margin-top:16px;color:var(--soft);font-size:13px}summary{cursor:pointer;font-weight:600}details p{margin:6px 0}
+@media(max-width:980px){.summary>div{padding:0 12px}.summary small{font-size:11px}.two{grid-template-columns:1fr}.toolbar .right{margin-left:0}.signals{grid-template-columns:repeat(4,1fr)}.buttons .right{margin-left:0}}
+@media(max-width:740px){.summary{grid-template-columns:repeat(2,1fr);gap:15px 0}.summary>div:nth-child(odd){border-left:none}.summary>div:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}.summary>div:nth-child(even){border-left:none}.summary #clock{font-size:23px}.chart,.two>.box{padding:13px}.toolbar{gap:7px}.toolbar label,header small{display:none}.segment{flex-wrap:wrap}.segment button{padding:4px 8px}.numbers,.signals{grid-template-columns:repeat(2,1fr)}.mark{font-size:14px}.legend{gap:8px}h1{font-size:16px}main{padding-top:12px}}
+</style></head>
+<body>
+<header><div><svg viewBox="0 0 32 32" fill="none" stroke="#85e6d8" stroke-width="2.6" stroke-linecap="round"><path d="M3 10Q16 0 29 10M8 16Q16 9 24 16M12 22Q16 18 20 22"/><circle cx="16" cy="27" r="1.7" fill="#85e6d8" stroke="none"/></svg><span class="mark">ModernTCN</span><h1>WiFi 体验回放</h1><small class="right">离线回放 · 已计算分数　/　UTC+8</small></div></header>
+<main>
+<div class="flex toolbar">
+<label for="case">场景</label><select id="case" aria-label="回放案例"></select>
+<select id="source" aria-label="回放来源"><option value="cv">回测结果</option><option value="live">当前权重回放</option></select>
+<div class="segment right" aria-label="输入方案"><button data-model="0">hilog</button><button data-model="1">hilog + kmsg</button><button data-model="2">仅框架字段</button></div>
+</div>
+<div class="summary box">
+<div><span>日志时间</span><strong id="clock"></strong><small id="date"></small></div>
+<div><span id="labelTitle">实际标注</span><strong id="truth"></strong><small id="evidence"></small></div>
+<div><span>模型判断</span><strong id="pred"></strong><small id="score"></small></div>
+<div><span>逐秒对照</span><strong id="verdict"></strong><small id="reason"></small></div>
+<div><span id="ahead">第 3 秒预测</span><strong id="future"></strong><small id="risk"></small></div>
+</div>
+<section class="box chart">
+<div class="stathead"><div class="flex"><h2>风险与卡顿时间线</h2><span class="pill" id="scope"></span></div>
+<div class="legend"><span style="--color:#344b70" id="legend">实际卡顿</span><span style="--color:#088677">命中</span><span style="--color:#e28c31">误报</span><span style="--color:#db5268">漏报</span><span style="--color:#c3cbd6">不计分</span></div></div>
+<div class="graph"><canvas id="plot" aria-label="风险分、标注和模型判断时间轴，可点击定位"></canvas><div id="hover"></div></div>
+<input id="scrub" type="range" min="0" value="0" aria-label="按日志秒定位">
+<div class="buttons"><button class="primary" id="play">▶　播放</button><button id="prev" title="左方向键">−1 秒</button><button id="next" title="右方向键">+1 秒</button>
+<select id="rate" aria-label="播放速度"><option value="1">1× 原速</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option></select>
+<small id="elapsed"></small><button id="jump" class="right">下一段卡顿</button><button id="miss">下一处漏报</button><button id="false">下一处误报</button><button id="slow" hidden>下一处低速</button><button id="zoom">放大至 60 秒</button></div>
+<div class="stathead"><p class="note" id="hint"></p><small style="color:#7543aa">━　主接口快提示 · 不改变模型分数</small></div>
+</section>
+<div class="two">
+<section class="box"><div class="stathead"><h2>整段对照</h2><small id="count"></small></div>
+<div class="numbers" id="metrics"></div>
+<div class="table"><table><thead><tr><th>定位时间</th><th>事件</th><th>时长</th><th>报差 / 可判秒</th><th>对照</th></tr></thead><tbody id="events"></tbody></table></div>
+</section>
+<section class="box"><div class="stathead"><h2>这一秒的观测</h2><small id="poll"></small></div>
+<p class="note" id="rx"></p><div class="signals" id="signals"></div><p class="note" id="fields"></p></section>
+</div>
+<details><summary>怎样读这张图</summary>
+<p>常规回放的每一格表示从所示时刻开始的 1 秒。半秒更新模式按出分时刻展示，前后两次窗口重叠半秒。播放时等到一秒结束才可得到该秒结果。第 3 秒是从图上时刻加 3 秒后的那一秒，实际提前量约 2 秒。风险分越高越容易报差，分数没有校准成真实概率。</p>
+<p>播放缓冲或画面冻结是对照依据。已核实的业务窗口内，其他可用秒近似算正常。未确认、排除时段或缺失的结果无需判断对错。高延迟只作为游戏的替代指标，候选暂停和域名解析异常不能等同于播放卡顿。</p>
+<p>回测结果来自各自留出的场景或日期，按秒对照模型本身。当前权重回放使用全量重训的模型及断开规则，在开发案例上可能看过训练样本。横线代表无数据，不能解释成零。接收包数和下行流量是主接口的总量，不能单独代表前台应用。</p>
+<p>模型轨道下方紫色短线是仅依赖主接口轮询的低速快提示，不等待应用流量统计。同一秒有多次有效轮询时展示最后一条。应用速率取最近有效的 WifiNetStats 周期均速，未上榜或过期时显示横线。提示仅表示前台大包持续低速，无法证明服务器故障，不改变模型判定。两台留后复测机还可在 hilog 下切换半秒更新与相对风险实验。</p>
+<p>点击图表或拖动滑块定位，空格暂停或继续，左右方向键逐秒移动。事件可点击跳转。全段指标只在本页当前场景内统计，段数沿用合并重叠后的区间。</p>
+</details>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/;
+
+const $=id=>document.getElementById(id), names=["hilog","hilog + kmsg","仅框架字段"];
+const sources={holdout:"留后验证",cv:"留组回测",proxy:"游戏时延对照",probe:"候选现象核查"};
+const colors={tp:"#088677",fn:"#db5268",fp:"#e28c31",tn:"#eaf0f6",skip:"#c3cbd6",unknown:"#8c9db0"};
+const kinds={buffer:"播放缓冲",freeze:"画面冻结",audio_pause:"候选暂停",roam_timeout:"漫游超时",roam_slow:"漫游慢",dns_wait:"解析迟答",dns_timeout:"解析超时"};
+let half=false, c, n, m=0, i=0, lo=0, hi, rows, threshold, classes, events, probe, game, saved, study, playing=false, zoom=false, origin, offset;
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+"%":"—";
+const stamp=k=>new Date(Date.parse(c.start.replace(" ","T")+"Z")+k*(half?500:1000)).toISOString().slice(11,half?23:19);
+const groupMap={};
+data.forEach((item,j)=>{
+ if(!groupMap[item.split]){const g=document.createElement("optgroup");g.label=sources[item.split];$("case").append(g);groupMap[item.split]=g}
+ groupMap[item.split].append(new Option(item.title,j));
+});
+function outcome(k){
+ if(!rows[k])return "unknown";
+ if(c.truth[k]<0||probe)return "skip";
+ return c.truth[k]?(rows[k][1]?"tp":"fn"):(rows[k][1]?"fp":"tn");
+}
+function actual(k){
+ if(probe)return c.truth[k]===1?"候选事件":"无标注";
+ if(game)return c.truth[k]===1?"高延迟":"未超标";
+ return ["未标卡顿","卡顿"][c.truth[k]]||"已排除";
+}
+function set(id,s,cls=""){const el=$(id);el.textContent=s;el.className=cls}
+function stat(title,num){return "<div><small>"+title+"</small><b>"+num+"</b></div>"}
+function refresh(){
+ const wasHalf=half;
+ c=data[+$("case").value];saved=$("source").value==="live";probe=c.split==="probe";game=c.split==="proxy";
+ const options=$("source"), prior=options.value;
+ options.length=2;
+ if(c.half&&m===0)options.append(new Option("半秒更新 · 出分时刻","half"));
+ half=prior==="half"&&!!c.half&&m===0;
+ if(half){
+   const points=c.half;
+   const offset=(Date.parse(points.start.replace(" ","T")+"Z")-Date.parse(c.start.replace(" ","T")+"Z"))/1000-1;
+   const mapField=key=>points.rows.map((_,k)=>c[key][Math.floor(offset+k/2)]??null);
+   c={...c,truth:points.truth,start:points.start,events:points.events,states:mapField("states"),
+      info:mapField("info"),rx:mapField("rx"),fast:points.rows.map(()=>null)};
+ }
+ n=c.truth.length;
+ if(half!==wasHalf)i=half?2*i:Math.floor(i/2);
+
+ if(m===0)for(const key of Object.keys(c.studies))options.append(new Option(key==="site_limit"?"实验 · 逐场控制误报":"实验 · 综合控制误报",key));
+ study=c.studies[prior];
+ if(half)options.value="half";else if(study&&m===0)options.value=prior;else {study=null; if(options.selectedIndex<0)options.value="cv"}
+ rows=half?c.half.rows:study?study.rows:(saved?c.live:c.cv)[m];threshold=half?c.saved[0]:study?study.config:(saved?c.saved:c.config)[m];classes=rows.map((r,k)=>outcome(k));
+ $("date").textContent=c.start.slice(0,10);$("scrub").max=n-1;
+ document.querySelectorAll("[data-model]").forEach(btn=>{btn.classList.toggle("selected",+btn.dataset.model===m);btn.setAttribute("aria-pressed",+btn.dataset.model===m)});
+ $("labelTitle").textContent=probe?"报告线索":game?"游戏时延":"实际标注";
+ $("legend").textContent=probe?"候选区间":game?"游戏高延迟":"实际卡顿";
+ $("slow").hidden=!c.fast.some(v=>v?.[1]===1);
+ $("scope").textContent=half?"半秒更新 · 按出分时刻":study?"60 秒相对风险实验":saved?"当前权重 · 含断开规则":sources[c.split];
+ $("jump").textContent=probe?"下一条线索":game?"下一段高延迟":"下一段卡顿";
+ $("hint").textContent=names[m]+" · "+threshold[2]+" 秒历史 · 当前阈值 "+threshold[0].toFixed(2)+"　"+(probe?"仅核对现象，未提供连续播放真值，禁止统计误报和漏报。":game?"以游戏延迟达到 100 毫秒作对照，不能等同于播放缓冲。":saved&&c.split==="cv"?"本场景参加过当前权重的训练，验收请选回测结果。":saved?"明确断开时直接报差，普通缺测显示未知。":c.split==="cv"?"整组数据留出，阈值仅由其他场景选出。灰色区间不计分。":"整批播放标签未参与训练及调参。灰色区间不计分。");
+ if(study)$("hint").textContent="基于 hilog 和最多 60 秒已出风险分，按 11 月验证集选阈值。当前阈值 "+threshold[0].toFixed(2)+"，预警阈值 "+threshold[1].toFixed(2)+"。仅供探索，未替换默认模型。";
+ if(half)$("hint").textContent="每 0.5 秒判断刚过去的 1 秒。按出分时刻核对，结束后到达的结果不算命中。下方观测展示最近完整的自然秒。";
+ if(probe)$("legend").textContent="候选区间 · 蓝色为模型报差";
+ $("fields").textContent=(m===2?"框架版使用信号、负载和连接速率，不输入往返时延。":"默认版使用收发变化与往返时延，信号和负载仅供核对。")+(m===1?" 融合版另用内核匹配、查询耗时、扫描和漫游。":"");
+ events=[];
+ for(const [a,b,kind] of c.events){
+   const prev=events.at(-1);
+   if(prev&&prev[1]>=a)prev[1]=Math.max(prev[1],b);else events.push([a,b,kind]);
+ }
+ if(half)events=events.map(([a,b,k])=>[Math.max(0,Math.floor(a)+1),Math.floor(b)+1,k,(b-a)/2]);
+ const counts={tp:0,fp:0,fn:0,tn:0,skip:0,unknown:0};classes.forEach(v=>counts[v]++);
+ const {tp,fp,fn,tn}=counts;let hits=0;
+ $("events").replaceChildren();
+ events.forEach(([a,b,kind,duration],j)=>{
+   const e=rows.slice(Math.floor(a),Math.ceil(b)).filter(Boolean);
+   const bad=e.filter(r=>r[1]).length;
+   if(bad)hits++;
+   const tr=document.createElement("tr");
+   const status=!e.length?"无结果":probe?(bad?"有报差":"未报差"):bad?"命中":"漏报";
+   tr.innerHTML="<td><button>"+stamp(Math.floor(a))+"</button></td><td></td><td>"+(duration??(b-a)).toFixed(2)+" 秒</td><td>"+bad+" / "+e.length+"</td><td class='"+(probe||!e.length?"dim":bad?"good":"bad")+"'>"+status+"</td>";
+   tr.cells[1].textContent=kinds[kind]||(game?"延迟超标":kind);
+   tr.querySelector("button").onclick=()=>seek(Math.floor(a));$("events").append(tr);
+ });
+ document.querySelector("thead th:nth-child(4)").textContent=half?"报差 / 可判次":"报差 / 可判秒";
+ $("count").textContent=probe?"未计分 · "+n+" 秒":"计分 "+(tp+fp+fn+tn)+" / "+n+(half?" 次":" 秒");
+ $("metrics").innerHTML=probe?stat("候选段",events.length)+stat("有报差",hits+" 段")+stat("全窗报差",rows.filter(r=>r?.[1]).length+" 秒")+stat("缺少输出",counts.unknown+" 秒"):
+ stat("命中段数",hits+" / "+events.length)+stat(half?"卡顿点召回率":"卡顿秒召回率",pct(tp,tp+fn))+stat("报差精确率",pct(tp,tp+fp))+stat(half?"正常点误报率":"正常秒误报率",pct(fp,fp+tn));
+ $("miss").disabled=!fn;$("false").disabled=!fp;$("jump").disabled=!events.length;
+ render();
+}
+function render(){
+ i=Math.min(n-1,Math.max(0,i));const r=rows[i], y=c.truth[i], state=classes[i], x=c.info[i];
+ $("scrub").value=i;$("prev").disabled=i===0;$("next").disabled=i===n-1;
+ set("clock",stamp(i));$("clock").style.fontSize=half?"20px":"";
+ $("clock").previousElementSibling.textContent=half?"出分时刻":"日志时间";$("elapsed").textContent=(i+1)+" / "+n+(half?" 次":" 秒");$("prev").textContent=half?"−0.5 秒":"−1 秒";$("next").textContent=half?"+0.5 秒":"+1 秒";
+ set("truth",actual(i),probe?"dim":y===1?"bad":y===0?"good":"dim");
+ const j=events.findIndex(([a,b])=>i+1>a&&i<b);
+ for(let k=0;k<events.length;k++)$("events").children[k].classList.toggle("active",k===j);
+ $("evidence").textContent=j>=0?(kinds[events[j][2]]||(game?"时延超标":"事件"))+" · 第 "+(j+1)+" 段":probe?"其余秒未知":y<0?"不计入指标":game?"时延低于 100 ms":"业务窗口内近似正常";
+ set("pred",!r?"未知":r[1]?"差":"好",!r?"dim":r[1]?"bad":"good");
+ $("score").textContent=!r?(y<0&&!probe?"该秒未计分":"没有有效结果"):r[0]===null?"主接口已断开":"风险分 "+r[0].toFixed(3);
+ const labels={tp:"命中",tn:"一致",fp:"误报",fn:"漏报",skip:"不计分",unknown:"不计分"};
+ set("verdict",labels[state],{tp:"good",tn:"good",fp:"warn",fn:"bad"}[state]||"dim");
+ $("reason").textContent=probe?"线索核对":game?"时延对照":c.states[i]===2?"主接口已断开":y<0?"标注不确定":!r?"数据不足":half?"按出分时刻对齐":"按当前秒对齐";
+ $("ahead").textContent=(half?"预测窗口 · ":"第 3 秒 · ")+stamp(i+(half?4:3));
+ set("future",r?.[3]==null?"未知":r[3]?"差":"好",r?.[3]==null?"dim":r[3]?"bad":"good");
+ $("risk").textContent=r?.[2]==null?"没有预测":"分数 "+r[2].toFixed(3)+" / 阈值 "+threshold[1].toFixed(2);
+ $("poll").textContent=c.states[i]===2?"已断开":!x?"无有效轮询":x[9]?"距轮询 "+x[9]+" 秒":"本秒轮询";
+ const value=(key,suffix="")=>x?.[key]==null?"—":x[key]+suffix;
+ const rate=x?.[0]==null?"—":x[0]>=1048576?(x[0]/1048576).toFixed(2)+" MiB/s":(x[0]/1024).toFixed(1)+" KiB/s";
+ const rx=c.rx[i],fast=c.fast[i];
+ set("rx",half?"观测取最近已完成的自然秒，快提示在整秒回放里查看。":fast?stamp(i)+"."+String(fast[0]).padStart(3,"0")+" · "+(fast[1]?"主接口持续低速，独立快提示":"主接口快提示未触发"):"无可用的主接口快速差分",fast?.[1]?"warn":"dim");
+ $("signals").innerHTML=stat("下行流量",rate)+stat("接收包 / 秒",value(1))+stat("发送包 / 秒",value(2))+
+ stat("网络往返原值",value(3))+stat("应用往返原值",value(4))+stat("信号强度",value(5," dBm"))+
+ stat("信道负载",x?(x[6]/10).toFixed(1)+"%":"—")+stat("扫描 / 状态变化",x?(x[7]?"有":"无")+" / "+(x[8]?"有":"无"):"—")+stat("内核匹配",x?(x[10]?"已匹配":"未匹配"):"—");
+ if(rx)$("signals").innerHTML+=stat("应用周期均速",rx[0]==null?"—":(rx[0]/1024).toFixed(1)+" KiB/s")+stat("应用下行占比",rx[1]==null?"—":pct(rx[1],1))+stat("应用归属复核",rx[2]==null?"—":rx[2]?"占比高且低速":"未触发");
+ draw();
+}
+
+const canvas=$("plot"),ctx=canvas.getContext("2d");
+let left=67,width;
+function draw(){
+ const w=canvas.clientWidth, d=devicePixelRatio||1, h=canvas.clientHeight;
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);ctx.font="12px Segoe UI, Microsoft YaHei";ctx.fillStyle="#63758b";
+ left=w<500?48:68;width=w-left-12;
+ const len=Math.min(zoom?(half?120:60):n,n);
+ lo=Math.max(0,Math.min(i-Math.floor(len/2),n-len));hi=lo+len;
+ const x=k=>left+(k-lo)*width/len, y=v=>139-v*117;
+ function line(a,b,c,e,color,dash=[]){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,e);ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([])}
+ for(const v of [1,.5,0]){if(Math.abs(v-threshold[0])>.115)ctx.fillText(v.toFixed(1),6,y(v)+4);line(left,y(v),left+width,y(v),"#e4ecf4")}
+ ctx.fillText("标注",6,167);ctx.fillText("模型",6,195);
+ let ticks=half?Math.max(2,Math.floor(width/135)):w>750?6:w>480?4:2;
+ for(let j=0;j<=ticks;j++){
+  const k=lo+Math.round((len-1)*j/ticks),cx=x(k+.5);
+  line(cx,21,cx,202,"#e7edf5");ctx.textAlign=j===0?"left":j===ticks?"right":"center";ctx.fillText(stamp(k),cx,224)
+ }
+ ctx.textAlign="left";const step=width/len;
+ for(let k=lo;k<hi;k++){
+  ctx.fillStyle=c.truth[k]===1?"#344b70":c.truth[k]<0?"#c3cbd6":"#eaf0f6";ctx.fillRect(x(k),154,step+.35,17);
+  ctx.fillStyle=probe&&rows[k]?.[1]?"#245de0":colors[classes[k]];ctx.fillRect(x(k),182,step+.35,17);
+ }
+ const fill=ctx.createLinearGradient(0,20,0,139);
+ fill.addColorStop(0,"#3f85ff44");fill.addColorStop(1,"#3f85ff07");
+ for(let k=lo;k<hi;){
+  if(rows[k]?.[0]==null){k++;continue}
+  const a=k;ctx.beginPath();ctx.moveTo(x(k),y(rows[k][0]));
+  while(k<hi&&rows[k]?.[0]!=null){ctx.lineTo(x(k+.5),y(rows[k][0]));k++}
+  ctx.lineTo(x(k),y(rows[k-1][0]));ctx.lineWidth=1.65;ctx.strokeStyle="#2661d8";ctx.stroke();ctx.lineWidth=1;
+  ctx.lineTo(x(k),139);ctx.lineTo(x(a),139);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+ }
+ line(left,y(threshold[0]),left+width,y(threshold[0]),"#ac6009",[5,4]);
+ ctx.fillStyle="#915311";ctx.fillText(threshold[0].toFixed(2),5,y(threshold[0])+4);
+ ctx.fillStyle="#8738c3";
+ for(let k=lo;k<hi;k++)if(c.fast[k]?.[1]===1)ctx.fillRect(x(k),201,Math.max(step,2),4);
+ const cursor=x(i+.5);line(cursor,16,cursor,204,"#102f55");
+ const bw=half?92:64,box=Math.min(w-bw-4,Math.max(left,cursor-bw/2));ctx.fillStyle="#142e50";ctx.fillRect(box,0,bw,18);
+ ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(stamp(i),box+bw/2,13);ctx.textAlign="left";
+ if(rows[i]?.[0]!=null){ctx.beginPath();ctx.arc(cursor,y(rows[i][0]),4.5,0,Math.PI*2);ctx.fillStyle="#245de0";ctx.fill();ctx.strokeStyle="white";ctx.stroke()}
+}
+function pause(){playing=false;$("play").textContent="▶　播放"}
+function seek(k){pause();i=k;render()}
+function tick(){
+ if(!playing)return;
+ const k=Math.min(n-1,offset+Math.floor((performance.now()-origin)*Number($("rate").value)/(half?500:1000)));
+ if(k!==i){i=k;render()}
+ if(i===n-1)pause();else requestAnimationFrame(tick);
+}
+$("play").onclick=()=>{if(playing)return pause();if(i===n-1)seek(0);playing=true;offset=i;origin=performance.now();$("play").textContent="Ⅱ　暂停";tick()};
+$("rate").onchange=()=>{offset=i;origin=performance.now()};
+$("case").onchange=()=>{pause();i=0;refresh()};
+$("source").onchange=()=>{pause();refresh()};
+document.querySelectorAll("[data-model]").forEach(b=>b.onclick=()=>{pause();m=+b.dataset.model;refresh()});
+$("scrub").oninput=()=>seek(+$("scrub").value);
+$("prev").onclick=()=>seek(i-1);$("next").onclick=()=>seek(i+1);
+$("zoom").onclick=()=>{zoom=!zoom;$("zoom").textContent=zoom?"显示全段":"放大至 60 秒";draw()};
+function jump(list){if(list.length)seek(list.find(k=>k>i)??list[0])}
+$("jump").onclick=()=>jump(events.map(e=>Math.floor(e[0])));
+$("slow").onclick=()=>jump(c.fast.flatMap((v,k)=>v?.[1]===1&&c.fast[k-1]?.[1]!==1?[k]:[]));
+for(const [id,label] of [["miss","fn"],["false","fp"]])$(id).onclick=()=>jump(classes.flatMap((v,k)=>v===label&&classes[k-1]!==v?[k]:[]));
+function at(e){return Math.min(hi-1,Math.max(lo,Math.floor(lo+(e.clientX-canvas.getBoundingClientRect().left-left)/width*(hi-lo))))}
+canvas.onpointerdown=e=>{seek(at(e));$("hover").style.display="none"};
+canvas.onpointermove=e=>{
+ const k=at(e),r=rows[k],h=$("hover");
+ h.textContent=stamp(k)+"  ·  "+actual(k)+"\n"+(r?(r[1]?"差":"好")+"   "+(r[0]?.toFixed(3)??"已断开"):"无结果");
+ h.style.display="block";h.style.left=Math.min(canvas.clientWidth-h.offsetWidth,Math.max(0,e.clientX-canvas.getBoundingClientRect().left+10))+"px";
+};
+canvas.onpointerleave=()=>$("hover").style.display="none";
+window.onresize=draw;
+document.onkeydown=e=>{
+ if(["SELECT","INPUT"].includes(e.target.tagName))return;
+ if(e.key==="ArrowLeft")seek(i-1);else if(e.key==="ArrowRight")seek(i+1);
+ else if(e.key===" "&&e.target.tagName!=="BUTTON"){$("play").click();e.preventDefault()}
+};
+// Open a named example from the offline briefing with no external runtime.
+const requested = new URLSearchParams(location.hash.slice(1));
+const selected = data.findIndex(item=>item.name===requested.get("case"));
+if(selected>=0){
+ $("case").value=String(selected);
+ i=Math.max(0,Math.min(data[selected].truth.length-1,parseInt(requested.get("sec"),10)||0));
+ zoom=true;
+ $("zoom").textContent="显示全段";
+}
+refresh();
+if(selected>=0&&requested.get("play")==="1")$("play").click();
+</script></body></html>

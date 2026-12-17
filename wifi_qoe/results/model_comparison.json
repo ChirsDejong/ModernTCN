@@ -1,0 +1,113 @@
+{
+  "started": "2026-12-17T01:38:44+08:00",
+  "torch": "2.5.1+cu121",
+  "python": "3.10.18",
+  "cpu_index": 11,
+  "threads": 1,
+  "batch": 1,
+  "warmup": 50,
+  "repeats": 5,
+  "session_device": "ecnu_roam_pm_video",
+  "windows_per_round": 917,
+  "swat": {
+    "variables": 51,
+    "steps": 100,
+    "output_shape": [
+      1,
+      100,
+      51
+    ],
+    "parameters": 8267400,
+    "parameters_by_layer": {
+      "revin_layer": 0,
+      "downsample_layers": 1152,
+      "stages": 8265216,
+      "head": 0,
+      "head_dection1": 1032
+    },
+    "conv_linear_macs": 205305600
+  },
+  "scope": "CPU Predictor.score with identical input selection, scaling and sigmoid. Excludes logs and window preparation. SWaT is counted only. Reference is an untrained SelfRegulationSCP1 configuration with WiFi I/O. Neither model uses the generic forecasting head.",
+  "reference": {
+    "variables": 15,
+    "steps": 15,
+    "output_shape": [
+      1,
+      2
+    ],
+    "parameters": 72194,
+    "parameters_by_layer": {
+      "downsample_layers": 128,
+      "stages": 57664,
+      "head": 0,
+      "class_dropout": 0,
+      "head_class": 14402
+    },
+    "conv_linear_macs": 828000,
+    "rounds_ms": [
+      [
+        1.1818,
+        1.6600199999999998
+      ],
+      [
+        1.5588,
+        1.6545
+      ],
+      [
+        1.1777,
+        1.644
+      ],
+      [
+        1.0641,
+        1.6098199999999998
+      ],
+      [
+        1.0876,
+        1.63032
+      ]
+    ],
+    "median_p50_ms": 1.1777,
+    "median_p95_ms": 1.644
+  },
+  "hilog": {
+    "variables": 15,
+    "steps": 15,
+    "output_shape": [
+      1,
+      2
+    ],
+    "parameters": 17330,
+    "parameters_by_layer": {
+      "downsample_layers": 32,
+      "stages": 13696,
+      "head": 0,
+      "class_dropout": 0,
+      "head_class": 3602
+    },
+    "conv_linear_macs": 192600,
+    "rounds_ms": [
+      [
+        0.8986,
+        1.0890799999999998
+      ],
+      [
+        0.9649,
+        1.0992199999999999
+      ],
+      [
+        0.7015,
+        1.05854
+      ],
+      [
+        0.7061,
+        1.09374
+      ],
+      [
+        0.7659,
+        1.10492
+      ]
+    ],
+    "median_p50_ms": 0.7659,
+    "median_p95_ms": 1.09374
+  }
+}

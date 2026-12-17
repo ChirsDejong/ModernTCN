@@ -1,0 +1,4 @@
+/.venv/
+/上网慢日志/
+__pycache__/
+/wifi_qoe/work/

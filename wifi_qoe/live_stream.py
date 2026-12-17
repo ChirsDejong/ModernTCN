@@ -1,0 +1,236 @@
+"""HDC input, device-clock alignment and the same one-second model used for replay."""
+import queue
+import threading
+import time
+from collections import deque
+from copy import deepcopy
+from datetime import datetime
+from math import expm1
+
+from . import hdc
+from .adaptive import History
+from .data import cases, device_path, intervals
+from .fast import ImmediateRx
+from .model import window_rows
+from .stream import FUSED, FeatureState, buckets, features, file_streams, seconds, wall
+
+
+class FilterUnavailable(RuntimeError):
+    """The device did not stream the selected records. Retry filtering on the PC."""
+
+
+def device_lines(lines, start, stop, local, activity, simulated=False):
+    """Read one USB stream. No unfiltered lines are stored in the queue or on disk."""
+    selected = queue.Queue(maxsize=256)
+    started = time.monotonic()
+    finished = threading.Event()
+
+    def receive():
+        try:
+            for line in lines:
+                if stop.is_set():
+                    break
+                line = hdc.normalize(line)
+                if not hdc.relevant(line):
+                    continue
+                try:
+                    selected.put_nowait(line)
+                except queue.Full:
+                    # Prefer current measurements to a backlog of buffered USB data.
+                    try:
+                        selected.get_nowait()
+                    except queue.Empty:
+                        pass
+                    selected.put_nowait(line)
+        except (OSError, ValueError):
+            pass
+        finally:
+            finished.set()
+
+    reader = threading.Thread(target=receive, daemon=True)
+    reader.start()
+    previous = poll = None
+    last_match = started
+    last_stamp = start
+    while not stop.is_set():
+        try:
+            line = selected.get(timeout=0.12)
+        except queue.Empty:
+            line = None
+        if stop.is_set():
+            break
+        now = time.monotonic()
+        expected = start + now - started
+        # date on a device without a fractional part can be up to one second behind.
+        if now - (poll or started) > 9 and not local and not simulated:
+            raise FilterUnavailable("等待实时轮询超时，切换到电脑端筛选。")
+        if now - last_match > 18 and not simulated:
+            raise RuntimeError("没有收到实时 WiFi 日志，请检查 USB、系统权限和手机时间。")
+        if line is None:
+            if finished.is_set():
+                if simulated:
+                    return
+                if not local:
+                    raise FilterUnavailable("手机端筛选结束，切换到电脑端筛选。")
+                raise RuntimeError("日志流已断开，检查 USB、调试权限及 hilog 支持。")
+            # Account for USB forwarding delay before closing a quiet second.
+            idle = now - last_match
+            if previous is not None and idle < 6 and min(expected, last_stamp + idle) >= previous + 1.25:
+                previous += 1
+                yield (wall(previous)[5:] + ".000 tick\n").encode("ascii")
+            continue
+        try:
+            stamp = seconds(f"{wall(start)[:4]}-{line[:18].decode('ascii')}")
+        except ValueError:
+            continue
+        if not -3 <= expected - stamp <= 3 and not (simulated and start - 30 <= stamp < start):
+            continue
+        t = int(stamp)
+        if previous is not None:
+            if t < previous:
+                continue
+            if 1 < t - previous <= 5:
+                for missing in range(previous + 1, t):
+                    yield (wall(missing)[5:] + ".000 tick\n").encode("ascii")
+        previous, last_match, last_stamp = t, now, stamp
+        is_poll = b"StaStateMachine: SignalPoll,bssid:" in line
+        if is_poll:
+            poll = now
+        activity(is_poll)
+        yield line
+
+
+def frames(observations, model, start=None, end=None, history=None):
+    """Use the same scores and causal decision thresholds as adaptive replay."""
+    if history is None:
+        history = History()
+    for t, x, down in window_rows(observations, model.config["window"]):
+        if end is not None and t >= end:
+            break
+        if start is not None and t < start:
+            continue
+        cuts = history.cuts(model.thresholds, t, x, down)
+        item = dict(time=wall(t), state="down" if down else "unknown", score=None, future=None)
+        if x is not None and not down:
+            v = dict(zip(FUSED, x[-1]))
+            score, future = model.score(x)
+            item.update(state="bad" if score >= cuts[0] else "good",
+                        adaptive_ready=history.ready, fixed_bad=bool(score >= model.thresholds[0]),
+                        fixed_forecast=bool(future >= model.thresholds[1]),
+                        threshold=round(float(cuts[0]), 6), future_threshold=round(float(cuts[1]), 6),
+                        score=round(float(score), 6), future=round(float(future), 6),
+                        forecast=bool(future >= cuts[1]),
+                        signal=int(v["rssi"]), load=int(v["load"]), age=int(v["poll_age"]),
+                        scan=bool(v["scan"]), change=bool(v["wpa"]),
+                        rx=round(expm1(v["rx"])) if v["has_delta"] else None,
+                        tx=round(expm1(v["tx"])) if v["has_delta"] else None,
+                        pps=round(expm1(v["rx_pps"])) if v["has_delta"] else None,
+                        rtt=round(expm1(v["rtt"])) if v["rtt"] else None,
+                        app=round(expm1(v["app_rtt"])) if v["app_rtt"] else None)
+        yield item
+
+
+def phone_frames(raw, year, model, stop, publish, quick):
+    """Score a fresh main-interface delta on arrival, then reconcile at second end."""
+    rx = ImmediateRx(quick)
+    state = FeatureState()
+    history = History()
+    recent = deque(maxlen=model.config["window"] - 1)
+
+    def signal(t, line, bucket):
+        before = rx.latest
+        rx(t, line, bucket)
+        # The first accepted poll must follow the same primary sample as the closed stream.
+        if (stop.is_set() or rx.previous is None or rx.previous != before
+                or rx.previous != state.previous or state.last_poll != t - 1):
+            return
+        poll = bucket["polls"][-1]
+        if not 0.75 <= poll[1] - state.previous[1] <= 1.5:
+            return
+        # Only the closed second may advance counters, model windows or calibration.
+        partial = dict(bucket, polls=[poll[:4]], down=False)
+        row = deepcopy(state).update(t, partial)
+        if not row[1][FUSED.index("has_delta")]:
+            return
+        item = next(frames([*recent, row], model, start=t, history=deepcopy(history)))
+        item["provisional"] = True
+        publish(item)
+
+    def closed():
+        rows = buckets([(raw, year)], "hilog", on_signal=signal)
+        for row in features(rows, state=state, on_disconnect=history.reset):
+            recent.append(row)
+            yield row
+
+    for item in frames(closed(), model, history=history):
+        if stop.is_set():
+            return
+        publish(item)
+
+
+def stream_phone(exe, target, model, stop, update, publish, activity, quick):
+    for local in (False, True):
+        if stop.is_set():
+            return
+        clock = hdc.device_now(exe, target)
+        reference = clock or datetime.now()
+        proc = hdc.start(exe, target, local_filter=local)
+        try:
+            update(phase="listening", route="电脑端筛选" if local else "手机端筛选",
+                   note="已启动 hilog，等待主接口轮询。" if clock else "设备时间不可读，暂用电脑时间，请确保时钟一致。")
+            raw = device_lines(proc.stdout, seconds(reference.isoformat(" ")), stop, local, activity)
+            phone_frames(raw, reference.year, model, stop, publish, quick)
+            return
+        except FilterUnavailable as error:
+            update(phase="connecting", note=str(error))
+        finally:
+            hdc.stop(proc)
+
+
+def demo(root, model, stop, update, publish, activity, quick, resume=None):
+    """Pace original hilog bytes through the same receiver and parser as USB."""
+    labels = cases("holdout.csv")["ecnu_roam_pm_video"]
+    path = device_path(root, labels[0]["path"]) / "hilog"
+    events, ignored = intervals(labels, "high"), intervals(labels, "ignore")
+    first = int(events[0][0]) - 6
+    end = int(seconds(labels[0]["window_end"]))
+    if resume and first < resume < end - 2:
+        first = resume
+    year = int(labels[0]["window_start"][:4])
+    update(phase="demo", route="模拟 USB · 原速", identity="模拟 root",
+           note="模拟手机 · 华师大 Mate90 PM 漫游直播。输入来自历史 hilog，模型由本机实时计算。")
+    base = time.monotonic()
+
+    def simulated_stdout():
+        for f, y in file_streams(path, "hilog.*.txt"):
+            for line in f:
+                if stop.is_set():
+                    return
+                if not hdc.relevant(line):
+                    continue
+                ts = seconds(f"{y}-{line[:18].decode('ascii')}")
+                if ts < first - 30:
+                    continue
+                if ts >= end:
+                    return
+                if stop.wait(max(0, base + (ts-first) - time.monotonic())):
+                    return
+                yield line
+
+    raw = device_lines(simulated_stdout(), first, stop, False, activity, simulated=True)
+    rows = buckets([(raw, year)], "hilog", on_signal=ImmediateRx(quick))
+    # Accumulate calibration from the same business window as the command-line replay.
+    start = int(seconds(labels[0]["window_start"]))
+    history = History()
+    observations = features(rows, on_disconnect=history.reset)
+    for item in frames(observations, model, start=start, end=end, history=history):
+        if stop.is_set():
+            return
+        t = int(seconds(item["time"]))
+        if t < first:
+            continue
+        item["truth"] = ("卡顿" if any(t+1 > a and t < b for a, b in events) else
+                         "已排除" if any(t+1 > a and t < b for a, b in ignored) else "未标卡顿")
+        publish(item)
+    if not stop.is_set():
+        update(phase="done", note="模拟结束。可重新播放，或切换至 USB 真机。")

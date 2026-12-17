@@ -1,0 +1,15 @@
+{
+  "devices": {
+    "logs/RN*WIFI下使用卡顿": "capture_01",
+    "logs/RN*XT2*": "capture_02",
+    "logs/上海大学*": "capture_03",
+    "logs/淘宝卡顿*/co+*": "capture_04",
+    "上海交大*/Mate90PM-*": "capture_05",
+    "华东师范*11-17*/Mate90PM-*弱场*": "capture_06",
+    "华东师范*11-17*/Mate90PM-*漫游*": "capture_07",
+    "华东师范复测日志/Mate90": "capture_08",
+    "华东师范复测日志/Mate90 PM": "capture_09",
+    "复旦*/Mate90PM(patch)-*": "capture_10",
+    "复旦*/Mate90PM-wifi*": "capture_11"
+  }
+}

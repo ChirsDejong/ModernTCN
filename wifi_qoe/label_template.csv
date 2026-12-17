@@ -1,0 +1,4 @@
+session,group,path,window_start,window_end,start,end,confidence,kind,source
+demo_video,demo_site_01,demo/device_A,2026-12-01 12:00:00.000,2026-12-01 12:00:30.000,2026-12-01 12:00:08.200,2026-12-01 12:00:10.100,high,buffer,player.csv#18-19
+demo_video,demo_site_01,demo/device_A,2026-12-01 12:00:00.000,2026-12-01 12:00:30.000,2026-12-01 12:00:25.000,2026-12-01 12:00:29.000,ignore,user_pause,review.md#pause1
+demo_normal,demo_site_01,demo/device_A,2026-12-01 12:01:00.000,2026-12-01 12:02:00.000,2026-12-01 12:01:00.000,2026-12-01 12:02:00.000,normal,normal,review.md#smooth1

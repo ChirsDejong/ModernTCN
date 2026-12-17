@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WiFi 实时监测 · ModernTCN</title>
+<style>
+:root{--ink:#12293f;--muted:#576f84;--edge:#dce6ee;--blue:#255edb;--teal:#008373;--red:#ca3651;--amber:#a55912}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102840;color:#fff}main,header>div{width:min(1200px,94%);margin:auto}
+header>div,.row,.bar,.brand,.controls,.legend{display:flex;align-items:center;gap:12px}
+header>div{min-height:64px}.brand{color:#86e6d5;font-size:18px;letter-spacing:.3px;font-weight:700}.brand svg{width:33px}h1,h2,p{margin:0}h1{font-size:19px;border-left:1px solid #4e667e;padding-left:15px}h2{font-weight:650;font-size:16px}
+header small{color:#c5d6e7}.pill{font-size:13px;padding:4px 11px;border-radius:6px;color:#cee4fa;background:#24415c}
+#source.demo{background:#72401c;color:#ffdea2}.right{margin-left:auto}main{padding:20px 0 42px}
+.box{background:#fff;border:1px solid var(--edge);border-radius:13px;box-shadow:0 2px 4px #183e6504;padding:18px 22px}
+.controls{flex-wrap:wrap;gap:9px}button,select{color:var(--ink);background:#fff;border:1px solid #cbd9e5;border-radius:8px;font:inherit;padding:8px 14px;cursor:pointer;min-height:38px}
+#timing{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
+#preview{background:#f1f6fc;border-left:3px solid var(--blue);border-radius:5px;padding:9px 12px;margin-bottom:8px;gap:14px}
+#preview[data-state="bad"]{background:#fff6e6;border-color:#d08122}
+button:hover,select:hover{background:#f1f6ff;border-color:#6d9ee9}button:disabled,select:disabled{cursor:default;opacity:.5}
+button.blue{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}button.blue:hover{background:#154fc8}
+select{min-width:175px;font-weight:500}button:focus-visible,select:focus-visible{outline:3px solid #8ec9fa;outline-offset:2px}
+small,.muted{color:var(--muted);font-size:12px}#connection{font-weight:650;display:flex;align-items:center;gap:9px;min-width:125px}
+#connection:before,.legend i{content:"";width:9px;height:9px;border-radius:50%;display:inline-block;background:currentColor}
+#note{margin-top:10px;font-size:13px;color:var(--muted)}.error{color:var(--red)!important}.ok{color:var(--teal)}.warn{color:var(--amber)}.quiet{color:#627b90}
+#root{font-size:13px}#root:enabled{color:#92500e;border-color:#ecd4b7}
+#alert{color:var(--red);font-weight:600}#alert:not(:empty){margin-top:10px}
+.layout{display:grid;grid-template-columns:minmax(280px,.86fr) minmax(0,2fr);gap:15px;margin-top:15px}
+.hero{background:#102a45;color:white;padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:298px}
+.hero small{color:#b5cee4}.hero h2{font-weight:500;color:#dbedfc}.number{font-family:Consolas,"Segoe UI",monospace;letter-spacing:.1px}
+#quality{font-weight:700;font-size:clamp(30px,3.2vw,44px);letter-spacing:1px;color:#d6e7f8;line-height:1.35;display:block;margin-top:4px}
+.hero[data-state="good"] #quality{color:#7cedc4}.hero[data-state="bad"] #quality,.hero[data-state="down"] #quality{color:#ff9d98}
+#score{font-weight:650;font-size:19px}.meter{height:8px;border-radius:8px;background:#344d65;position:relative}
+#fill{height:100%;border-radius:inherit;background:#63dfbc;transition:width .25s}#cut{position:absolute;top:-4px;bottom:-4px;background:#f5c47d;width:2px}
+.hero .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid #385069}
+.split b{display:block;font-size:18px;margin-top:3px;white-space:nowrap}.hero .warn{color:#ffc17c}
+.bar{justify-content:space-between;flex-wrap:wrap;gap:6px}.legend{gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend span{display:inline-flex;gap:5px;align-items:center}
+#chart{width:100%;height:210px;display:block;margin-top:9px}
+.chart-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.legend i.reference{width:15px;height:0;border-radius:0;border-top:2px dashed #879aab}
+#comparison{border-top:1px solid var(--edge);margin-top:10px;padding-top:9px;font-size:13px}
+#comparison .warn{font-weight:650}
+.hero #criterion{color:#ffd390}
+.signals{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin:15px 0}
+.signals>div{padding:14px 16px}.signals b{display:block;font-size:21px;line-height:1.45;font-weight:650;white-space:nowrap}
+.signals small{font-size:13px}.signals span{font-size:12px;color:#647d91;margin-left:4px;font-weight:400}
+.lower{display:grid;grid-template-columns:1.65fr 1fr;gap:15px}.lower>section{min-width:0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:left;margin-top:11px}th,td{border-bottom:1px solid #e6edf3;padding:6px 6px}th{color:var(--muted);font-size:12px;font-weight:500}tbody tr:last-child td{border:0}
+.twrap{overflow:auto}#empty{padding:23px 4px;color:var(--muted)}
+dl{margin:9px 0 0;font-size:13px}dl div{display:flex;align-items:baseline;gap:12px;padding:6px 0;justify-content:space-between;border-bottom:1px solid #e6edf3}
+dl div:last-child{border:0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:600}
+footer{font-size:12px;display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);margin:16px 3px}
+details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor:pointer;font-weight:600}details p{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:960px){.signals{grid-template-columns:repeat(3,1fr)}.lower{grid-template-columns:1fr}.hero{padding:18px}.box:not(.hero){padding:15px}#root{margin-left:0}.layout{grid-template-columns:minmax(240px,.82fr) minmax(0,1.6fr)}header small{display:none}}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.signals{grid-template-columns:repeat(2,1fr)}.hero{min-height:245px}.brand{font-size:14px;gap:5px}.brand svg{width:23px}h1{font-size:15px;padding-left:8px}.pill{font-size:12px;padding:4px 6px}header>div{gap:7px}#connection{width:100%}.controls select{min-width:130px;max-width:100%}button,select{padding:7px 10px}.signals b{font-size:18px}main{padding-top:12px}.controls{gap:7px}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 10Q16 0 29 10M8 16Q16 9 24 16M12 22Q16 18 20 22"/><circle cx="16" cy="27" r="1.6" fill="currentColor"/></svg>ModernTCN</div>
+<h1>WiFi 实时监测</h1><small class="right">wlan0　/　hilog　/　PC 推理</small><span id="source" class="pill">连接中</span>
+</div></header>
+<main>
+<section class="box">
+<div class="controls">
+<span id="connection" role="status" class="quiet">正在启动</span>
+<select id="device" aria-label="选择 USB 设备"><option value="">自动检测 USB</option></select>
+<button id="usb" class="blue">开始监听</button><button id="stop">停止</button>
+<button id="demo">模拟手机</button><button id="cable" hidden>模拟拔线</button>
+<button id="root" class="right" disabled>请求调试 root</button>
+</div>
+<p id="note">正在连接本机服务。</p><small id="baseline"></small><p id="alert" role="alert"></p>
+<div id="timing" hidden>
+<div id="preview" class="controls">
+<b>轮询预判</b><span id="previewTime" class="number"></span><b id="previewState"></b>
+<span id="previewScore"></span><small class="right">仅作提示，以秒末判断为准</small>
+</div>
+<div class="controls">
+<button id="mark">标记热点断网</button>
+<span id="delays" role="status"></span>
+<small>关闭热点手机蜂窝数据时点击，计时 10 秒，只记录秒末报差。</small>
+</div>
+</div>
+</section>
+<div class="layout">
+<section class="box hero" id="hero">
+<div class="bar"><h2 id="estimate">模型估计的网络体验</h2><small id="stamp" class="number">--:--:--</small></div>
+<strong id="quality" aria-live="polite">等待数据</strong>
+<div class="row"><small>卡顿风险分</small><span id="score" class="right number">—</span></div>
+<div class="meter"><div id="fill"></div><div id="cut"></div></div>
+<div class="bar"><small id="criterion">动态阈值 —</small><small id="age"></small></div>
+<div class="split">
+<div><small>第 3 秒预测</small><b id="future">—</b><small id="futureCut"></small></div>
+<div><small id="aux">主接口快提示</small><b id="quick">—</b></div>
+</div>
+</section>
+<section class="box">
+<div class="bar"><h2>最近 120 秒</h2>
+<div class="legend"><span><i style="color:#245edb"></i>当前风险</span><span><i style="color:#d08122"></i>动态阈值</span><span><i class="reference"></i>固定基准</span><span><i style="color:#d85266"></i>判差</span></div></div>
+<canvas id="chart" aria-label="最近两分钟卡顿风险随日志时间变化"></canvas>
+<div class="chart-note"><small id="summary">等待有效的主接口信号</small><small id="duration">每秒滚动更新</small></div>
+<div class="bar" id="comparison"><span class="muted">固定阈值对照</span><span id="fixedNow"></span><span id="fixedFuture"></span><span id="calibration" class="muted"></span></div>
+</section>
+</div>
+<div class="signals">
+<div class="box"><small>下行速率</small><b id="rx">—</b></div>
+<div class="box"><small>上行速率</small><b id="tx">—</b></div>
+<div class="box"><small>接收包数</small><b id="pps">—</b></div>
+<div class="box"><small>信号强度</small><b id="signal">—</b></div>
+<div class="box"><small>信道负载</small><b id="load">—</b></div>
+<div class="box"><small>网络 RTT 原值</small><b id="rtt">—</b></div>
+</div>
+<div class="lower">
+<section class="box">
+<div class="bar"><h2>最近判断</h2><small id="historyHint">按手机日志时间倒序</small></div>
+<div class="twrap"><table><thead><tr><th>时间</th><th>体验</th><th>风险分</th><th>动态阈值</th><th>第 3 秒</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
+<div id="empty">连接后将显示最近 6 条判断。</div>
+</section>
+<section class="box">
+<h2>输入诊断</h2>
+<dl>
+<div><dt>设备连接工具 hdc</dt><dd id="tool">—</dd></div>
+<div><dt>手机权限</dt><dd id="identity">—</dd></div>
+<div><dt>日志来源</dt><dd id="route">—</dd></div>
+<div><dt>筛选日志 / 原始轮询</dt><dd id="lines">—</dd></div>
+<div><dt>最近主接口更新</dt><dd id="poll">—</dd></div>
+<div><dt>模型窗口</dt><dd>15 秒 · 15 个特征</dd></div>
+</dl>
+</section>
+</div>
+<details><summary>连接帮助与判断口径</summary>
+<p>当前风险分达到当时的动态阈值即判差。取最近 3 秒与此前最多 60 秒的收包、时延和信号情况比较，历史不足或缺少有效差分时沿用基础阈值。真机可在收到主接口轮询时预判，随后到达的时延等记录可能改变结果。主卡片、历史曲线、报差统计和计时只使用秒末判断。主接口断开会立即提示。</p>
+<p>将手机通过 USB 数据线接到电脑，在系统允许的情况下开启 USB 调试，并在手机上确认连接授权。若只有一台已授权设备，启动程序会自动尝试监听。多台时先选设备。停止后可重新连接。</p>
+<p>优先使用当前 shell 权限。只有支持调试 root 的系统才可通过按钮请求 hdc smode，手机调试服务可能短暂重连。没有权限或没有可用的主接口记录时，不作不卡判断。</p>
+<p>卡顿风险分不是实际概率。第 3 秒表示观测秒加 3 秒，扣除收集完整秒的时间后约有 2 秒提前量。主接口快提示来自连续低速收包，独立于模型分数。未取到数据时显示横线。网络 RTT 是数据往返时间，本机保留日志原值。</p>
+<p>USB 真机没有实时卡顿标注，页面展示模型判断和链路信号，未接入投屏。可看手机屏幕或自行录屏，再按设备时间补标。模拟模式从 holdout.csv 读取历史日志中播放器缓冲开始和结束的标注，标注只在模型出分后用于对照。模拟 root 仅是界面标识，不向设备发送命令。页面只接收数值、状态和脱敏设备标识，不保存原始 hilog。</p></details>
+<footer>仅本机可见 · 不改 WiFi 策略 · 关闭全部监测页面 90 秒后服务退出</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), states={waiting:"等待设备",unplugged:"模拟 USB 断开",listening:"等待轮询",connecting:"正在连接",live:"正在监听",stale:"数据过期",error:"连接异常",stopped:"已停止",demo:"模拟运行中",done:"演示结束"};
+const quality={good:"不卡",bad:"疑似卡顿",down:"WiFi 已断开",unknown:"数据不足"};
+const token="{{TOKEN}}";
+let prev="", busy=false, last=null, run=0, refresh, trial=null;
+const fmt=v=>v==null?"—":Number(v).toFixed(3);
+const forecast=r=>r?.future==null?"—":r.forecast?"有风险":"低风险";
+const when=s=>s.slice(11);
+function metric(key,v,unit=""){
+ const el=$(key);
+ el.textContent=v==null?"—":v;
+ if(v!=null&&unit){let span=document.createElement("span");span.textContent=unit;el.append(span)}
+}
+function rate(key,n){
+ if(n==null)return metric(key,null);
+ return n>=1048576?metric(key,(n/1048576).toFixed(2),"MiB/s"):metric(key,(n/1024).toFixed(1),"KiB/s");
+}
+function draw(rows,baseCut){
+ const canvas=$("chart"),w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
+ canvas.width=w*d;canvas.height=h*d;
+ const g=canvas.getContext("2d");g.scale(d,d);
+ const left=31,width=w-41,base=h-39,top=15;
+ const y=v=>base-v*(base-top);
+ const unix=row=>Date.parse(row.time.replace(" ","T")+"Z")/1000;
+ const end=rows.length?unix(rows.at(-1)):0;
+ const span=rows.length?Math.max(29,Math.min(119,end-unix(rows[0]))):119;
+ const first=end-span;
+ const x=t=>left+width*(t-first)/span;
+ g.font='12px "Segoe UI",sans-serif';
+ function line(x0,y0,x1,y1,c,dash=[]){
+  g.strokeStyle=c;g.setLineDash(dash);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([])
+ }
+ for(const v of [1,.75,.5,.25,0]){
+  g.fillStyle="#61768b";g.fillText(String(v),0,y(v)+3);
+  line(left,y(v),w-10,y(v),"#e7edf4")
+ }
+ const nt=w>540?5:3;
+ for(let j=0;j<nt;j++){
+  const t=first+Math.round(span*j/(nt-1));
+  line(x(t),top,x(t),base,"#eff2f7");
+  g.textAlign=j===0?"left":j===nt-1?"right":"center";
+  g.fillStyle="#61768b";
+  g.fillText(end?new Date(t*1000).toISOString().slice(11,19):Math.round(t)+" s",x(t),h-8)
+ }
+ g.textAlign="left";
+ line(left,y(baseCut),w-10,y(baseCut),"#879aab",[5,4]);
+ g.fillStyle="#61768b";g.fillText(baseCut.toFixed(2),0,y(baseCut)+3);
+ let old=null;
+ for(const r of rows){
+  const t=unix(r);if(t<first)continue;
+  const cx=x(t);
+  g.fillStyle=r.state==="bad"||r.state==="down"?"#db5268":r.state==="unknown"?"#c4d0db":"#9cdccc";
+  g.fillRect(cx-width/(2*span),base+9,width/span+.5,6);
+  if(r.score==null){old=null;continue}
+  if(old&&unix(old)===t-1){
+   const ox=x(t-1),a=y(old.score),b=y(r.score);
+   g.beginPath();g.moveTo(ox,a);g.lineTo(cx,b);g.lineTo(cx,base);g.lineTo(ox,base);g.closePath();
+   g.fillStyle="#285ee820";g.fill();
+   g.lineWidth=2;line(ox,a,cx,b,"#275ed8");
+   line(ox,y(old.threshold),cx,y(r.threshold),"#c67819");g.lineWidth=1;
+  }
+  if(!old||t===end){g.fillStyle="#c67819";g.fillRect(cx-2,y(r.threshold)-2,4,4)}
+  if(!old||t===end){g.fillStyle="#275ed8";g.beginPath();g.arc(cx,y(r.score),3.6,0,Math.PI*2);g.fill()}
+  old=r
+ }
+ if(!rows.length){
+  g.fillStyle="#718397";g.textAlign="center";g.font='14px "Microsoft YaHei"';g.fillText("连接手机或播放本地日志",left+width/2,y(.35));
+ }
+}
+function renderUsb(s,state){
+ const live=s.mode==="usb"&&s.phase==="live";
+ $("timing").hidden=!live;
+ const p=live&&state!=="down"?s.preview:null;
+ $("preview").dataset.state=p?.state||"";
+ $("previewTime").textContent=p?when(p.time):"";
+ $("previewState").textContent=p?(p.state==="bad"?"有卡顿风险":"低风险"):state==="down"?"连接已断开":"等待有效轮询";
+ $("previewState").className=p?.state==="bad"?"warn":p?"ok":"quiet";
+ $("previewScore").textContent=p?"风险分 "+fmt(p.score)+(p.adaptive_ready?"　动态阈值 ":"　暂用基准 ")+fmt(p.threshold)+"　·　第 3 秒"+forecast(p):"";
+ if(!live||state==="down"||busy)trial=null;
+ const elapsed=trial?(performance.now()-trial.start)/1000:0;
+ if(trial&&state==="bad"&&elapsed<=10)trial.delay??=elapsed.toFixed(2)+" 秒";
+ $("mark").disabled=busy||state!=="good"||!!(trial&&!trial.delay&&elapsed<=10);
+ $("delays").textContent=trial?(trial.delay?"首次秒末报差用时 "+trial.delay:elapsed>10?"10 秒内未报差":"计时中…"):"";
+}
+$("mark").onclick=()=>{
+ trial={start:performance.now()};
+ render(last);
+};
+function render(s){
+ last=s;
+ let demo=s.mode==="demo", active=["live","demo"].includes(s.phase);
+ const r=active?s.rows.at(-1):null;
+ const instant=!demo&&active&&s.poll_age!=null&&s.poll_age<=4.5?s.quick:null;
+ const state=instant?.status==="已断开"?"down":r?.state;
+ renderUsb(s,state);
+ $("source").textContent=demo?"模拟手机":"USB 真机";
+ $("source").className="pill"+(demo?" demo":"");
+ $("connection").textContent=states[s.phase]||"已停止";
+ $("connection").className=active?(demo?"warn":"ok"):s.phase==="error"?"error":"quiet";
+ $("note").textContent=s.note;
+ $("baseline").textContent=demo?"对照来自 holdout.csv 的历史播放器标注。未标卡顿按近似正常核对，标注不参与预测。":"真机无实时卡顿标注，可人工对照手机画面。";
+ const keylist=s.mode+JSON.stringify(s.devices);
+ if(prev!==keylist){
+  prev=keylist;
+  const menu=$("device");
+  menu.replaceChildren(new Option(demo?"Mate90 PM · 模拟":s.devices.length?"请选择设备":"自动检测 USB",""));
+  for(const d of s.devices)menu.append(new Option(d.label,d.key));
+  menu.value=s.selected&&s.devices.some(d=>d.key===s.selected)?s.selected:"";
+ }
+ $("device").disabled=busy||!s.devices.length;
+ $("cable").hidden=!demo||!["demo","unplugged"].includes(s.phase);
+ $("cable").disabled=busy;
+ $("cable").textContent=s.phase==="unplugged"?"模拟重连":"模拟拔线";
+ $("demo").textContent=demo?"重新模拟":"模拟手机";
+ $("usb").textContent=demo?"连接 USB 真机":s.phase==="stopped"?"开始监听":active?"重新连接":"刷新连接";
+ $("root").hidden=demo;
+ $("root").disabled=busy||demo||s.phase==="stopped"||!s.selected||s.identity==="root"||$("device").value!==s.selected;
+ $("stop").disabled=busy||s.phase==="stopped";$("demo").disabled=busy||s.phase==="connecting";$("usb").disabled=busy;
+ $("stamp").textContent=r?when(r.time):"--:--:--";
+ $("estimate").textContent=demo?"模型估计的网络体验":state==="down"?"主接口状态":"模型判断 · 秒末";
+ $("hero").dataset.state=state||"";
+ $("quality").textContent=quality[state]||({unplugged:"连接中断",stopped:"已停止",done:"演示结束",error:"无法判断",stale:"数据不足"}[s.phase]||"等待数据");
+ $("score").textContent=fmt(state==="down"?null:r?.score);
+ const scored=state!=="down"&&r?.score!=null;
+ $("criterion").textContent=scored?(r.adaptive_ready?"动态阈值 ":"暂用基准 ")+fmt(r.threshold):"动态阈值 —";
+ $("age").textContent=r?"更新于 "+s.age.toFixed(1)+" 秒前":"";
+ $("cut").hidden=state==="down"||r?.threshold==null;
+ $("cut").style.left=((r?.threshold??0)*100)+"%";
+ $("fill").style.width=((state==="down"?0:r?.score||0)*100)+"%";
+ $("fill").style.background=state==="bad"?"#ff9d98":"#63dfbc";
+ $("future").textContent=state==="down"?"—":forecast(r);
+ $("futureCut").textContent=scored?"分 "+fmt(r.future)+" · 阈值 "+fmt(r.future_threshold):"";
+ const nowDiff=scored&&r.fixed_bad!==(state==="bad"), futureDiff=scored&&r.fixed_forecast!==r.forecast;
+ $("fixedNow").textContent="当前 "+s.thresholds[0].toFixed(2)+" · "+(scored?quality[r.fixed_bad?"bad":"good"]:"—");
+ $("fixedFuture").textContent="第 3 秒 "+s.thresholds[1].toFixed(2)+" · "+(scored?(r.fixed_forecast?"有风险":"低风险"):"—");
+ $("fixedNow").className=nowDiff?"warn":"";
+ $("fixedFuture").className=futureDiff?"warn":"";
+ $("calibration").textContent=!scored?"等待有效数据":!r.adaptive_ready?(r.rx==null?"本秒缺少收包差分":"收包历史积累中"):
+   nowDiff||futureDiff?"动态阈值改变了判断":"动态判定与基准一致";
+ $("future").className=r?.forecast?"warn":"";
+ $("aux").textContent=demo?"历史播放标注":"主接口快提示";
+ $("quick").textContent=demo?(r?.truth||"—"):instant?.status||"—";
+ $("quick").className=r?.truth==="卡顿"||instant?.status==="持续低速"?"warn":"";
+ if(demo&&r?.truth&&state!=="unknown"){
+  const match=(state==="bad"||state==="down")===(r.truth==="卡顿");
+  $("quick").textContent=r.truth==="已排除"?"已排除":(r.truth==="卡顿"?"卡顿":"未标卡顿")+" · "+(match?(r.truth==="卡顿"?"命中":"一致"):(r.truth==="卡顿"?"漏报":"误报"));
+  $("quick").style.fontSize="15px";
+ }else $("quick").style.fontSize="";
+ rate("rx",r?.rx);rate("tx",r?.tx);metric("pps",r?.pps,"包/秒");metric("signal",r?.signal,"dBm");
+ metric("load",r?.load==null?null:(r.load/10).toFixed(1),"%");metric("rtt",r?.rtt);
+ $("tool").textContent=demo?"模拟数据流":s.hdc?"已找到":"未检测到";
+ $("identity").textContent=s.identity||"—";$("identity").className=s.identity==="root"?"warn":"";
+ $("route").textContent=demo?"原始 hilog · 模拟 USB":s.route||"—";
+ $("lines").textContent=s.lines+" / "+s.polls;
+ $("poll").textContent=s.poll_age==null?"未识别":s.poll_age.toFixed(1)+" 秒前";
+ $("historyHint").textContent=demo?"历史播放器标注 · holdout.csv":"真机无实时标注 · 仅显示预测与观测";
+ $("lastCol").textContent=demo?"历史标注":"链路事件";
+ let records=s.rows;
+ if(records.length){
+  const time=s=>Date.parse(s.time.replace(" ","T")+"Z");
+  records=records.filter(x=>time(records.at(-1))-time(x)<120000);
+ }
+ const valid=records.filter(x=>x.state!=="unknown");
+ $("summary").textContent=valid.length?"可判 "+valid.length+" 秒　·　报差 "+valid.filter(x=>["bad","down"].includes(x.state)).length+" 秒":"等待有效的主接口信号";
+ $("duration").textContent=demo?"模拟手机 · 原速":active?"设备日志时间":"连接后每秒更新";
+ draw(records,s.thresholds[0]);
+ $("history").replaceChildren();$("empty").hidden=!!records.length;
+ for(const x of records.slice(-6).reverse()){
+  const tr=document.createElement("tr");
+  for(const [j,str] of [when(x.time),quality[x.state],fmt(x.score),fmt(x.threshold),forecast(x),x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"].entries()){
+   const td=document.createElement("td");td.textContent=str;
+   if(j===1)td.className=x.state==="good"?"ok":x.state==="unknown"?"quiet":"error";
+   tr.append(td);
+  }
+  $("history").append(tr);
+ }
+}
+const headers={"X-QoE":token,"Content-Type":"application/json"};
+async function sync(){
+ const seq=++run;
+ try{
+  const h=last?.mode==="usb"&&last.phase==="live"?{...headers,"X-After":last.revision}:headers;
+  const r=await fetch("/state",{headers:h,cache:"no-store",signal:AbortSignal.timeout(3500)});
+  if(!r.ok)throw Error("服务已退出");
+  const result=await r.json(); if(seq===run)render(result);
+ }catch(e){
+  if(seq!==run)return;
+  render({mode:last?.mode||"usb",phase:"error",devices:[],thresholds:[.60,.52],rows:[],note:"本机服务不可达，请重新双击 WiFi-QoE.cmd。",lines:0,polls:0});
+ }finally{
+  if(seq===run&&!busy)refresh=setTimeout(sync,last?.mode==="usb"&&last.phase==="live"?0:500);
+ }
+}
+async function control(action){
+ if(busy)return;
+ if(action==="root"&&!confirm("将对当前选中的 USB 手机请求 hdc 调试 root。设备调试服务可能重连，只有支持此功能的版本才会成功。是否继续？"))return;
+ clearTimeout(refresh);++run;
+ busy=true;$("alert").textContent="";
+ if(last)render(last);
+ try{
+  const result=await fetch("/control",{method:"POST",headers,body:JSON.stringify({action,key:$("device").value})});
+  if(!result.ok)throw Error((await result.json()).error||"操作失败，请刷新重试");
+ }catch(e){$("alert").textContent=e.message}
+ finally{busy=false;sync()}
+}
+$("cable").onclick=()=>control(last.phase==="unplugged"?"replug":"unplug");
+for(const key of ["usb","stop","demo","root"])$(key).onclick=()=>control(key);
+$("device").onchange=()=>{if(last)render(last)};
+window.onresize=()=>{if(last)render(last)};
+sync();
+</script>
+</body>
+</html>

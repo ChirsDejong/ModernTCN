@@ -1,0 +1,2569 @@
+{
+  "all": {
+    "periods": 3876,
+    "report_ms": {
+      "p5": 4972.0,
+      "p50": 5000.0,
+      "p95": 5027.0
+    },
+    "poll_span_ms": {
+      "p5": 4089.75,
+      "p50": 5078.0,
+      "p95": 5150.0
+    },
+    "previous_poll_age_ms": {
+      "p5": 46.0,
+      "p50": 510.0,
+      "p95": 964.0
+    },
+    "latest_poll_age_ms": {
+      "p5": 45.75,
+      "p50": 508.0,
+      "p95": 963.0
+    },
+    "online": {
+      "rxBytes": {
+        "net_total": 4766853960,
+        "signal_total": 5068679193.0,
+        "net_nonzero": 3841,
+        "signal_only": 31,
+        "bias": 0.06331749106070789,
+        "wape": 0.14058888663750882,
+        "mae": 172901.62306501548,
+        "median_abs": 34331.0,
+        "p95_abs": 773439.0,
+        "within_10_pct": 0.3985941161155949,
+        "pearson": 0.9862105577971803
+      },
+      "txBytes": {
+        "net_total": 829703742,
+        "signal_total": 865342922.0,
+        "net_nonzero": 3870,
+        "signal_only": 1,
+        "bias": 0.04295410300801078,
+        "wape": 0.10390267951810683,
+        "mae": 22241.600103199173,
+        "median_abs": 3720.0,
+        "p95_abs": 49002.0,
+        "within_10_pct": 0.31627906976744186,
+        "pearson": 0.9958035656024454
+      },
+      "rxPackets": {
+        "net_total": 1760648,
+        "signal_total": 4303056.0,
+        "net_nonzero": 3841,
+        "signal_only": 31,
+        "bias": 1.4440183387025687,
+        "wape": 1.4606644826223072,
+        "mae": 663.4974200206399,
+        "median_abs": 249.0,
+        "p95_abs": 2768.25,
+        "within_10_pct": 0.03592814371257485,
+        "pearson": 0.7959714518952048
+      },
+      "txPackets": {
+        "net_total": 1141165,
+        "signal_total": 1618055.0,
+        "net_nonzero": 3870,
+        "signal_only": 1,
+        "bias": 0.41789749948517524,
+        "wape": 0.5019712311541276,
+        "mae": 147.78947368421052,
+        "median_abs": 13.0,
+        "p95_abs": 225.25,
+        "within_10_pct": 0.500516795865633,
+        "pearson": 0.39235348536010767
+      }
+    },
+    "matched_periods": 3830,
+    "online_matched": {
+      "rxBytes": {
+        "net_total": 4705311039,
+        "signal_total": 4990656982.0,
+        "net_nonzero": 3795,
+        "signal_only": 31,
+        "bias": 0.060643375248715416,
+        "wape": 0.1389254388459993,
+        "mae": 170675.56161879897,
+        "median_abs": 33416.0,
+        "p95_abs": 756027.8999999994,
+        "within_10_pct": 0.4,
+        "pearson": 0.9863448821242579
+      },
+      "txBytes": {
+        "net_total": 822752541,
+        "signal_total": 857240467.0,
+        "net_nonzero": 3824,
+        "signal_only": 1,
+        "bias": 0.041917738665482894,
+        "wape": 0.1033689204978098,
+        "mae": 22205.49399477807,
+        "median_abs": 3716.0,
+        "p95_abs": 48660.299999999945,
+        "within_10_pct": 0.3172071129707113,
+        "pearson": 0.9958055915535923
+      },
+      "rxPackets": {
+        "net_total": 1735572,
+        "signal_total": 4232085.0,
+        "net_nonzero": 3795,
+        "signal_only": 31,
+        "bias": 1.4384381633259813,
+        "wape": 1.4553248151041847,
+        "mae": 659.4832898172324,
+        "median_abs": 245.0,
+        "p95_abs": 2755.6499999999937,
+        "within_10_pct": 0.03557312252964427,
+        "pearson": 0.7965303558153164
+      },
+      "txPackets": {
+        "net_total": 1122542,
+        "signal_total": 1593177.0,
+        "net_nonzero": 3824,
+        "signal_only": 1,
+        "bias": 0.41925825492498275,
+        "wape": 0.5045592948860711,
+        "mae": 147.8822454308094,
+        "median_abs": 13.0,
+        "p95_abs": 220.09999999999945,
+        "within_10_pct": 0.5007845188284519,
+        "pearson": 0.3907017067314934
+      }
+    },
+    "interpolated": {
+      "rxBytes": {
+        "net_total": 4705311039,
+        "signal_total": 4975359004.59,
+        "net_nonzero": 3795,
+        "signal_only": 31,
+        "bias": 0.057392160338774395,
+        "wape": 0.08078256138142614,
+        "mae": 99244.66783987454,
+        "median_abs": 31534.329369723797,
+        "p95_abs": 404231.6737952758,
+        "within_10_pct": 0.48142292490118577,
+        "pearson": 0.9972902442417191
+      },
+      "txBytes": {
+        "net_total": 822752541,
+        "signal_total": 851833777.03,
+        "net_nonzero": 3824,
+        "signal_only": 2,
+        "bias": 0.035346273123358356,
+        "wape": 0.04528388524057311,
+        "mae": 9727.78894204541,
+        "median_abs": 3166.737434805371,
+        "p95_abs": 25384.941798686978,
+        "within_10_pct": 0.38023012552301255,
+        "pearson": 0.9998341581374537
+      },
+      "rxPackets": {
+        "net_total": 1735572,
+        "signal_total": 4217143.17,
+        "net_nonzero": 3795,
+        "signal_only": 31,
+        "bias": 1.429828995416593,
+        "wape": 1.4357515900568485,
+        "mae": 650.6136445582623,
+        "median_abs": 250.22275591944344,
+        "p95_abs": 2702.1829816304876,
+        "within_10_pct": 0.026350461133069828,
+        "pearson": 0.8018214381768
+      },
+      "txPackets": {
+        "net_total": 1122542,
+        "signal_total": 1588299.07,
+        "net_nonzero": 3824,
+        "signal_only": 2,
+        "bias": 0.414912822627224,
+        "wape": 0.4470888181734721,
+        "mae": 131.03811387208506,
+        "median_abs": 8.869017476215959,
+        "p95_abs": 128.9165797280202,
+        "within_10_pct": 0.6093096234309623,
+        "pearson": 0.3908003301257969
+      }
+    }
+  },
+  "devices": {
+    "dns": {
+      "reports": 155,
+      "polls": 757,
+      "delta_changed_seconds": 0,
+      "skipped": {
+        "missing_or_stale_poll": 22,
+        "link_reset_or_gap": 9,
+        "irregular_report_interval": 8
+      },
+      "periods": 115,
+      "report_ms": {
+        "p5": 4978.0,
+        "p50": 5000.0,
+        "p95": 5022.0
+      },
+      "poll_span_ms": {
+        "p5": 4090.3,
+        "p50": 5055.0,
+        "p95": 5103.2
+      },
+      "previous_poll_age_ms": {
+        "p5": 39.4,
+        "p50": 477.0,
+        "p95": 952.6
+      },
+      "latest_poll_age_ms": {
+        "p5": 34.7,
+        "p50": 491.0,
+        "p95": 951.3
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 51655258,
+          "signal_total": 66907329.0,
+          "net_nonzero": 115,
+          "signal_only": 0,
+          "bias": 0.2952665728627277,
+          "wape": 0.38328069138673165,
+          "mae": 172160.54782608696,
+          "median_abs": 42283.0,
+          "p95_abs": 789981.3999999998,
+          "within_10_pct": 0.1565217391304348,
+          "pearson": 0.9557393975906586
+        },
+        "txBytes": {
+          "net_total": 17136822,
+          "signal_total": 18426860.0,
+          "net_nonzero": 109,
+          "signal_only": 1,
+          "bias": 0.07527871853952851,
+          "wape": 0.17824845236765605,
+          "mae": 26561.84347826087,
+          "median_abs": 4472.0,
+          "p95_abs": 120530.6,
+          "within_10_pct": 0.3394495412844037,
+          "pearson": 0.9772947651850349
+        },
+        "rxPackets": {
+          "net_total": 32325,
+          "signal_total": 70962.0,
+          "net_nonzero": 115,
+          "signal_only": 0,
+          "bias": 1.1952668213457076,
+          "wape": 1.2052900232018562,
+          "mae": 338.7913043478261,
+          "median_abs": 142.0,
+          "p95_abs": 1608.6,
+          "within_10_pct": 0.017391304347826087,
+          "pearson": 0.9050699672812595
+        },
+        "txPackets": {
+          "net_total": 33317,
+          "signal_total": 40343.0,
+          "net_nonzero": 109,
+          "signal_only": 1,
+          "bias": 0.21088333283308822,
+          "wape": 0.317435543416274,
+          "mae": 91.96521739130435,
+          "median_abs": 22.0,
+          "p95_abs": 331.5,
+          "within_10_pct": 0.44036697247706424,
+          "pearson": 0.8855751899559668
+        }
+      },
+      "matched_periods": 114,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 51571863,
+          "signal_total": 66750188.0,
+          "net_nonzero": 114,
+          "signal_only": 0,
+          "bias": 0.29431407199697246,
+          "wape": 0.3824705149782935,
+          "mae": 173023.83333333334,
+          "median_abs": 41637.0,
+          "p95_abs": 794255.7999999995,
+          "within_10_pct": 0.15789473684210525,
+          "pearson": 0.9556795835642133
+        },
+        "txBytes": {
+          "net_total": 17129398,
+          "signal_total": 18416999.0,
+          "net_nonzero": 108,
+          "signal_only": 1,
+          "bias": 0.07516907482679777,
+          "wape": 0.17818343645234935,
+          "mae": 26773.464912280702,
+          "median_abs": 4530.0,
+          "p95_abs": 120533.7,
+          "within_10_pct": 0.3425925925925926,
+          "pearson": 0.9772634016406112
+        },
+        "rxPackets": {
+          "net_total": 32254,
+          "signal_total": 70741.0,
+          "net_nonzero": 114,
+          "signal_only": 0,
+          "bias": 1.193247349165995,
+          "wape": 1.2032926148694736,
+          "mae": 340.44736842105266,
+          "median_abs": 141.0,
+          "p95_abs": 1609.6999999999998,
+          "within_10_pct": 0.017543859649122806,
+          "pearson": 0.9048880143413854
+        },
+        "txPackets": {
+          "net_total": 33217,
+          "signal_total": 40218.0,
+          "net_nonzero": 108,
+          "signal_only": 1,
+          "bias": 0.21076557184574163,
+          "wape": 0.31763855856940726,
+          "mae": 92.55263157894737,
+          "median_abs": 21.5,
+          "p95_abs": 331.75,
+          "within_10_pct": 0.4444444444444444,
+          "pearson": 0.8852751853560675
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 51571863,
+          "signal_total": 66516972.43,
+          "net_nonzero": 114,
+          "signal_only": 0,
+          "bias": 0.2897919245681672,
+          "wape": 0.29840843655183585,
+          "mae": 134995.4298938199,
+          "median_abs": 54245.99997353554,
+          "p95_abs": 546791.5815547934,
+          "within_10_pct": 0.08771929824561403,
+          "pearson": 0.9831803703991441
+        },
+        "txBytes": {
+          "net_total": 17129398,
+          "signal_total": 17987444.42,
+          "net_nonzero": 108,
+          "signal_only": 2,
+          "bias": 0.050092036072709796,
+          "wape": 0.07970659391647651,
+          "mae": 11976.54360017285,
+          "median_abs": 4233.174421906471,
+          "p95_abs": 36567.86735475062,
+          "within_10_pct": 0.42592592592592593,
+          "pearson": 0.9969643554612195
+        },
+        "rxPackets": {
+          "net_total": 32254,
+          "signal_total": 70490.4,
+          "net_nonzero": 114,
+          "signal_only": 0,
+          "bias": 1.185477823484126,
+          "wape": 1.185477823484126,
+          "mae": 335.4070326197982,
+          "median_abs": 143.827761558583,
+          "p95_abs": 1480.663283149176,
+          "within_10_pct": 0.0,
+          "pearson": 0.9203246467994952
+        },
+        "txPackets": {
+          "net_total": 33217,
+          "signal_total": 39753.9,
+          "net_nonzero": 108,
+          "signal_only": 2,
+          "bias": 0.1967938383317962,
+          "wape": 0.236976072820825,
+          "mae": 69.04942290253811,
+          "median_abs": 10.779615501873195,
+          "p95_abs": 244.65162735177395,
+          "within_10_pct": 0.6018518518518519,
+          "pearson": 0.9171263454984366
+        }
+      }
+    },
+    "ecnu_live": {
+      "reports": 162,
+      "polls": 720,
+      "delta_changed_seconds": 0,
+      "skipped": {
+        "missing_or_stale_poll": 7,
+        "irregular_report_interval": 11,
+        "link_reset_or_gap": 23
+      },
+      "periods": 120,
+      "report_ms": {
+        "p5": 4975.0,
+        "p50": 4999.5,
+        "p95": 5025.05
+      },
+      "poll_span_ms": {
+        "p5": 5015.75,
+        "p50": 5054.0,
+        "p95": 5090.0
+      },
+      "previous_poll_age_ms": {
+        "p5": 68.35000000000001,
+        "p50": 537.5,
+        "p95": 941.6999999999999
+      },
+      "latest_poll_age_ms": {
+        "p5": 84.5,
+        "p50": 500.5,
+        "p95": 915.15
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 588940731,
+          "signal_total": 622618468.0,
+          "net_nonzero": 119,
+          "signal_only": 1,
+          "bias": 0.05718357591402521,
+          "wape": 0.09091500754088615,
+          "mae": 446196.25833333336,
+          "median_abs": 153582.5,
+          "p95_abs": 2329503.799999999,
+          "within_10_pct": 0.7142857142857143,
+          "pearson": 0.9951740452312509
+        },
+        "txBytes": {
+          "net_total": 8085894,
+          "signal_total": 8979663.0,
+          "net_nonzero": 120,
+          "signal_only": 0,
+          "bias": 0.11053434536737682,
+          "wape": 0.13053238145342988,
+          "mae": 8795.591666666667,
+          "median_abs": 5447.5,
+          "p95_abs": 27434.099999999995,
+          "within_10_pct": 0.21666666666666667,
+          "pearson": 0.9959745443685981
+        },
+        "rxPackets": {
+          "net_total": 114961,
+          "signal_total": 452882.0,
+          "net_nonzero": 119,
+          "signal_only": 1,
+          "bias": 2.9394403319386573,
+          "wape": 2.9394403319386573,
+          "mae": 2816.008333333333,
+          "median_abs": 1698.0,
+          "p95_abs": 12192.399999999996,
+          "within_10_pct": 0.01680672268907563,
+          "pearson": 0.9475772081847501
+        },
+        "txPackets": {
+          "net_total": 47344,
+          "signal_total": 50461.0,
+          "net_nonzero": 120,
+          "signal_only": 0,
+          "bias": 0.06583727610679284,
+          "wape": 0.11910696181142277,
+          "mae": 46.99166666666667,
+          "median_abs": 19.5,
+          "p95_abs": 184.45,
+          "within_10_pct": 0.6416666666666667,
+          "pearson": 0.9432654642630464
+        }
+      },
+      "matched_periods": 117,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 584474649,
+          "signal_total": 616666253.0,
+          "net_nonzero": 116,
+          "signal_only": 1,
+          "bias": 0.055077844787755716,
+          "wape": 0.08906702470169925,
+          "mae": 444935.19658119656,
+          "median_abs": 152679.0,
+          "p95_abs": 2394456.199999995,
+          "within_10_pct": 0.7155172413793104,
+          "pearson": 0.9952360330520932
+        },
+        "txBytes": {
+          "net_total": 7943166,
+          "signal_total": 8811791.0,
+          "net_nonzero": 117,
+          "signal_only": 0,
+          "bias": 0.1093550103321522,
+          "wape": 0.12971238420549186,
+          "mae": 8806.213675213676,
+          "median_abs": 5489.0,
+          "p95_abs": 27704.39999999998,
+          "within_10_pct": 0.20512820512820512,
+          "pearson": 0.9960675827489568
+        },
+        "rxPackets": {
+          "net_total": 113967,
+          "signal_total": 448248.0,
+          "net_nonzero": 116,
+          "signal_only": 1,
+          "bias": 2.933138540103714,
+          "wape": 2.933138540103714,
+          "mae": 2857.102564102564,
+          "median_abs": 1698.0,
+          "p95_abs": 12415.599999999984,
+          "within_10_pct": 0.017241379310344827,
+          "pearson": 0.9473768417792199
+        },
+        "txPackets": {
+          "net_total": 46458,
+          "signal_total": 49425.0,
+          "net_nonzero": 117,
+          "signal_only": 0,
+          "bias": 0.06386413534805631,
+          "wape": 0.11703043609281502,
+          "mae": 46.47008547008547,
+          "median_abs": 19.0,
+          "p95_abs": 185.7999999999999,
+          "within_10_pct": 0.6495726495726496,
+          "pearson": 0.9426566254728399
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 584474649,
+          "signal_total": 607731368.86,
+          "net_nonzero": 116,
+          "signal_only": 1,
+          "bias": 0.03979081026186241,
+          "wape": 0.04881721703481378,
+          "mae": 243866.88710751798,
+          "median_abs": 77391.13934242725,
+          "p95_abs": 1110137.2636647695,
+          "within_10_pct": 0.8448275862068966,
+          "pearson": 0.9987670655258574
+        },
+        "txBytes": {
+          "net_total": 7943166,
+          "signal_total": 8679647.37,
+          "net_nonzero": 117,
+          "signal_only": 0,
+          "bias": 0.09271886916712267,
+          "wape": 0.09658892857910009,
+          "mae": 6557.4520809054375,
+          "median_abs": 4946.231280744076,
+          "p95_abs": 15548.439265358431,
+          "within_10_pct": 0.2564102564102564,
+          "pearson": 0.9990582032500435
+        },
+        "rxPackets": {
+          "net_total": 113967,
+          "signal_total": 441606.59,
+          "net_nonzero": 116,
+          "signal_only": 1,
+          "bias": 2.874863656707967,
+          "wape": 2.874863656707967,
+          "mae": 2800.3383449917683,
+          "median_abs": 1669.0210779734189,
+          "p95_abs": 13088.051877843416,
+          "within_10_pct": 0.008620689655172414,
+          "pearson": 0.9494082173873725
+        },
+        "txPackets": {
+          "net_total": 46458,
+          "signal_total": 48646.31,
+          "net_nonzero": 117,
+          "signal_only": 0,
+          "bias": 0.04710296376088425,
+          "wape": 0.0694179813772862,
+          "mae": 27.564278451503956,
+          "median_abs": 11.01579494716134,
+          "p95_abs": 100.80167685676118,
+          "within_10_pct": 0.8205128205128205,
+          "pearson": 0.9714441228988552
+        }
+      }
+    },
+    "ecnu_roam": {
+      "reports": 197,
+      "polls": 989,
+      "delta_changed_seconds": 1,
+      "skipped": {
+        "irregular_report_interval": 1,
+        "link_reset_or_gap": 24,
+        "missing_or_stale_poll": 4,
+        "frequency_or_link_type_change": 1
+      },
+      "periods": 166,
+      "report_ms": {
+        "p5": 4981.25,
+        "p50": 5000.5,
+        "p95": 5020.75
+      },
+      "poll_span_ms": {
+        "p5": 5018.5,
+        "p50": 5038.0,
+        "p95": 5065.75
+      },
+      "previous_poll_age_ms": {
+        "p5": 46.25,
+        "p50": 444.0,
+        "p95": 956.0
+      },
+      "latest_poll_age_ms": {
+        "p5": 46.25,
+        "p50": 438.0,
+        "p95": 954.75
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 542061936,
+          "signal_total": 563797493.0,
+          "net_nonzero": 165,
+          "signal_only": 0,
+          "bias": 0.04009792157772908,
+          "wape": 0.0848791696010177,
+          "mae": 277167.2710843373,
+          "median_abs": 129362.0,
+          "p95_abs": 1125635.75,
+          "within_10_pct": 0.6242424242424243,
+          "pearson": 0.9833006996865387
+        },
+        "txBytes": {
+          "net_total": 4873455,
+          "signal_total": 5589649.0,
+          "net_nonzero": 166,
+          "signal_only": 0,
+          "bias": 0.14695816417715973,
+          "wape": 0.17787544975792327,
+          "mae": 5222.096385542169,
+          "median_abs": 3816.0,
+          "p95_abs": 14318.25,
+          "within_10_pct": 0.19879518072289157,
+          "pearson": 0.9918332327172842
+        },
+        "rxPackets": {
+          "net_total": 90654,
+          "signal_total": 407371.0,
+          "net_nonzero": 165,
+          "signal_only": 0,
+          "bias": 3.493690294967679,
+          "wape": 3.494947823593002,
+          "mae": 1908.620481927711,
+          "median_abs": 1757.0,
+          "p95_abs": 4313.75,
+          "within_10_pct": 0.03636363636363636,
+          "pearson": 0.8364884591681666
+        },
+        "txPackets": {
+          "net_total": 47668,
+          "signal_total": 48620.0,
+          "net_nonzero": 166,
+          "signal_only": 0,
+          "bias": 0.019971469329529243,
+          "wape": 0.06927078962826215,
+          "mae": 19.89156626506024,
+          "median_abs": 9.0,
+          "p95_abs": 59.5,
+          "within_10_pct": 0.7289156626506024,
+          "pearson": 0.9803899132438626
+        }
+      },
+      "matched_periods": 164,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 535316814,
+          "signal_total": 555964947.0,
+          "net_nonzero": 163,
+          "signal_only": 0,
+          "bias": 0.03857179983888943,
+          "wape": 0.083917302474269,
+          "mae": 273916.7256097561,
+          "median_abs": 129362.0,
+          "p95_abs": 1117066.949999999,
+          "within_10_pct": 0.6319018404907976,
+          "pearson": 0.9832222377656775
+        },
+        "txBytes": {
+          "net_total": 4792884,
+          "signal_total": 5482278.0,
+          "net_nonzero": 164,
+          "signal_only": 0,
+          "bias": 0.14383698833520694,
+          "wape": 0.1752740103870655,
+          "mae": 5122.365853658536,
+          "median_abs": 3775.5,
+          "p95_abs": 14016.449999999997,
+          "within_10_pct": 0.20121951219512196,
+          "pearson": 0.992082403045046
+        },
+        "rxPackets": {
+          "net_total": 89691,
+          "signal_total": 401735.0,
+          "net_nonzero": 163,
+          "signal_only": 0,
+          "bias": 3.4791004671594696,
+          "wape": 3.480371497697651,
+          "mae": 1903.4024390243903,
+          "median_abs": 1757.0,
+          "p95_abs": 4267.249999999999,
+          "within_10_pct": 0.03680981595092025,
+          "pearson": 0.834321741613624
+        },
+        "txPackets": {
+          "net_total": 46980,
+          "signal_total": 47793.0,
+          "net_nonzero": 164,
+          "signal_only": 0,
+          "bias": 0.01730523627075351,
+          "wape": 0.06732652192422307,
+          "mae": 19.286585365853657,
+          "median_abs": 9.0,
+          "p95_abs": 57.39999999999998,
+          "within_10_pct": 0.7378048780487805,
+          "pearson": 0.980796670206975
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 535316814,
+          "signal_total": 552055010.77,
+          "net_nonzero": 163,
+          "signal_only": 0,
+          "bias": 0.03126783305392276,
+          "wape": 0.04736256890775445,
+          "mae": 154597.4359180157,
+          "median_abs": 94831.73013910651,
+          "p95_abs": 560164.9778997003,
+          "within_10_pct": 0.7791411042944786,
+          "pearson": 0.9957742972437189
+        },
+        "txBytes": {
+          "net_total": 4792884,
+          "signal_total": 5474597.54,
+          "net_nonzero": 164,
+          "signal_only": 0,
+          "bias": 0.14223451751091878,
+          "wape": 0.15067923926638943,
+          "mae": 4403.586067146644,
+          "median_abs": 3715.529749297537,
+          "p95_abs": 8889.730947124304,
+          "within_10_pct": 0.1951219512195122,
+          "pearson": 0.9958545880493591
+        },
+        "rxPackets": {
+          "net_total": 89691,
+          "signal_total": 398835.04,
+          "net_nonzero": 163,
+          "signal_only": 0,
+          "bias": 3.446767629235072,
+          "wape": 3.4467692505608083,
+          "mae": 1885.0254930003014,
+          "median_abs": 1678.8037342918105,
+          "p95_abs": 4104.481131968082,
+          "within_10_pct": 0.04294478527607362,
+          "pearson": 0.8554224585678327
+        },
+        "txPackets": {
+          "net_total": 46980,
+          "signal_total": 47443.46,
+          "net_nonzero": 164,
+          "signal_only": 0,
+          "bias": 0.009864970497107562,
+          "wape": 0.030494237479396172,
+          "mae": 8.735483395012391,
+          "median_abs": 5.678929580710246,
+          "p95_abs": 30.429476583991345,
+          "within_10_pct": 0.8963414634146342,
+          "pearson": 0.9971900793168169
+        }
+      }
+    },
+    "ecnu_roam_pm": {
+      "reports": 182,
+      "polls": 893,
+      "delta_changed_seconds": 1,
+      "skipped": {
+        "link_reset_or_gap": 23,
+        "missing_or_stale_poll": 8,
+        "irregular_report_interval": 1
+      },
+      "periods": 149,
+      "report_ms": {
+        "p5": 4977.0,
+        "p50": 5000.0,
+        "p95": 5022.0
+      },
+      "poll_span_ms": {
+        "p5": 5021.4,
+        "p50": 5049.0,
+        "p95": 5096.6
+      },
+      "previous_poll_age_ms": {
+        "p5": 54.60000000000001,
+        "p50": 493.0,
+        "p95": 950.0
+      },
+      "latest_poll_age_ms": {
+        "p5": 51.400000000000006,
+        "p50": 496.0,
+        "p95": 948.8
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 526114339,
+          "signal_total": 548260945.0,
+          "net_nonzero": 149,
+          "signal_only": 0,
+          "bias": 0.042094663380767505,
+          "wape": 0.08880433498316039,
+          "mae": 313565.3288590604,
+          "median_abs": 213083.0,
+          "p95_abs": 915171.2,
+          "within_10_pct": 0.5973154362416108,
+          "pearson": 0.9865284556105015
+        },
+        "txBytes": {
+          "net_total": 4706626,
+          "signal_total": 5548394.0,
+          "net_nonzero": 149,
+          "signal_only": 0,
+          "bias": 0.17884743763366795,
+          "wape": 0.23917430448053445,
+          "mae": 7555.060402684564,
+          "median_abs": 5448.0,
+          "p95_abs": 20977.399999999998,
+          "within_10_pct": 0.12080536912751678,
+          "pearson": 0.9173694875360101
+        },
+        "rxPackets": {
+          "net_total": 83259,
+          "signal_total": 396669.0,
+          "net_nonzero": 149,
+          "signal_only": 0,
+          "bias": 3.76427773574028,
+          "wape": 3.76427773574028,
+          "mae": 2103.422818791946,
+          "median_abs": 2036.0,
+          "p95_abs": 4661.999999999999,
+          "within_10_pct": 0.06711409395973154,
+          "pearson": 0.9381699419701477
+        },
+        "txPackets": {
+          "net_total": 52026,
+          "signal_total": 53337.0,
+          "net_nonzero": 149,
+          "signal_only": 0,
+          "bias": 0.025198938992042442,
+          "wape": 0.06721639180409796,
+          "mae": 23.469798657718123,
+          "median_abs": 15.0,
+          "p95_abs": 70.0,
+          "within_10_pct": 0.7718120805369127,
+          "pearson": 0.9784975540032698
+        }
+      },
+      "matched_periods": 141,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 507362077,
+          "signal_total": 526569145.0,
+          "net_nonzero": 141,
+          "signal_only": 0,
+          "bias": 0.037856727711243585,
+          "wape": 0.08629280347257802,
+          "mae": 310508.4822695035,
+          "median_abs": 213083.0,
+          "p95_abs": 909638.0,
+          "within_10_pct": 0.6099290780141844,
+          "pearson": 0.9863938640150016
+        },
+        "txBytes": {
+          "net_total": 4477018,
+          "signal_total": 5260701.0,
+          "net_nonzero": 141,
+          "signal_only": 0,
+          "bias": 0.1750457559027013,
+          "wape": 0.23846654179188023,
+          "mae": 7571.765957446809,
+          "median_abs": 5448.0,
+          "p95_abs": 21059.0,
+          "within_10_pct": 0.1276595744680851,
+          "pearson": 0.9161485197169288
+        },
+        "rxPackets": {
+          "net_total": 79889,
+          "signal_total": 380865.0,
+          "net_nonzero": 141,
+          "signal_only": 0,
+          "bias": 3.7674273053862235,
+          "wape": 3.7674273053862235,
+          "mae": 2134.581560283688,
+          "median_abs": 2089.0,
+          "p95_abs": 4596.0,
+          "within_10_pct": 0.05673758865248227,
+          "pearson": 0.934773066650468
+        },
+        "txPackets": {
+          "net_total": 49214,
+          "signal_total": 50348.0,
+          "net_nonzero": 141,
+          "signal_only": 0,
+          "bias": 0.023042223757467388,
+          "wape": 0.06725728451253708,
+          "mae": 23.47517730496454,
+          "median_abs": 15.0,
+          "p95_abs": 70.0,
+          "within_10_pct": 0.7730496453900709,
+          "pearson": 0.9782118185301212
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 507362077,
+          "signal_total": 523467104.06,
+          "net_nonzero": 141,
+          "signal_only": 0,
+          "bias": 0.03174267014958676,
+          "wape": 0.04205564923404914,
+          "mae": 151329.37265936617,
+          "median_abs": 102033.65818917751,
+          "p95_abs": 511202.33392834663,
+          "within_10_pct": 0.8439716312056738,
+          "pearson": 0.9970815407916046
+        },
+        "txBytes": {
+          "net_total": 4477018,
+          "signal_total": 5212491.85,
+          "net_nonzero": 141,
+          "signal_only": 0,
+          "bias": 0.16427761761265394,
+          "wape": 0.17240769150934604,
+          "mae": 5474.271902310563,
+          "median_abs": 4484.437260508537,
+          "p95_abs": 13970.227483868599,
+          "within_10_pct": 0.1773049645390071,
+          "pearson": 0.9801660335649232
+        },
+        "rxPackets": {
+          "net_total": 79889,
+          "signal_total": 378543.32,
+          "net_nonzero": 141,
+          "signal_only": 0,
+          "bias": 3.7383659760802646,
+          "wape": 3.7383659760802646,
+          "mae": 2118.1157408728814,
+          "median_abs": 2113.5005983042065,
+          "p95_abs": 4671.835820895503,
+          "within_10_pct": 0.06382978723404255,
+          "pearson": 0.9488057707203934
+        },
+        "txPackets": {
+          "net_total": 49214,
+          "signal_total": 49958.38,
+          "net_nonzero": 141,
+          "signal_only": 0,
+          "bias": 0.015125335529150158,
+          "wape": 0.03119788219424449,
+          "mae": 10.889167193670556,
+          "median_abs": 5.492532470729202,
+          "p95_abs": 32.8834506579733,
+          "within_10_pct": 0.9645390070921985,
+          "pearson": 0.9954886373156351
+        }
+      }
+    },
+    "ecnu_weak": {
+      "reports": 217,
+      "polls": 1068,
+      "delta_changed_seconds": 0,
+      "skipped": {
+        "link_reset_or_gap": 20,
+        "missing_or_stale_poll": 13,
+        "irregular_report_interval": 1
+      },
+      "periods": 182,
+      "report_ms": {
+        "p5": 4975.0,
+        "p50": 5001.0,
+        "p95": 5026.0
+      },
+      "poll_span_ms": {
+        "p5": 4089.0,
+        "p50": 5060.0,
+        "p95": 5100.0
+      },
+      "previous_poll_age_ms": {
+        "p5": 74.05,
+        "p50": 492.0,
+        "p95": 961.95
+      },
+      "latest_poll_age_ms": {
+        "p5": 41.1,
+        "p50": 512.5,
+        "p95": 961.95
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 245529016,
+          "signal_total": 312804974.0,
+          "net_nonzero": 178,
+          "signal_only": 1,
+          "bias": 0.27400410385711804,
+          "wape": 0.3292330793196353,
+          "mae": 444155.35164835164,
+          "median_abs": 325438.5,
+          "p95_abs": 1447711.6999999986,
+          "within_10_pct": 0.12921348314606743,
+          "pearson": 0.9839826605234124
+        },
+        "txBytes": {
+          "net_total": 9500578,
+          "signal_total": 10991550.0,
+          "net_nonzero": 182,
+          "signal_only": 0,
+          "bias": 0.15693487280458093,
+          "wape": 0.19174496541157812,
+          "mae": 10009.274725274725,
+          "median_abs": 5566.5,
+          "p95_abs": 31553.699999999997,
+          "within_10_pct": 0.2857142857142857,
+          "pearson": 0.9702203436354835
+        },
+        "rxPackets": {
+          "net_total": 75350,
+          "signal_total": 302955.0,
+          "net_nonzero": 178,
+          "signal_only": 1,
+          "bias": 3.0206370272063703,
+          "wape": 3.0206370272063703,
+          "mae": 1250.576923076923,
+          "median_abs": 746.0,
+          "p95_abs": 3742.5,
+          "within_10_pct": 0.0056179775280898875,
+          "pearson": 0.8621132024588455
+        },
+        "txPackets": {
+          "net_total": 73252,
+          "signal_total": 77554.0,
+          "net_nonzero": 182,
+          "signal_only": 0,
+          "bias": 0.05872877191066456,
+          "wape": 0.12988041282149293,
+          "mae": 52.27472527472528,
+          "median_abs": 21.0,
+          "p95_abs": 179.69999999999993,
+          "within_10_pct": 0.554945054945055,
+          "pearson": 0.9773786532600106
+        }
+      },
+      "matched_periods": 176,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 237450303,
+          "signal_total": 301486831.0,
+          "net_nonzero": 172,
+          "signal_only": 1,
+          "bias": 0.2696839178175317,
+          "wape": 0.32679193506861937,
+          "mae": 440891.1590909091,
+          "median_abs": 326381.0,
+          "p95_abs": 1362111.5,
+          "within_10_pct": 0.13372093023255813,
+          "pearson": 0.9843628102495028
+        },
+        "txBytes": {
+          "net_total": 9155886,
+          "signal_total": 10508855.0,
+          "net_nonzero": 176,
+          "signal_only": 0,
+          "bias": 0.14777040692730337,
+          "wape": 0.18389099645845305,
+          "mae": 9566.392045454546,
+          "median_abs": 5495.0,
+          "p95_abs": 31479.5,
+          "within_10_pct": 0.29545454545454547,
+          "pearson": 0.9712919467180353
+        },
+        "rxPackets": {
+          "net_total": 71894,
+          "signal_total": 290845.0,
+          "net_nonzero": 172,
+          "signal_only": 1,
+          "bias": 3.045469719308983,
+          "wape": 3.045469719308983,
+          "mae": 1244.0397727272727,
+          "median_abs": 746.0,
+          "p95_abs": 3768.25,
+          "within_10_pct": 0.005813953488372093,
+          "pearson": 0.8627493574727748
+        },
+        "txPackets": {
+          "net_total": 69344,
+          "signal_total": 72601.0,
+          "net_nonzero": 176,
+          "signal_only": 0,
+          "bias": 0.04696873557914167,
+          "wape": 0.12213024919243193,
+          "mae": 48.11931818181818,
+          "median_abs": 21.0,
+          "p95_abs": 170.0,
+          "within_10_pct": 0.5625,
+          "pearson": 0.9778882538909532
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 237450303,
+          "signal_total": 301438293.47,
+          "net_nonzero": 172,
+          "signal_only": 1,
+          "bias": 0.2694795064958815,
+          "wape": 0.27439080152721185,
+          "mae": 370194.19865368935,
+          "median_abs": 302820.2306988239,
+          "p95_abs": 950912.0263927206,
+          "within_10_pct": 0.18604651162790697,
+          "pearson": 0.9935096729935421
+        },
+        "txBytes": {
+          "net_total": 9155886,
+          "signal_total": 10352311.51,
+          "net_nonzero": 176,
+          "signal_only": 0,
+          "bias": 0.13067282743727862,
+          "wape": 0.14049424312350461,
+          "mae": 7308.802691449388,
+          "median_abs": 4259.893554806709,
+          "p95_abs": 23294.108753222274,
+          "within_10_pct": 0.3068181818181818,
+          "pearson": 0.9925529141393615
+        },
+        "rxPackets": {
+          "net_total": 71894,
+          "signal_total": 290261.73,
+          "net_nonzero": 172,
+          "signal_only": 1,
+          "bias": 3.0373568237890636,
+          "wape": 3.0373568237890636,
+          "mae": 1240.7257470993804,
+          "median_abs": 759.6642595266749,
+          "p95_abs": 3515.9580022027476,
+          "within_10_pct": 0.0,
+          "pearson": 0.877300185000356
+        },
+        "txPackets": {
+          "net_total": 69344,
+          "signal_total": 72524.39,
+          "net_nonzero": 176,
+          "signal_only": 0,
+          "bias": 0.045863889877734515,
+          "wape": 0.06826422403311853,
+          "mae": 26.896104269048703,
+          "median_abs": 13.788724007783458,
+          "p95_abs": 84.6079541569411,
+          "within_10_pct": 0.6931818181818182,
+          "pearson": 0.9954052832094762
+        }
+      }
+    },
+    "fudan": {
+      "reports": 178,
+      "polls": 967,
+      "delta_changed_seconds": 1,
+      "skipped": {
+        "irregular_report_interval": 4,
+        "link_reset_or_gap": 24,
+        "missing_or_stale_poll": 3,
+        "frequency_or_link_type_change": 1
+      },
+      "periods": 145,
+      "report_ms": {
+        "p5": 4970.0,
+        "p50": 5001.0,
+        "p95": 5031.0
+      },
+      "poll_span_ms": {
+        "p5": 5024.4,
+        "p50": 5065.0,
+        "p95": 5122.4
+      },
+      "previous_poll_age_ms": {
+        "p5": 55.2,
+        "p50": 570.0,
+        "p95": 949.1999999999998
+      },
+      "latest_poll_age_ms": {
+        "p5": 51.4,
+        "p50": 534.0,
+        "p95": 949.1999999999998
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 253457584,
+          "signal_total": 268754547.0,
+          "net_nonzero": 143,
+          "signal_only": 2,
+          "bias": 0.06035314768880619,
+          "wape": 0.08879752045612492,
+          "mae": 155216.58620689655,
+          "median_abs": 111099.0,
+          "p95_abs": 411848.39999999985,
+          "within_10_pct": 0.5314685314685315,
+          "pearson": 0.9902762130118282
+        },
+        "txBytes": {
+          "net_total": 6923886,
+          "signal_total": 8204220.0,
+          "net_nonzero": 145,
+          "signal_only": 0,
+          "bias": 0.1849155228725603,
+          "wape": 0.1934110411407698,
+          "mae": 9235.558620689655,
+          "median_abs": 8364.0,
+          "p95_abs": 19781.999999999996,
+          "within_10_pct": 0.19310344827586207,
+          "pearson": 0.9904476312110589
+        },
+        "rxPackets": {
+          "net_total": 147317,
+          "signal_total": 272636.0,
+          "net_nonzero": 143,
+          "signal_only": 2,
+          "bias": 0.8506757536468975,
+          "wape": 0.8506757536468975,
+          "mae": 864.2689655172413,
+          "median_abs": 796.0,
+          "p95_abs": 1507.7999999999997,
+          "within_10_pct": 0.0,
+          "pearson": 0.8644738660461896
+        },
+        "txPackets": {
+          "net_total": 84909,
+          "signal_total": 85911.0,
+          "net_nonzero": 145,
+          "signal_only": 0,
+          "bias": 0.011800869165812812,
+          "wape": 0.05339834410957613,
+          "mae": 31.26896551724138,
+          "median_abs": 16.0,
+          "p95_abs": 87.59999999999997,
+          "within_10_pct": 0.7931034482758621,
+          "pearson": 0.9924492372772118
+        }
+      },
+      "matched_periods": 139,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 247743969,
+          "signal_total": 262322649.0,
+          "net_nonzero": 137,
+          "signal_only": 2,
+          "bias": 0.058845751357119815,
+          "wape": 0.08794612473492745,
+          "mae": 156749.07913669065,
+          "median_abs": 111589.0,
+          "p95_abs": 414227.19999999995,
+          "within_10_pct": 0.5401459854014599,
+          "pearson": 0.9900564381048689
+        },
+        "txBytes": {
+          "net_total": 6735276,
+          "signal_total": 7978889.0,
+          "net_nonzero": 139,
+          "signal_only": 0,
+          "bias": 0.1846417281192337,
+          "wape": 0.193052964718892,
+          "mae": 9354.424460431655,
+          "median_abs": 8428.0,
+          "p95_abs": 19972.799999999992,
+          "within_10_pct": 0.19424460431654678,
+          "pearson": 0.9904590078046238
+        },
+        "rxPackets": {
+          "net_total": 143846,
+          "signal_total": 266456.0,
+          "net_nonzero": 137,
+          "signal_only": 2,
+          "bias": 0.852369895582776,
+          "wape": 0.852369895582776,
+          "mae": 882.0863309352518,
+          "median_abs": 802.0,
+          "p95_abs": 1517.0999999999997,
+          "within_10_pct": 0.0,
+          "pearson": 0.8571975422359034
+        },
+        "txPackets": {
+          "net_total": 82858,
+          "signal_total": 83755.0,
+          "net_nonzero": 139,
+          "signal_only": 0,
+          "bias": 0.010825750078447464,
+          "wape": 0.053283931545535734,
+          "mae": 31.762589928057555,
+          "median_abs": 16.0,
+          "p95_abs": 88.79999999999995,
+          "within_10_pct": 0.7913669064748201,
+          "pearson": 0.9922843690908308
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 247743969,
+          "signal_total": 260785045.05,
+          "net_nonzero": 137,
+          "signal_only": 2,
+          "bias": 0.05263932802391456,
+          "wape": 0.05858676936087317,
+          "mae": 104420.99836223245,
+          "median_abs": 83581.62423276901,
+          "p95_abs": 235141.37534341807,
+          "within_10_pct": 0.7445255474452555,
+          "pearson": 0.9974907529056746
+        },
+        "txBytes": {
+          "net_total": 6735276,
+          "signal_total": 7896024.1,
+          "net_nonzero": 139,
+          "signal_only": 0,
+          "bias": 0.17233860995345343,
+          "wape": 0.1765608282292248,
+          "mae": 8555.294308722448,
+          "median_abs": 8129.785424649715,
+          "p95_abs": 17580.795481729492,
+          "within_10_pct": 0.16546762589928057,
+          "pearson": 0.9959395469127674
+        },
+        "rxPackets": {
+          "net_total": 143846,
+          "signal_total": 264798.76,
+          "net_nonzero": 137,
+          "signal_only": 2,
+          "bias": 0.8408489773377195,
+          "wape": 0.8408489773377195,
+          "mae": 870.1637553533927,
+          "median_abs": 821.781971331453,
+          "p95_abs": 1557.3263472567073,
+          "within_10_pct": 0.0,
+          "pearson": 0.8638132271908522
+        },
+        "txPackets": {
+          "net_total": 82858,
+          "signal_total": 83129.0,
+          "net_nonzero": 139,
+          "signal_only": 0,
+          "bias": 0.003270710861456842,
+          "wape": 0.02754304079522255,
+          "mae": 16.418426433169422,
+          "median_abs": 11.235347985406406,
+          "p95_abs": 52.70777705962534,
+          "within_10_pct": 0.9280575539568345,
+          "pearson": 0.9981430546599224
+        }
+      }
+    },
+    "fudan_patch": {
+      "reports": 209,
+      "polls": 976,
+      "delta_changed_seconds": 1,
+      "skipped": {
+        "missing_or_stale_poll": 13,
+        "irregular_report_interval": 13,
+        "link_reset_or_gap": 32,
+        "frequency_or_link_type_change": 1
+      },
+      "periods": 149,
+      "report_ms": {
+        "p5": 4977.0,
+        "p50": 5001.0,
+        "p95": 5021.0
+      },
+      "poll_span_ms": {
+        "p5": 4070.2,
+        "p50": 5070.0,
+        "p95": 5117.2
+      },
+      "previous_poll_age_ms": {
+        "p5": 38.2,
+        "p50": 523.0,
+        "p95": 977.4
+      },
+      "latest_poll_age_ms": {
+        "p5": 34.0,
+        "p50": 523.0,
+        "p95": 967.5999999999999
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 347394114,
+          "signal_total": 370364572.0,
+          "net_nonzero": 148,
+          "signal_only": 1,
+          "bias": 0.0661221853632212,
+          "wape": 0.1548836950069914,
+          "mae": 361111.9731543624,
+          "median_abs": 121833.0,
+          "p95_abs": 1023201.199999998,
+          "within_10_pct": 0.4797297297297297,
+          "pearson": 0.965796760527269
+        },
+        "txBytes": {
+          "net_total": 75119139,
+          "signal_total": 83916442.0,
+          "net_nonzero": 149,
+          "signal_only": 0,
+          "bias": 0.1171113396281073,
+          "wape": 0.14225837971864932,
+          "mae": 71720.31543624161,
+          "median_abs": 14333.0,
+          "p95_abs": 214606.99999999968,
+          "within_10_pct": 0.3624161073825503,
+          "pearson": 0.9560687911048003
+        },
+        "rxPackets": {
+          "net_total": 190913,
+          "signal_total": 367127.0,
+          "net_nonzero": 148,
+          "signal_only": 1,
+          "bias": 0.9230068146223672,
+          "wape": 0.9234991854928685,
+          "mae": 1183.275167785235,
+          "median_abs": 725.0,
+          "p95_abs": 2599.5999999999995,
+          "within_10_pct": 0.02027027027027027,
+          "pearson": 0.8278937077450678
+        },
+        "txPackets": {
+          "net_total": 115865,
+          "signal_total": 162981.0,
+          "net_nonzero": 149,
+          "signal_only": 0,
+          "bias": 0.40664566521382645,
+          "wape": 0.4820955422258663,
+          "mae": 374.8859060402685,
+          "median_abs": 47.0,
+          "p95_abs": 1289.7999999999997,
+          "within_10_pct": 0.47651006711409394,
+          "pearson": 0.7135775275977783
+        }
+      },
+      "matched_periods": 146,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 344625690,
+          "signal_total": 367351864.0,
+          "net_nonzero": 145,
+          "signal_only": 1,
+          "bias": 0.06594451504761586,
+          "wape": 0.15541905770286596,
+          "mae": 366858.90410958906,
+          "median_abs": 129305.0,
+          "p95_abs": 1076407.25,
+          "within_10_pct": 0.47586206896551725,
+          "pearson": 0.9657258965052539
+        },
+        "txBytes": {
+          "net_total": 70645007,
+          "signal_total": 79042856.0,
+          "net_nonzero": 146,
+          "signal_only": 0,
+          "bias": 0.11887392126665088,
+          "wape": 0.14561358879899325,
+          "mae": 70458.03424657535,
+          "median_abs": 14160.5,
+          "p95_abs": 210896.5,
+          "within_10_pct": 0.3561643835616438,
+          "pearson": 0.9546266603365522
+        },
+        "rxPackets": {
+          "net_total": 187751,
+          "signal_total": 362554.0,
+          "net_nonzero": 145,
+          "signal_only": 1,
+          "bias": 0.9310363193804561,
+          "wape": 0.9315369824927697,
+          "mae": 1197.9246575342465,
+          "median_abs": 727.0,
+          "p95_abs": 2608.75,
+          "within_10_pct": 0.020689655172413793,
+          "pearson": 0.8277641795128281
+        },
+        "txPackets": {
+          "net_total": 114506,
+          "signal_total": 158615.0,
+          "net_nonzero": 146,
+          "signal_only": 0,
+          "bias": 0.38521125530539885,
+          "wape": 0.4615565996541666,
+          "mae": 361.9931506849315,
+          "median_abs": 45.5,
+          "p95_abs": 1247.0,
+          "within_10_pct": 0.4863013698630137,
+          "pearson": 0.722587634389475
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 344625690,
+          "signal_total": 366034099.03,
+          "net_nonzero": 145,
+          "signal_only": 1,
+          "bias": 0.06212075783710629,
+          "wape": 0.06783871375233264,
+          "mae": 160129.88723020634,
+          "median_abs": 82665.83092865348,
+          "p95_abs": 599662.9584883787,
+          "within_10_pct": 0.6827586206896552,
+          "pearson": 0.9986287586598829
+        },
+        "txBytes": {
+          "net_total": 70645007,
+          "signal_total": 74028068.2,
+          "net_nonzero": 146,
+          "signal_only": 0,
+          "bias": 0.0478881854992928,
+          "wape": 0.06083112272702936,
+          "mae": 29434.349937457864,
+          "median_abs": 12605.160754740238,
+          "p95_abs": 90715.00211280584,
+          "within_10_pct": 0.363013698630137,
+          "pearson": 0.9981930314983994
+        },
+        "rxPackets": {
+          "net_total": 187751,
+          "signal_total": 359705.21,
+          "net_nonzero": 145,
+          "signal_only": 1,
+          "bias": 0.9158630728495255,
+          "wape": 0.9158630728495255,
+          "mae": 1177.768546510762,
+          "median_abs": 724.9573137221741,
+          "p95_abs": 2477.982542531894,
+          "within_10_pct": 0.0,
+          "pearson": 0.8777088945618352
+        },
+        "txPackets": {
+          "net_total": 114506,
+          "signal_total": 154690.19,
+          "net_nonzero": 146,
+          "signal_only": 0,
+          "bias": 0.350935197884643,
+          "wape": 0.373351436270033,
+          "mae": 292.81492850367397,
+          "median_abs": 22.90361029547057,
+          "p95_abs": 1134.8329442591712,
+          "within_10_pct": 0.6506849315068494,
+          "pearson": 0.8000322070197172
+        }
+      }
+    },
+    "shu_game": {
+      "reports": 133,
+      "polls": 685,
+      "delta_changed_seconds": 0,
+      "skipped": {
+        "link_reset_or_gap": 15,
+        "irregular_report_interval": 4
+      },
+      "periods": 113,
+      "report_ms": {
+        "p5": 4949.2,
+        "p50": 4997.0,
+        "p95": 5043.0
+      },
+      "poll_span_ms": {
+        "p5": 4075.6,
+        "p50": 5084.0,
+        "p95": 5124.8
+      },
+      "previous_poll_age_ms": {
+        "p5": 45.400000000000006,
+        "p50": 476.0,
+        "p95": 955.8
+      },
+      "latest_poll_age_ms": {
+        "p5": 45.400000000000006,
+        "p50": 517.0,
+        "p95": 964.9999999999998
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 2275198,
+          "signal_total": 6492440.0,
+          "net_nonzero": 111,
+          "signal_only": 2,
+          "bias": 1.8535714254319844,
+          "wape": 1.8535714254319844,
+          "mae": 37320.72566371682,
+          "median_abs": 36164.0,
+          "p95_abs": 56417.79999999998,
+          "within_10_pct": 0.0,
+          "pearson": 0.9808221462936872
+        },
+        "txBytes": {
+          "net_total": 1570709,
+          "signal_total": 1806402.0,
+          "net_nonzero": 113,
+          "signal_only": 0,
+          "bias": 0.15005516617018175,
+          "wape": 0.18931641698112125,
+          "mae": 2631.5132743362833,
+          "median_abs": 1907.0,
+          "p95_abs": 8632.599999999993,
+          "within_10_pct": 0.2920353982300885,
+          "pearson": 0.9532257251110087
+        },
+        "rxPackets": {
+          "net_total": 14712,
+          "signal_total": 57314.0,
+          "net_nonzero": 111,
+          "signal_only": 2,
+          "bias": 2.895731375747689,
+          "wape": 2.895731375747689,
+          "mae": 377.0088495575221,
+          "median_abs": 382.0,
+          "p95_abs": 458.79999999999995,
+          "within_10_pct": 0.0,
+          "pearson": 0.685403023470645
+        },
+        "txPackets": {
+          "net_total": 11693,
+          "signal_total": 12569.0,
+          "net_nonzero": 113,
+          "signal_only": 0,
+          "bias": 0.07491661677926965,
+          "wape": 0.14487300094073377,
+          "mae": 14.991150442477876,
+          "median_abs": 8.0,
+          "p95_abs": 47.99999999999996,
+          "within_10_pct": 0.5486725663716814,
+          "pearson": 0.9382717237525612
+        }
+      },
+      "matched_periods": 108,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 2147300,
+          "signal_total": 6134407.0,
+          "net_nonzero": 106,
+          "signal_only": 2,
+          "bias": 1.8568001676524006,
+          "wape": 1.8568001676524006,
+          "mae": 36917.65740740741,
+          "median_abs": 36206.0,
+          "p95_abs": 51604.849999999984,
+          "within_10_pct": 0.0,
+          "pearson": 0.9837110372902538
+        },
+        "txBytes": {
+          "net_total": 1480390,
+          "signal_total": 1706013.0,
+          "net_nonzero": 108,
+          "signal_only": 0,
+          "bias": 0.15240781145508953,
+          "wape": 0.18944264687008153,
+          "mae": 2596.75,
+          "median_abs": 1876.5,
+          "p95_abs": 8836.099999999993,
+          "within_10_pct": 0.2962962962962963,
+          "pearson": 0.9506014380275956
+        },
+        "rxPackets": {
+          "net_total": 13872,
+          "signal_total": 54486.0,
+          "net_nonzero": 106,
+          "signal_only": 2,
+          "bias": 2.9277681660899653,
+          "wape": 2.9277681660899653,
+          "mae": 376.05555555555554,
+          "median_abs": 382.5,
+          "p95_abs": 453.19999999999993,
+          "within_10_pct": 0.0,
+          "pearson": 0.6759321791011619
+        },
+        "txPackets": {
+          "net_total": 10900,
+          "signal_total": 11778.0,
+          "net_nonzero": 108,
+          "signal_only": 0,
+          "bias": 0.08055045871559632,
+          "wape": 0.14642201834862387,
+          "mae": 14.777777777777779,
+          "median_abs": 7.5,
+          "p95_abs": 49.24999999999996,
+          "within_10_pct": 0.5462962962962963,
+          "pearson": 0.9322417701665655
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 2147300,
+          "signal_total": 6092498.65,
+          "net_nonzero": 106,
+          "signal_only": 2,
+          "bias": 1.8372834005823084,
+          "wape": 1.8372834005823084,
+          "mae": 36529.617093244364,
+          "median_abs": 35184.886780917645,
+          "p95_abs": 47735.68610930441,
+          "within_10_pct": 0.0,
+          "pearson": 0.9871945062511314
+        },
+        "txBytes": {
+          "net_total": 1480390,
+          "signal_total": 1701594.82,
+          "net_nonzero": 108,
+          "signal_only": 0,
+          "bias": 0.14942333929598337,
+          "wape": 0.1633893484893551,
+          "mae": 2239.629237131078,
+          "median_abs": 1531.7217897176743,
+          "p95_abs": 6376.490911294511,
+          "within_10_pct": 0.26851851851851855,
+          "pearson": 0.9556944905489682
+        },
+        "rxPackets": {
+          "net_total": 13872,
+          "signal_total": 54306.41,
+          "net_nonzero": 106,
+          "signal_only": 2,
+          "bias": 2.9148219699887945,
+          "wape": 2.9148219699887945,
+          "mae": 374.3926885896718,
+          "median_abs": 380.40666043793317,
+          "p95_abs": 442.7971822663442,
+          "within_10_pct": 0.0,
+          "pearson": 0.7201095788790796
+        },
+        "txPackets": {
+          "net_total": 10900,
+          "signal_total": 11755.36,
+          "net_nonzero": 108,
+          "signal_only": 0,
+          "bias": 0.07847327463510137,
+          "wape": 0.09702459930024407,
+          "mae": 9.792297521969077,
+          "median_abs": 4.642084279039409,
+          "p95_abs": 33.34125130934399,
+          "within_10_pct": 0.7592592592592593,
+          "pearson": 0.9414144638167122
+        }
+      }
+    },
+    "sjtu": {
+      "reports": 102,
+      "polls": 484,
+      "delta_changed_seconds": 0,
+      "skipped": {
+        "link_reset_or_gap": 3,
+        "missing_or_stale_poll": 7
+      },
+      "periods": 91,
+      "report_ms": {
+        "p5": 4972.5,
+        "p50": 5001.0,
+        "p95": 5021.0
+      },
+      "poll_span_ms": {
+        "p5": 4542.0,
+        "p50": 5051.0,
+        "p95": 5077.0
+      },
+      "previous_poll_age_ms": {
+        "p5": 42.5,
+        "p50": 524.0,
+        "p95": 948.0
+      },
+      "latest_poll_age_ms": {
+        "p5": 42.5,
+        "p50": 524.0,
+        "p95": 948.0
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 147905513,
+          "signal_total": 162361181.0,
+          "net_nonzero": 91,
+          "signal_only": 0,
+          "bias": 0.09773582949541576,
+          "wape": 0.13391710422585804,
+          "mae": 217660.1978021978,
+          "median_abs": 142196.0,
+          "p95_abs": 625255.5,
+          "within_10_pct": 0.5164835164835165,
+          "pearson": 0.9648675836339528
+        },
+        "txBytes": {
+          "net_total": 75056180,
+          "signal_total": 76857315.0,
+          "net_nonzero": 91,
+          "signal_only": 0,
+          "bias": 0.023997157862283958,
+          "wape": 0.07960963374368372,
+          "mae": 65661.48351648351,
+          "median_abs": 43523.0,
+          "p95_abs": 239303.0,
+          "within_10_pct": 0.5604395604395604,
+          "pearson": 0.9909237912234967
+        },
+        "rxPackets": {
+          "net_total": 69343,
+          "signal_total": 136436.0,
+          "net_nonzero": 91,
+          "signal_only": 0,
+          "bias": 0.967552600839306,
+          "wape": 0.9679275485629407,
+          "mae": 737.5714285714286,
+          "median_abs": 717.0,
+          "p95_abs": 1510.0,
+          "within_10_pct": 0.03296703296703297,
+          "pearson": 0.8949619243353755
+        },
+        "txPackets": {
+          "net_total": 61530,
+          "signal_total": 99164.0,
+          "net_nonzero": 91,
+          "signal_only": 0,
+          "bias": 0.6116366000325044,
+          "wape": 0.6282788883471477,
+          "mae": 424.8131868131868,
+          "median_abs": 209.0,
+          "p95_abs": 1166.0,
+          "within_10_pct": 0.1978021978021978,
+          "pearson": 0.7769342161185455
+        }
+      },
+      "matched_periods": 89,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 143626378,
+          "signal_total": 156469252.0,
+          "net_nonzero": 89,
+          "signal_only": 0,
+          "bias": 0.0894186303298688,
+          "wape": 0.1266778725005514,
+          "mae": 204430.1573033708,
+          "median_abs": 139780.0,
+          "p95_abs": 593999.2,
+          "within_10_pct": 0.5280898876404494,
+          "pearson": 0.9686130520587599
+        },
+        "txBytes": {
+          "net_total": 74795957,
+          "signal_total": 76541017.0,
+          "net_nonzero": 89,
+          "signal_only": 0,
+          "bias": 0.023330940200417517,
+          "wape": 0.07913689773365691,
+          "mae": 66506.96629213484,
+          "median_abs": 43523.0,
+          "p95_abs": 241363.1999999999,
+          "within_10_pct": 0.5617977528089888,
+          "pearson": 0.9907643636460067
+        },
+        "rxPackets": {
+          "net_total": 67807,
+          "signal_total": 131903.0,
+          "net_nonzero": 89,
+          "signal_only": 0,
+          "bias": 0.9452711371982244,
+          "wape": 0.9456545784358547,
+          "mae": 720.4719101123595,
+          "median_abs": 704.0,
+          "p95_abs": 1486.6,
+          "within_10_pct": 0.033707865168539325,
+          "pearson": 0.9043556442074356
+        },
+        "txPackets": {
+          "net_total": 59961,
+          "signal_total": 97213.0,
+          "net_nonzero": 89,
+          "signal_only": 0,
+          "bias": 0.6212704924867831,
+          "wape": 0.6383482597021397,
+          "mae": 430.0674157303371,
+          "median_abs": 209.0,
+          "p95_abs": 1173.1999999999996,
+          "within_10_pct": 0.20224719101123595,
+          "pearson": 0.7785830392363551
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 143626378,
+          "signal_total": 157469348.49,
+          "net_nonzero": 89,
+          "signal_only": 0,
+          "bias": 0.09638181148441703,
+          "wape": 0.10069555635760398,
+          "mae": 162500.42741952284,
+          "median_abs": 119307.98013409972,
+          "p95_abs": 451178.23017790314,
+          "within_10_pct": 0.5393258426966292,
+          "pearson": 0.988834945213061
+        },
+        "txBytes": {
+          "net_total": 74795957,
+          "signal_total": 76759308.81,
+          "net_nonzero": 89,
+          "signal_only": 0,
+          "bias": 0.02624943764596096,
+          "wape": 0.03569386415848017,
+          "mae": 29997.266615298024,
+          "median_abs": 20579.785083532333,
+          "p95_abs": 94262.4193553686,
+          "within_10_pct": 0.7528089887640449,
+          "pearson": 0.9986944541774031
+        },
+        "rxPackets": {
+          "net_total": 67807,
+          "signal_total": 132699.17,
+          "net_nonzero": 89,
+          "signal_only": 0,
+          "bias": 0.9570129092806317,
+          "wape": 0.9570129092806317,
+          "mae": 729.1255543774358,
+          "median_abs": 681.354267658433,
+          "p95_abs": 1503.3625253471776,
+          "within_10_pct": 0.0,
+          "pearson": 0.9238487526480592
+        },
+        "txPackets": {
+          "net_total": 59961,
+          "signal_total": 97590.08,
+          "net_nonzero": 89,
+          "signal_only": 0,
+          "bias": 0.6275592457593543,
+          "wape": 0.6295705518715267,
+          "mae": 424.15370630077086,
+          "median_abs": 206.92025473428657,
+          "p95_abs": 1115.6248749608872,
+          "within_10_pct": 0.24719101123595505,
+          "pearson": 0.796134988446517
+        }
+      }
+    },
+    "taobao": {
+      "reports": 146,
+      "polls": 716,
+      "delta_changed_seconds": 5,
+      "skipped": {
+        "missing_or_stale_poll": 5,
+        "frequency_or_link_type_change": 3,
+        "link_reset_or_gap": 8,
+        "irregular_report_interval": 2
+      },
+      "periods": 127,
+      "report_ms": {
+        "p5": 4984.0,
+        "p50": 4999.0,
+        "p95": 5018.7
+      },
+      "poll_span_ms": {
+        "p5": 4365.500000000001,
+        "p50": 5061.0,
+        "p95": 5106.7
+      },
+      "previous_poll_age_ms": {
+        "p5": 72.00000000000001,
+        "p50": 495.0,
+        "p95": 966.0999999999999
+      },
+      "latest_poll_age_ms": {
+        "p5": 72.00000000000001,
+        "p50": 483.0,
+        "p95": 955.1999999999999
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 29853316,
+          "signal_total": 62288965.0,
+          "net_nonzero": 112,
+          "signal_only": 15,
+          "bias": 1.086500708999965,
+          "wape": 1.3474045228342473,
+          "mae": 316728.2913385827,
+          "median_abs": 180165.0,
+          "p95_abs": 1256360.8999999994,
+          "within_10_pct": 0.017857142857142856,
+          "pearson": 0.7850268131376167
+        },
+        "txBytes": {
+          "net_total": 3050949,
+          "signal_total": 3295635.0,
+          "net_nonzero": 127,
+          "signal_only": 0,
+          "bias": 0.08019996401119783,
+          "wape": 0.26187458394093116,
+          "mae": 6291.070866141732,
+          "median_abs": 3288.0,
+          "p95_abs": 23770.499999999956,
+          "within_10_pct": 0.1889763779527559,
+          "pearson": 0.9613714827468788
+        },
+        "rxPackets": {
+          "net_total": 36538,
+          "signal_total": 85886.0,
+          "net_nonzero": 112,
+          "signal_only": 15,
+          "bias": 1.3505939022387652,
+          "wape": 1.587443209808966,
+          "mae": 456.70866141732284,
+          "median_abs": 224.0,
+          "p95_abs": 1650.6999999999994,
+          "within_10_pct": 0.03571428571428571,
+          "pearson": 0.6314554410087186
+        },
+        "txPackets": {
+          "net_total": 24721,
+          "signal_total": 22963.0,
+          "net_nonzero": 127,
+          "signal_only": 0,
+          "bias": -0.07111362808947858,
+          "wape": 0.29489098337445896,
+          "mae": 57.40157480314961,
+          "median_abs": 16.0,
+          "p95_abs": 183.69999999999987,
+          "within_10_pct": 0.4409448818897638,
+          "pearson": 0.8873828335838888
+        }
+      },
+      "matched_periods": 123,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 27017433,
+          "signal_total": 56073575.0,
+          "net_nonzero": 108,
+          "signal_only": 15,
+          "bias": 1.075459019367236,
+          "wape": 1.3637485841086383,
+          "mae": 299552.73170731706,
+          "median_abs": 162683.0,
+          "p95_abs": 1178602.7999999993,
+          "within_10_pct": 0.018518518518518517,
+          "pearson": 0.7611215467429389
+        },
+        "txBytes": {
+          "net_total": 2955693,
+          "signal_total": 3169970.0,
+          "net_nonzero": 123,
+          "signal_only": 0,
+          "bias": 0.07249636548856732,
+          "wape": 0.2600259905206664,
+          "mae": 6248.430894308943,
+          "median_abs": 3288.0,
+          "p95_abs": 24547.499999999967,
+          "within_10_pct": 0.1951219512195122,
+          "pearson": 0.9614899263225024
+        },
+        "rxPackets": {
+          "net_total": 33277,
+          "signal_total": 78847.0,
+          "net_nonzero": 108,
+          "signal_only": 15,
+          "bias": 1.3694143101842113,
+          "wape": 1.629473810740151,
+          "mae": 440.8455284552846,
+          "median_abs": 221.0,
+          "p95_abs": 1603.999999999999,
+          "within_10_pct": 0.037037037037037035,
+          "pearson": 0.5977721724025398
+        },
+        "txPackets": {
+          "net_total": 23950,
+          "signal_total": 22136.0,
+          "net_nonzero": 123,
+          "signal_only": 0,
+          "bias": -0.07574112734864301,
+          "wape": 0.30162839248434237,
+          "mae": 58.73170731707317,
+          "median_abs": 16.0,
+          "p95_abs": 185.89999999999992,
+          "within_10_pct": 0.43089430894308944,
+          "pearson": 0.8871192065930841
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 27017433,
+          "signal_total": 55942743.88,
+          "net_nonzero": 108,
+          "signal_only": 15,
+          "bias": 1.0706165489272226,
+          "wape": 1.3473783228277536,
+          "mae": 295956.9395337496,
+          "median_abs": 175240.6172004044,
+          "p95_abs": 1155440.5064704353,
+          "within_10_pct": 0.018518518518518517,
+          "pearson": 0.7623052137783117
+        },
+        "txBytes": {
+          "net_total": 2955693,
+          "signal_total": 3229876.85,
+          "net_nonzero": 123,
+          "signal_only": 0,
+          "bias": 0.09276465834496213,
+          "wape": 0.22687384759590953,
+          "mae": 5451.784091238184,
+          "median_abs": 2781.7261181678623,
+          "p95_abs": 16873.433418152144,
+          "within_10_pct": 0.25203252032520324,
+          "pearson": 0.964744301791939
+        },
+        "rxPackets": {
+          "net_total": 33277,
+          "signal_total": 78654.41,
+          "net_nonzero": 108,
+          "signal_only": 15,
+          "bias": 1.3636269763643738,
+          "wape": 1.6231583304254826,
+          "mae": 439.13690863064056,
+          "median_abs": 227.09178297755898,
+          "p95_abs": 1511.0744060043392,
+          "within_10_pct": 0.018518518518518517,
+          "pearson": 0.5747975019950812
+        },
+        "txPackets": {
+          "net_total": 23950,
+          "signal_total": 22628.07,
+          "net_nonzero": 123,
+          "signal_only": 0,
+          "bias": -0.05519539227929818,
+          "wape": 0.23871257099585722,
+          "mae": 46.48102500285187,
+          "median_abs": 11.43806180753927,
+          "p95_abs": 165.76701426647162,
+          "within_10_pct": 0.5447154471544715,
+          "pearson": 0.9153827519803494
+        }
+      }
+    },
+    "xt2": {
+      "reports": 2544,
+      "polls": 12448,
+      "delta_changed_seconds": 0,
+      "skipped": {
+        "irregular_report_interval": 4,
+        "missing_or_stale_poll": 14,
+        "link_reset_or_gap": 6
+      },
+      "periods": 2519,
+      "report_ms": {
+        "p5": 4971.0,
+        "p50": 5000.0,
+        "p95": 5028.0
+      },
+      "poll_span_ms": {
+        "p5": 4091.0,
+        "p50": 5097.0,
+        "p95": 5155.0
+      },
+      "previous_poll_age_ms": {
+        "p5": 46.0,
+        "p50": 513.0,
+        "p95": 967.0999999999999
+      },
+      "latest_poll_age_ms": {
+        "p5": 45.900000000000006,
+        "p50": 514.0,
+        "p95": 967.0
+      },
+      "online": {
+        "rxBytes": {
+          "net_total": 2031666955,
+          "signal_total": 2084028279.0,
+          "net_nonzero": 2510,
+          "signal_only": 9,
+          "bias": 0.025772592240641132,
+          "wape": 0.13914509920254128,
+          "mae": 112225.6847955538,
+          "median_abs": 7984.0,
+          "p95_abs": 567933.9999999997,
+          "within_10_pct": 0.4051792828685259,
+          "pearson": 0.9848165904091947
+        },
+        "txBytes": {
+          "net_total": 623679504,
+          "signal_total": 641726792.0,
+          "net_nonzero": 2519,
+          "signal_only": 0,
+          "bias": 0.028936798282215154,
+          "wape": 0.09489985420460442,
+          "mae": 23496.265978562922,
+          "median_abs": 2904.0,
+          "p95_abs": 40891.59999999995,
+          "within_10_pct": 0.3445811830091306,
+          "pearson": 0.9961931974676743
+        },
+        "rxPackets": {
+          "net_total": 905276,
+          "signal_total": 1752818.0,
+          "net_nonzero": 2510,
+          "signal_only": 9,
+          "bias": 0.9362249744829201,
+          "wape": 0.9584237293377931,
+          "mae": 344.4374751885669,
+          "median_abs": 108.0,
+          "p95_abs": 1427.5999999999995,
+          "within_10_pct": 0.042629482071713146,
+          "pearson": 0.9045295700142894
+        },
+        "txPackets": {
+          "net_total": 588840,
+          "signal_total": 964152.0,
+          "net_nonzero": 2519,
+          "signal_only": 0,
+          "bias": 0.6373751783166904,
+          "wape": 0.7341043407377216,
+          "mae": 171.60381103612545,
+          "median_abs": 11.0,
+          "p95_abs": 166.19999999999982,
+          "within_10_pct": 0.4577213179833267,
+          "pearson": 0.3812256908524618
+        }
+      },
+      "matched_periods": 2513,
+      "online_matched": {
+        "rxBytes": {
+          "net_total": 2023974563,
+          "signal_total": 2074867871.0,
+          "net_nonzero": 2504,
+          "signal_only": 9,
+          "bias": 0.025145231037174847,
+          "wape": 0.1389486257095811,
+          "mae": 111909.46438519697,
+          "median_abs": 7984.0,
+          "p95_abs": 565935.2000000002,
+          "within_10_pct": 0.4045527156549521,
+          "pearson": 0.984870930447072
+        },
+        "txBytes": {
+          "net_total": 622641866,
+          "signal_total": 640321098.0,
+          "net_nonzero": 2513,
+          "signal_only": 0,
+          "bias": 0.028393901800364964,
+          "wape": 0.09446506444846098,
+          "mae": 23405.453243135693,
+          "median_abs": 2912.0,
+          "p95_abs": 40746.000000000015,
+          "within_10_pct": 0.34381217668125746,
+          "pearson": 0.9961959370958844
+        },
+        "rxPackets": {
+          "net_total": 901324,
+          "signal_total": 1745405.0,
+          "net_nonzero": 2504,
+          "signal_only": 9,
+          "bias": 0.9364900967909431,
+          "wape": 0.9587861856557687,
+          "mae": 343.8826104257859,
+          "median_abs": 107.0,
+          "p95_abs": 1423.4000000000005,
+          "within_10_pct": 0.04233226837060703,
+          "pearson": 0.904480740884663
+        },
+        "txPackets": {
+          "net_total": 585154,
+          "signal_total": 959295.0,
+          "net_nonzero": 2513,
+          "signal_only": 0,
+          "bias": 0.6393889471831347,
+          "wape": 0.7367240076971191,
+          "mae": 171.54675686430562,
+          "median_abs": 11.0,
+          "p95_abs": 165.0,
+          "within_10_pct": 0.4580183048149622,
+          "pearson": 0.3806841774939737
+        }
+      },
+      "interpolated": {
+        "rxBytes": {
+          "net_total": 2023974563,
+          "signal_total": 2077826519.91,
+          "net_nonzero": 2504,
+          "signal_only": 9,
+          "bias": 0.026607032464963053,
+          "wape": 0.06503819409495727,
+          "mae": 52381.874441564,
+          "median_abs": 8192.52118229866,
+          "p95_abs": 236200.14075632102,
+          "within_10_pct": 0.4752396166134185,
+          "pearson": 0.9980964127809021
+        },
+        "txBytes": {
+          "net_total": 622641866,
+          "signal_total": 640512411.55,
+          "net_nonzero": 2513,
+          "signal_only": 0,
+          "bias": 0.028701162778156708,
+          "wape": 0.03738211032510317,
+          "mae": 9262.103831213732,
+          "median_abs": 2276.3069306612015,
+          "p95_abs": 20966.348313760765,
+          "within_10_pct": 0.4233983286908078,
+          "pearson": 0.9998539729909195
+        },
+        "rxPackets": {
+          "net_total": 901324,
+          "signal_total": 1747242.13,
+          "net_nonzero": 2504,
+          "signal_only": 9,
+          "bias": 0.9385283487178159,
+          "wape": 0.9403506891165624,
+          "mae": 337.27045145933005,
+          "median_abs": 117.78396871942095,
+          "p95_abs": 1405.1464755003824,
+          "within_10_pct": 0.032348242811501594,
+          "pearson": 0.9079910445250956
+        },
+        "txPackets": {
+          "net_total": 585154,
+          "signal_total": 960179.94,
+          "net_nonzero": 2513,
+          "signal_only": 0,
+          "bias": 0.6409012667605861,
+          "wape": 0.6725068276619307,
+          "mae": 156.59373666282903,
+          "median_abs": 8.39317073172424,
+          "p95_abs": 87.08025404678193,
+          "within_10_pct": 0.544767210505372,
+          "pearson": 0.3779772918082077
+        }
+      }
+    }
+  },
+  "without_xt2": {
+    "periods": 1357,
+    "report_ms": {
+      "p5": 4974.0,
+      "p50": 5000.0,
+      "p95": 5026.0
+    },
+    "poll_span_ms": {
+      "p5": 4087.4,
+      "p50": 5056.0,
+      "p95": 5110.0
+    },
+    "previous_poll_age_ms": {
+      "p5": 47.0,
+      "p50": 502.0,
+      "p95": 957.0
+    },
+    "latest_poll_age_ms": {
+      "p5": 45.8,
+      "p50": 497.0,
+      "p95": 955.2
+    },
+    "online": {
+      "rxBytes": {
+        "net_total": 2735187005,
+        "signal_total": 2984650914.0,
+        "net_nonzero": 1331,
+        "signal_only": 22,
+        "bias": 0.09120543075993445,
+        "wape": 0.14166131613366598,
+        "mae": 285534.4075165807,
+        "median_abs": 137007.0,
+        "p95_abs": 1028865.0000000013,
+        "within_10_pct": 0.386175807663411,
+        "pearson": 0.9862176684371688
+      },
+      "txBytes": {
+        "net_total": 206024238,
+        "signal_total": 223616130.0,
+        "net_nonzero": 1351,
+        "signal_only": 1,
+        "bias": 0.08538748727224997,
+        "wape": 0.13115616037371292,
+        "mae": 19912.563006632277,
+        "median_abs": 5604.0,
+        "p95_abs": 70321.40000000002,
+        "within_10_pct": 0.26350851221317545,
+        "pearson": 0.9734345700743159
+      },
+      "rxPackets": {
+        "net_total": 855372,
+        "signal_total": 2550238.0,
+        "net_nonzero": 1331,
+        "signal_only": 22,
+        "bias": 1.981437316161857,
+        "wape": 1.9922068994542725,
+        "mae": 1255.7686072218128,
+        "median_abs": 723.0,
+        "p95_abs": 3747.0000000000005,
+        "within_10_pct": 0.02329075882794891,
+        "pearson": 0.8221497680323919
+      },
+      "txPackets": {
+        "net_total": 552325,
+        "signal_total": 653903.0,
+        "net_nonzero": 1351,
+        "signal_only": 1,
+        "bias": 0.1839098356945639,
+        "wape": 0.25449146788575566,
+        "mae": 103.58290346352247,
+        "median_abs": 18.0,
+        "p95_abs": 689.8000000000004,
+        "within_10_pct": 0.5803108808290155,
+        "pearson": 0.8466595314647849
+      }
+    },
+    "matched_periods": 1317,
+    "online_matched": {
+      "rxBytes": {
+        "net_total": 2681336476,
+        "signal_total": 2915789111.0,
+        "net_nonzero": 1291,
+        "signal_only": 22,
+        "bias": 0.08743872210687817,
+        "wape": 0.1389079365211306,
+        "mae": 282808.5930144267,
+        "median_abs": 136666.0,
+        "p95_abs": 1006126.8000000002,
+        "within_10_pct": 0.3911696359411309,
+        "pearson": 0.9863540787827684
+      },
+      "txBytes": {
+        "net_total": 200110675,
+        "signal_total": 216919369.0,
+        "net_nonzero": 1311,
+        "signal_only": 1,
+        "bias": 0.08399698816667327,
+        "wape": 0.13107315739152847,
+        "mae": 19915.822323462413,
+        "median_abs": 5603.0,
+        "p95_abs": 70185.6,
+        "within_10_pct": 0.2662090007627765,
+        "pearson": 0.9726667220128733
+      },
+      "rxPackets": {
+        "net_total": 834248,
+        "signal_total": 2486680.0,
+        "net_nonzero": 1291,
+        "signal_only": 22,
+        "bias": 1.9807443350178844,
+        "wape": 1.9917866150113634,
+        "mae": 1261.6886864085043,
+        "median_abs": 727.0,
+        "p95_abs": 3747.0000000000005,
+        "within_10_pct": 0.022463206816421378,
+        "pearson": 0.8235689528831174
+      },
+      "txPackets": {
+        "net_total": 537388,
+        "signal_total": 633882.0,
+        "net_nonzero": 1311,
+        "signal_only": 1,
+        "bias": 0.1795611364600624,
+        "wape": 0.2517585059584509,
+        "mae": 102.72741078208048,
+        "median_abs": 17.0,
+        "p95_abs": 689.8000000000004,
+        "within_10_pct": 0.5827612509534706,
+        "pearson": 0.8467252004401956
+      }
+    },
+    "interpolated": {
+      "rxBytes": {
+        "net_total": 2681336476,
+        "signal_total": 2897532484.69,
+        "net_nonzero": 1291,
+        "signal_only": 22,
+        "bias": 0.08062994354614252,
+        "wape": 0.09266700750878427,
+        "mae": 188664.7132536592,
+        "median_abs": 94732.19108909369,
+        "p95_abs": 665438.9918593795,
+        "within_10_pct": 0.49341595662277304,
+        "pearson": 0.9969989496928645
+      },
+      "txBytes": {
+        "net_total": 200110675,
+        "signal_total": 211321365.48,
+        "net_nonzero": 1311,
+        "signal_only": 2,
+        "bias": 0.05602245096900431,
+        "wape": 0.06987015920162089,
+        "mae": 10616.374123154,
+        "median_abs": 4808.140251278877,
+        "p95_abs": 35846.62260620298,
+        "within_10_pct": 0.2974828375286041,
+        "pearson": 0.9985735728864431
+      },
+      "rxPackets": {
+        "net_total": 834248,
+        "signal_total": 2469901.04,
+        "net_nonzero": 1291,
+        "signal_only": 22,
+        "bias": 1.9606316633104668,
+        "wape": 1.9709841847278609,
+        "mae": 1248.5114761889508,
+        "median_abs": 721.4021857859916,
+        "p95_abs": 3673.1804657185453,
+        "within_10_pct": 0.01471727343144849,
+        "pearson": 0.8382362639498805
+      },
+      "txPackets": {
+        "net_total": 537388,
+        "signal_total": 628119.13,
+        "net_nonzero": 1311,
+        "signal_only": 2,
+        "bias": 0.16883728309449664,
+        "wape": 0.20163441665313786,
+        "mae": 82.27480326226002,
+        "median_abs": 10.19670002849307,
+        "p95_abs": 576.7766026264669,
+        "within_10_pct": 0.7330282227307399,
+        "pearson": 0.8813715340067553
+      }
+    }
+  },
+  "including_unstable": {
+    "periods": 3882,
+    "online": {
+      "rxBytes": {
+        "net_total": 4774168734,
+        "signal_total": 5656276005.0,
+        "net_nonzero": 3847,
+        "signal_only": 31,
+        "bias": 0.1847666725136741,
+        "wape": 0.2619397835887214,
+        "mae": 322139.290314271,
+        "median_abs": 34429.0,
+        "p95_abs": 787443.249999998,
+        "within_10_pct": 0.3982323888744476,
+        "pearson": 0.3738970925842977
+      },
+      "txBytes": {
+        "net_total": 831797839,
+        "signal_total": 886770857.0,
+        "net_nonzero": 3876,
+        "signal_only": 1,
+        "bias": 0.06608939747437839,
+        "wape": 0.1268845325769114,
+        "mae": 27187.60432766615,
+        "median_abs": 3733.0,
+        "p95_abs": 49592.89999999999,
+        "within_10_pct": 0.31604747162022706,
+        "pearson": 0.9912718397066616
+      },
+      "rxPackets": {
+        "net_total": 1765891,
+        "signal_total": 4866018.0,
+        "net_nonzero": 3847,
+        "signal_only": 31,
+        "bias": 1.7555596579856854,
+        "wape": 1.7722628406849574,
+        "mae": 806.188304997424,
+        "median_abs": 250.0,
+        "p95_abs": 2774.699999999999,
+        "within_10_pct": 0.035872108136210036,
+        "pearson": 0.2570149175247131
+      },
+      "txPackets": {
+        "net_total": 1144106,
+        "signal_total": 1717292.0,
+        "net_nonzero": 3876,
+        "signal_only": 1,
+        "bias": 0.50099029285748,
+        "wape": 0.5849580371049535,
+        "mae": 172.39927872230808,
+        "median_abs": 13.0,
+        "p95_abs": 230.79999999999927,
+        "within_10_pct": 0.5002579979360166,
+        "pearson": 0.323478895209818
+      }
+    }
+  }
+}

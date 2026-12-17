@@ -1,0 +1,251 @@
+"""USB and local dashboard tests. No physical device is needed or contacted."""
+import io
+import json
+import queue
+import threading
+import unittest
+from datetime import datetime
+from http.client import HTTPConnection
+from unittest.mock import Mock, patch
+
+import torch
+
+from wifi_qoe import live, live_stream
+from wifi_qoe.hdc import relevant, normalize
+from wifi_qoe.model import HERE
+from wifi_qoe.predict import Predictor
+from wifi_qoe.stream import seconds
+from wifi_qoe.test_label_signals import poll as main_poll
+from wifi_qoe.test_qoe import START, line, poll, raw
+
+
+class LiveTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        torch.set_num_threads(1)
+        cls.model = Predictor()
+
+    def setUp(self):
+        self.monitor = live.Monitor(self.model, HERE.parent / "上网慢日志")
+        self.addCleanup(self.monitor.command, "stop")
+
+    def test_stale_data_unbound_poll_and_missing_measurements(self):
+        session = live.Session("usb", self.model, HERE)
+        session.activity(True)
+        session.publish({"time": "2026-11-19 20:02:01", "state": "unknown"})
+        self.assertEqual(session.snapshot()["phase"], "stale")
+        self.assertIn("wlan0", session.snapshot()["note"])
+        session.quick("11-19 20:02:02.251", 1, 22, 11, "未触发")
+        session.publish({"time": "2026-11-19 20:02:02", "state": "good"})
+        self.assertEqual(session.snapshot()["phase"], "live")
+        session.last_poll -= 6
+        self.assertEqual(session.snapshot()["phase"], "stale")
+
+    def test_device_clock_discards_backlog_bridges_short_gaps(self):
+        lines = [START.replace(b"11-19", b"11-18"), START, poll(0, 100), poll(2, 180)]
+        data = list(live_stream.device_lines(lines, seconds("2026-11-19 20:02:00"),
+                                             threading.Event(), False, Mock(), simulated=True))
+        self.assertEqual(data[0], START)
+        self.assertEqual(len(data), 4)
+        self.assertTrue(data[2].startswith(b"11-19 20:02:01.000 tick"))
+
+    def test_usb_forwarding_delay_does_not_close_the_current_second_early(self):
+        # Both messages arrive 500 ms after their device timestamps.
+        early = main_poll(0, 10, 1)
+        late = main_poll(0, 20, 2).replace(b".125", b".905")
+        start = seconds("2026-11-19 20:02:00.625")
+        with patch.object(live_stream, "threading", Event=threading.Event), \
+                patch.object(live_stream.queue, "Queue") as channel, patch.object(live_stream, "time") as clock:
+            channel.return_value.get.side_effect = [early, queue.Empty, late, queue.Empty]
+            clock.monotonic.side_effect = [0, 0, .72, .78, 1.20]
+            lines = live_stream.device_lines([], start, threading.Event(), False, Mock())
+            self.assertEqual(next(lines), early)
+            self.assertEqual(next(lines), late)
+            self.assertTrue(next(lines).startswith(b"11-19 20:02:01.000 tick"))
+
+    def test_live_scores_equal_replay_when_phone_filters_are_used(self):
+        lines = [START, poll(0, 70), poll(1, 45120), line(1, "AVCODEC_JANK_FAULT"),
+                 poll(2, 80000), line(3, "wlan0: CTRL-EVENT-DISCONNECTED")]
+        expected = list(self.model.output(raw(lines)))
+        clean = [normalize(v) for v in lines if relevant(v)]
+        actual = list(live_stream.frames(live_stream.features(raw(clean)), self.model))
+        for row, (_, decision) in zip(actual, expected):
+            self.assertNotIn("truth", row)
+            if row["state"] != "down":
+                self.assertEqual(row["score"], float(decision[1]))
+                self.assertEqual(row["future"], float(decision[3]))
+        self.assertEqual(actual[-1]["state"], "down")
+
+    def test_hotspot_loses_upstream_while_wifi_stays_connected(self):
+        session = live.Session("usb", self.model, HERE)
+        lines = []
+        for t in range(27):
+            # Cut after 40% of an interval. Uplink packets and stale RTT continue.
+            active = min(t, 19.4)
+            sent = round(140*active + 6*(t-active))
+            tx = round(28000*active + 1000*(t-active))
+            lines.append(main_poll(t, round(active*750000), round(active*600))
+                         .replace(b"txPackets:2,", f"txPackets:{sent},".encode())
+                         .replace(b"txBytes:10,", f"txBytes:{tx},".encode()))
+            for tag in ("Ada", "Ada_app"):
+                lines.append(line(t, f"AdaBoostPredict# {tag},index:2,rssi:-61,chload:420,uldelay:4,rtt:35"))
+
+        def source():
+            for record in lines:
+                yield record
+                if record.startswith(b"11-19 20:02:22.125"):
+                    snapshot = session.snapshot()
+                    self.assertEqual(snapshot["rows"][-1]["time"][-2:], "21")
+                    row = snapshot["preview"]
+                    self.assertEqual((row["time"][-2:], row["state"], row["threshold"]), ("22", "bad", 0.45))
+                    self.assertLess(row["score"], 0.60)
+                    self.assertIsNone(row["rtt"])  # the rest of this second has not arrived
+
+        live_stream.phone_frames(source(), 2026, self.model, session.cancel, session.publish, session.quick)
+        self.assertIsNone(session.snapshot()["preview"])
+        final = session.snapshot()["rows"]
+        expected = list(live_stream.frames(live_stream.features(raw(lines)), self.model))
+        self.assertEqual(final, expected)  # no double counting or loss of later evidence
+        self.assertEqual(final[22]["rtt"], 35)
+        self.assertEqual(final[19]["state"], "good")
+        self.assertEqual(next(i for i in range(20, len(final)) if final[i]["state"] == "bad"), 22)
+        self.assertEqual(next(i for i in range(20, len(final)) if final[i]["score"] >= .60), 24)
+
+    def test_provisional_warning_never_becomes_a_confirmed_alarm(self):
+        session = live.Session("usb", self.model, HERE)
+        session.quick("11-19 20:02:02.251", 1, 22, 11, "未触发")
+        settled = dict(time="2026-11-19 20:02:01", state="good")
+        session.publish(settled)
+        closed_at = session.last
+        preview = dict(time="2026-11-19 20:02:02", state="bad", provisional=True)
+        session.publish(preview)
+        snap = session.snapshot()
+        self.assertEqual(snap["preview"], preview)
+        self.assertEqual(session.last, closed_at)
+        self.assertEqual(snap["rows"], [settled])
+        confirmed = dict(time=preview["time"], state="good")
+        session.publish(confirmed)
+        self.assertIsNone(session.snapshot()["preview"])
+        self.assertEqual(session.snapshot()["rows"], [settled, confirmed])
+
+    def test_preview_expires_on_disconnect_stale_input_or_stop(self):
+        for reason in ("disconnect", "stale", "stop", "reconnect"):
+            with self.subTest(reason=reason):
+                session = live.Session("usb", self.model, HERE)
+                session.quick("11-19 20:02:02.251", 1, 22, 11, "未触发")
+                session.publish(dict(time="2026-11-19 20:02:01", state="good"))
+                session.publish(dict(time="2026-11-19 20:02:02", state="bad", provisional=True))
+                if reason == "disconnect":
+                    session.quick("11-19 20:02:02.601", None, None, None, "已断开")
+                elif reason == "stale":
+                    session.last_poll -= 6
+                elif reason == "stop":
+                    session.cancel.set()
+                else:
+                    session.update(phase="connecting")
+                self.assertIsNone(session.snapshot()["preview"])
+                self.assertEqual(len(session.history), 1)
+
+    def test_usb_long_poll_wakes_on_preview_before_settlement(self):
+        session = live.Session("usb", self.model, HERE)
+        session.quick("11-19 20:02:02.251", 1, 22, 11, "未触发")
+        session.publish({"time": "2026-11-19 20:02:02", "state": "good"})
+        revision = str(session.snapshot()["revision"])
+        waiting = threading.Event()
+        wait = session.changed.wait
+        def observe_wait(timeout):
+            waiting.set()
+            return wait(timeout)
+        results = []
+        with patch.object(session.changed, "wait", observe_wait):
+            thread = threading.Thread(target=lambda: results.append(session.snapshot(revision)))
+            thread.start()
+            self.assertTrue(waiting.wait(1))
+            session.publish({"time": "2026-11-19 20:02:03", "state": "bad", "provisional": True})
+            thread.join(timeout=0.5)
+        self.assertFalse(thread.is_alive())
+        self.assertEqual(results[0]["preview"]["state"], "bad")
+        self.assertEqual(results[0]["rows"][-1]["state"], "good")
+
+    @patch("wifi_qoe.live_stream.hdc")
+    def test_filter_failure_uses_local_fallback_and_stops_process(self, tool):
+        tool.device_now.return_value = datetime(2026, 11, 19, 20, 2, 0)
+        tool.start.side_effect = [Mock(stdout=io.BytesIO(b"grep: invalid option\n")),
+                                  Mock(stdout=io.BytesIO(START+poll(0, 5)+poll(1, 90)))]
+        tool.relevant.side_effect = relevant
+        tool.normalize.side_effect = normalize
+        stop, received = threading.Event(), []
+        def got(row):
+            received.append(row)
+            stop.set()
+        live_stream.stream_phone("hdc", "phone", self.model, stop, Mock(), got, Mock(), Mock())
+        self.assertEqual(len(received), 1)
+        self.assertEqual([c.kwargs["local_filter"] for c in tool.start.call_args_list], [False, True])
+        self.assertEqual(tool.stop.call_count, 2)
+
+    @patch("wifi_qoe.live.hdc")
+    def test_multiple_targets_are_not_auto_selected(self, tool):
+        tool.targets.return_value = ["first-phone1", "second-phone2"]
+        def cancel_when_waiting(delay):
+            self.monitor.session.cancel.set()
+        s = self.monitor.session = live.Session("usb", self.model, HERE)
+        with patch.object(s.cancel, "wait", side_effect=cancel_when_waiting):
+            s.usb(False)
+        self.assertIsNone(s.target)
+        self.assertEqual(len(s.snapshot()["devices"]), 2)
+        self.assertNotIn("first-phone1", json.dumps(s.snapshot()))
+        tool.request_root.assert_not_called()
+        tool.identity.assert_not_called()
+        with self.assertRaises(ValueError):
+            self.monitor.command("root", live.device_key("first-phone1"))
+        with self.assertRaises(ValueError):
+            self.monitor.command("usb", "not-connected")
+
+    @patch("wifi_qoe.live.stream_phone")
+    @patch("wifi_qoe.live.hdc")
+    def test_only_serial_selected_by_user_gets_requested_root(self, tool, connect):
+        tool.targets.return_value = ["chosen", "other"]
+        tool.identity.side_effect = ["shell", "root"]
+        s = self.monitor.session = live.Session("usb", self.model, HERE, "chosen")
+        connect.side_effect = lambda *args: s.cancel.set()
+        with patch.object(s.cancel, "wait", return_value=False):
+            s.usb(True)
+        tool.request_root.assert_called_once_with(tool.find_hdc.return_value, "chosen")
+        self.assertEqual(s.snapshot()["identity"], "root")
+
+    @patch("wifi_qoe.live.hdc.find_hdc", side_effect=AssertionError("mock used real hardware"))
+    def test_mock_unplug_and_resume_are_hardware_free(self, find):
+        self.monitor.command("demo")
+        self.monitor.command("unplug")
+        self.assertEqual(self.monitor.session.snapshot()["phase"], "unplugged")
+        with self.assertRaises(ValueError):
+            self.monitor.command("root", "phone")
+        self.monitor.command("replug")
+        self.assertEqual(self.monitor.session.mode, "demo")
+        self.monitor.command("stop")
+        find.assert_not_called()
+
+    def test_local_only_server_protects_commands(self):
+        with live.make_server(self.monitor) as server:
+            worker = threading.Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            try:
+                conn = HTTPConnection(server.host, timeout=4)
+                def call(method, path, headers=None):
+                    conn.request(method, path, '{"action":"stop"}' if method == "POST" else None,
+                                 headers or {})
+                    r = conn.getresponse()
+                    r.read()
+                    return r.status
+                headers = {"X-QoE": server.token}
+                self.assertEqual(call("GET", "/"), 200)
+                self.assertEqual(call("GET", "/state"), 404)
+                self.assertEqual(call("GET", "/state", headers), 200)
+                self.assertEqual(call("POST", "/control", headers), 403)
+                headers["Origin"] = "http://" + server.host
+                self.assertEqual(call("POST", "/control", headers), 200)
+                self.assertEqual(call("GET", "/../results/hilog.pt", headers), 404)
+                conn.close()
+            finally:
+                server.shutdown()
+                worker.join(timeout=2)

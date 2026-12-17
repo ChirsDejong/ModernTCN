@@ -1,0 +1,271 @@
+{
+  "nov": {
+    "baseline": {
+      "available": 3694,
+      "flags": 688,
+      "n": 3694,
+      "tp": 276,
+      "fp": 412,
+      "positives": 524,
+      "negatives": 3170
+    },
+    "low_packets": {
+      "available": 3280,
+      "flags": 621,
+      "n": 3694,
+      "tp": 251,
+      "fp": 370,
+      "positives": 524,
+      "negatives": 3170
+    },
+    "app_slow": {
+      "available": 3400,
+      "flags": 935,
+      "n": 3694,
+      "tp": 281,
+      "fp": 654,
+      "positives": 524,
+      "negatives": 3170
+    },
+    "steady_slow": {
+      "available": 3250,
+      "flags": 32,
+      "n": 3694,
+      "tp": 15,
+      "fp": 17,
+      "positives": 524,
+      "negatives": 3170
+    },
+    "fast_slow": {
+      "available": 3280,
+      "flags": 24,
+      "n": 3694,
+      "tp": 13,
+      "fp": 11,
+      "positives": 524,
+      "negatives": 3170
+    },
+    "fast_link": {
+      "available": 3493,
+      "flags": 37,
+      "n": 3694,
+      "tp": 25,
+      "fp": 12,
+      "positives": 524,
+      "negatives": 3170
+    },
+    "baseline_or_steady": {
+      "available": 3694,
+      "flags": 701,
+      "n": 3694,
+      "tp": 283,
+      "fp": 418,
+      "positives": 524,
+      "negatives": 3170
+    },
+    "baseline_or_fast_slow": {
+      "available": 3694,
+      "flags": 698,
+      "n": 3694,
+      "tp": 283,
+      "fp": 415,
+      "positives": 524,
+      "negatives": 3170
+    },
+    "baseline_or_fast_link": {
+      "available": 3694,
+      "flags": 701,
+      "n": 3694,
+      "tp": 286,
+      "fp": 415,
+      "positives": 524,
+      "negatives": 3170
+    }
+  },
+  "xt2": {
+    "baseline": {
+      "available": 666,
+      "flags": 79,
+      "n": 666
+    },
+    "low_packets": {
+      "available": 615,
+      "flags": 422,
+      "n": 666
+    },
+    "app_slow": {
+      "available": 626,
+      "flags": 415,
+      "n": 666
+    },
+    "steady_slow": {
+      "available": 613,
+      "flags": 7,
+      "n": 666
+    },
+    "fast_slow": {
+      "available": 615,
+      "flags": 5,
+      "n": 666
+    },
+    "fast_link": {
+      "available": 636,
+      "flags": 6,
+      "n": 666
+    },
+    "baseline_or_steady": {
+      "available": 666,
+      "flags": 86,
+      "n": 666
+    },
+    "baseline_or_fast_slow": {
+      "available": 666,
+      "flags": 84,
+      "n": 666
+    },
+    "baseline_or_fast_link": {
+      "available": 666,
+      "flags": 85,
+      "n": 666
+    }
+  },
+  "dec": {
+    "baseline": {
+      "available": 1313,
+      "flags": 162,
+      "n": 1313,
+      "tp": 109,
+      "fp": 53,
+      "positives": 234,
+      "negatives": 1079
+    },
+    "low_packets": {
+      "available": 627,
+      "flags": 59,
+      "n": 1313,
+      "tp": 27,
+      "fp": 32,
+      "positives": 234,
+      "negatives": 1079
+    },
+    "app_slow": {
+      "available": 656,
+      "flags": 22,
+      "n": 1313,
+      "tp": 10,
+      "fp": 12,
+      "positives": 234,
+      "negatives": 1079
+    },
+    "steady_slow": {
+      "available": 622,
+      "flags": 0,
+      "n": 1313,
+      "tp": 0,
+      "fp": 0,
+      "positives": 234,
+      "negatives": 1079
+    },
+    "fast_slow": {
+      "available": 627,
+      "flags": 0,
+      "n": 1313,
+      "tp": 0,
+      "fp": 0,
+      "positives": 234,
+      "negatives": 1079
+    },
+    "fast_link": {
+      "available": 1253,
+      "flags": 0,
+      "n": 1313,
+      "tp": 0,
+      "fp": 0,
+      "positives": 234,
+      "negatives": 1079
+    },
+    "baseline_or_steady": {
+      "available": 1313,
+      "flags": 162,
+      "n": 1313,
+      "tp": 109,
+      "fp": 53,
+      "positives": 234,
+      "negatives": 1079
+    },
+    "baseline_or_fast_slow": {
+      "available": 1313,
+      "flags": 162,
+      "n": 1313,
+      "tp": 109,
+      "fp": 53,
+      "positives": 234,
+      "negatives": 1079
+    },
+    "baseline_or_fast_link": {
+      "available": 1313,
+      "flags": 162,
+      "n": 1313,
+      "tp": 109,
+      "fp": 53,
+      "positives": 234,
+      "negatives": 1079
+    }
+  },
+  "xt2_device": {
+    "total_seconds": 13844,
+    "tcp_check": {
+      "periods": 2408,
+      "corr_tcp3_app_rx": 0.9751,
+      "corr_tcp2_app_packets": 0.9765,
+      "tcp3_sum_over_app_rx": 0.9795
+    },
+    "dt": {
+      "n": 12446,
+      "median": 1.02,
+      "p95": 1.04
+    },
+    "stats_dt": {
+      "n": 2543,
+      "median": 5.0,
+      "p95": 5.029
+    },
+    "tcp_dt": {
+      "n": 11603,
+      "median": 1.04,
+      "p95": 1.048
+    },
+    "all_link": {
+      "available": 12413,
+      "flags": 43,
+      "n": 13844
+    },
+    "focused": {
+      "low_packets": {
+        "available": 11824,
+        "flags": 8452,
+        "n": 12076
+      },
+      "app_slow": {
+        "available": 12050,
+        "flags": 8294,
+        "n": 12076
+      },
+      "steady_slow": {
+        "available": 11802,
+        "flags": 43,
+        "n": 12076
+      },
+      "fast_slow": {
+        "available": 11824,
+        "flags": 40,
+        "n": 12076
+      },
+      "fast_link": {
+        "available": 11824,
+        "flags": 40,
+        "n": 12076
+      }
+    }
+  }
+}
