@@ -95,6 +95,28 @@ class LiveTest(unittest.TestCase):
                          [(810, 0, 250), None, (301, 1, None), (450, 0, 0)])
         self.assertEqual(settled, list(live_stream.frames(live_stream.features(raw(clean)), self.model)))
 
+    def test_usb_qoe_report_uses_app_level_on_wifi_without_needing_ada(self):
+        wifi = "2,1,5,200,0,750,0,-62,4,349,0,2000,52000,3945,10,98,50,0"
+        cell = "0,5,4,0,0,320,0,-80,4,99,0,0,0,0,0,0,0,0"
+
+        def report(t, level, ms, main=2, links=(wifi,)):
+            msg = (f"NetMgrEnhanced: QOE: [0 0 ffc000]networkQoeChanged:123,0,{level},1,200,"
+                   f"750,0,349,{len(links)},{main}," + ",".join(links) + ",[2,-83,831,3935]")
+            return line(t, msg).replace(b".250", f".{ms}".encode())
+
+        clean = [START] + [poll(i, i*500) for i in range(4)]
+        lines = [*clean[:2], report(0, 5, 421), clean[2], report(1, 4, 803, links=(cell, wifi)),
+                 report(1, 5, 502), clean[3], report(2, 5, 701, main=0, links=(cell, wifi)),
+                 report(2, 5, 702, links=(cell,)), report(2, 6, 703),
+                 line(2, "networkQoeChanged:123,0,5,1,200,750,0,349,1,2,2,1,5"), clean[4]]
+        session = live.Session("usb", self.model, HERE)
+        source = live_stream.device_lines(lines, seconds("2026-11-19 20:02:01"),
+                                          session.cancel, False, session.activity, simulated=True)
+        live_stream.phone_frames(source, 2026, self.model, session.cancel, session.publish, session.quick)
+        rows = session.snapshot()["rows"]
+        self.assertEqual([r.pop("report", None) for r in rows], [(421, 5), (803, 4), None, None])
+        self.assertEqual(rows, list(live_stream.frames(live_stream.features(raw(clean)), self.model)))
+
     def test_each_100ms_poll_can_preview_without_advancing_model_history(self):
         session = live.Session("usb", self.model, HERE)
         lines = [START] + [tenth(i) for i in range(30)]
@@ -114,6 +136,7 @@ class LiveTest(unittest.TestCase):
             live_stream.demo(HERE / "demo_logs", self.model, stop, Mock(), rows.append, Mock(), Mock(), compare=True)
         self.assertEqual(rows[0]["time"], "2026-11-19 19:59:56")
         self.assertEqual(rows[0]["qoe"], (883, 1, 623))
+        self.assertEqual(rows[0]["report"], (884, 5))
 
     def test_hotspot_loses_upstream_while_wifi_stays_connected(self):
         session = live.Session("usb", self.model, HERE)

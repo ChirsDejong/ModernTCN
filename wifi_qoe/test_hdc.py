@@ -82,6 +82,7 @@ class HdcTest(unittest.TestCase):
         argv = popen.call_args.args[0]
         self.assertEqual(argv[:-1], [str(EXE), "-t", "phone", "shell"])
         self.assertIn("grep --line-buffered", argv[-1])
+        self.assertIn("networkQoeChanged", argv[-1])
         self.assertIn("hilog -v time -e", argv[-1])
         self.assertFalse(popen.call_args.kwargs.get("shell"))
         hdc.start(EXE, "phone", local_filter=True)

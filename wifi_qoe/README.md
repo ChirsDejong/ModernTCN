@@ -24,7 +24,7 @@
 
 ## 高频输入和对照
 
-[100 ms SignalPoll 实验](CADENCE.md) 需要配套 Wi-Fi 服务。USB 可在新轮询到达时预判，原有模型、动态阈值和曲线按秒结算。回放选择标有“QoE”的场景，或在实时模拟中点击“淘宝直播 · QoE 对照”，可查看[原始 Wi-Fi 判定与分数](LIVE.md)。用新日志更新同一批案例时，依次运行 `python -m wifi_qoe.prepare` 和 `python -m wifi_qoe.panel`，旧缓存没有原始判定字段。
+[100 ms SignalPoll 实验](CADENCE.md) 需要配套 Wi-Fi 服务。USB 可在新轮询到达时预判，原有模型、动态阈值和曲线按秒结算。USB 与回放都显示[Wi-Fi QoE 上报及原始通道分数](LIVE.md)，绿色阶梯线为 1 卡、0 不卡。演示时可选择标有“QoE”的回放场景，或在实时模拟中点击“淘宝直播 · QoE 对照”。用新日志更新同一批案例时，依次运行 `python -m wifi_qoe.prepare` 和 `python -m wifi_qoe.panel`，旧缓存缺少上报字段。
 
 [动态阈值与前台视频操作实验](ADAPTIVE.md) 使用 `--adaptive`，保留 hilog 风险分并逐秒打印两个阈值。离线回放可用 `--activity` 提供明确的亮灭屏和暂停、播放操作。实时面板的 USB 和模拟模式默认按动态阈值判定，固定阈值仅供对照。命令行回放默认仍用固定阈值。
 

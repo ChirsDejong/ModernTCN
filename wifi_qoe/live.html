@@ -99,10 +99,10 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 </section>
 <section class="box">
 <div class="bar"><h2>最近 120 秒</h2>
-<div class="legend"><span><i style="color:#245edb"></i>ModernTCN</span><span><i style="color:#008373"></i>原始 QoE</span><span><i style="color:#d08122"></i>动态阈值</span><span><i class="reference"></i>固定基准</span><span><i style="color:#d85266"></i>判差</span></div></div>
-<canvas id="chart" aria-label="最近两分钟 ModernTCN 和原始 Wi-Fi QoE 分数与判差对照"></canvas>
-<div class="chart-note"><small id="summary">等待有效的主接口信号</small><small id="duration">每秒滚动更新</small></div>
+<div class="legend"><span><i style="color:#245edb"></i>ModernTCN</span><span><i style="color:#008373"></i>QoE 上报 · 1 卡 / 0 不卡</span><span><i style="color:#9465c4"></i>Ada 通道分数</span><span><i style="color:#d08122"></i>动态阈值</span><span><i class="reference"></i>固定基准</span><span><i style="color:#d85266"></i>判差</span></div></div>
+<canvas id="chart" aria-label="最近两分钟 ModernTCN、Wi-Fi QoE 卡顿上报与原始通道分数"></canvas>
 <div class="bar" id="native"><b id="nativeNow"></b><small id="agreement"></small></div>
+<div class="chart-note"><small id="summary">等待有效的主接口信号</small><small id="duration">每秒滚动更新</small></div>
 <div class="bar" id="comparison"><span class="muted">固定阈值对照</span><span id="fixedNow"></span><span id="fixedFuture"></span><span id="calibration" class="muted"></span></div>
 </section>
 </div>
@@ -117,7 +117,7 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <div class="lower">
 <section class="box">
 <div class="bar"><h2>最近判断</h2><small id="historyHint">按手机日志时间倒序</small></div>
-<div class="twrap"><table><thead><tr><th>时间</th><th>体验</th><th>风险分</th><th>原始 QoE</th><th>动态阈值</th><th>第 3 秒</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
+<div class="twrap"><table><thead><tr><th>时间</th><th>ModernTCN</th><th>QoE 上报</th><th>风险分</th><th>Ada 通道</th><th>动态阈值</th><th>第 3 秒</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
 <div id="empty">连接后将显示最近 6 条判断。</div>
 </section>
 <section class="box">
@@ -129,12 +129,14 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <div><dt>筛选日志 / 原始轮询</dt><dd id="lines">—</dd></div>
 <div><dt>最近主接口更新</dt><dd id="poll">—</dd></div>
 <div><dt>主接口轮询间隔</dt><dd id="interval">—</dd></div>
+<div><dt>Wi-Fi QoE 上报 · 最近 120 秒</dt><dd id="reportCount">—</dd></div>
 <div><dt>模型窗口</dt><dd>15 秒 · 15 个特征</dd></div>
 </dl>
 </section>
 </div>
 <details><summary>连接帮助与判断口径</summary>
-<p>绿色曲线为 Wi-Fi 通道原始 AdaBoost 的 NProba 除以 1000。下方两行分别显示 ModernTCN 和原始 QoE 的判定，红色表示判差。原始判定直接取 NisPsSlow，同一秒保留最后一次，缺测留空。两种分数的阈值和含义不同，原始判定只作对照。分歧仅统计两者都有输出的秒。</p>
+<p>绿色阶梯线取 networkQoeChanged 中主流量走 Wi-Fi 的应用等级。5（QOE_SLOW）画在 1，表示卡，4 画在 0，表示不卡。下方两行红色表示判卡。每秒取最后一次有效上报，缺测留空。分歧只统计 ModernTCN 和上报都有结果的秒。</p>
+<p>紫线是 Wi-Fi 通道 AdaBoost 的 NProba 除以 1000，通道判断取 NisPsSlow，可能与应用上报不同。两者仅作对照。若只有蓝线，请检查设备 hilog 是否输出 NetMgrEnhanced 的 networkQoeChanged 日志。</p>
 <p>当前风险分达到当时的动态阈值即判差。取最近 3 秒与此前最多 60 秒的收包、时延和信号情况比较，历史不足或缺少有效差分时沿用基础阈值。真机可在收到主接口轮询时预判，随后到达的时延等记录可能改变结果。主卡片、历史曲线、报差统计和计时只使用秒末判断。主接口断开会立即提示。</p>
 <p>将手机通过 USB 数据线接到电脑，在系统允许的情况下开启 USB 调试，并在手机上确认连接授权。若只有一台已授权设备，启动程序会自动尝试监听。多台时先选设备。停止后可重新连接。</p>
 <p>优先使用当前 shell 权限。只有支持调试 root 的系统才可通过按钮请求 hdc smode，手机调试服务可能短暂重连。没有权限或没有可用的主接口记录时，不作不卡判断。</p>
@@ -150,6 +152,7 @@ const token="{{TOKEN}}";
 let prev="", busy=false, last=null, run=0, refresh, trial=null;
 const fmt=v=>v==null?"—":Number(v).toFixed(3);
 const nativeText=q=>q?(q[1]?"慢":"正常")+(q[2]==null?"":" "+fmt(q[2]/1000)):"—";
+const reportText=q=>q?(q[1]===5?"卡":"不卡"):"—";
 const forecast=r=>r?.future==null?"—":r.forecast?"有风险":"低风险";
 const when=s=>s.slice(11);
 function metric(key,v,unit=""){
@@ -191,16 +194,16 @@ function draw(rows,baseCut){
  g.textAlign="left";
  line(left,y(baseCut),w-10,y(baseCut),"#879aab",[5,4]);
  g.fillStyle="#61768b";g.fillText(baseCut.toFixed(2),0,y(baseCut)+3);
- g.fillText("模型",0,base+17);g.fillText("原始",0,base+31);
- let old=null,prior=null;
+ g.fillText("模型",0,base+17);g.fillText("QoE",0,base+31);
+ let old=null,prior=null,previousReport=null;
  for(const r of rows){
   const t=unix(r);if(t<first)continue;
   const cx=x(t);
   g.fillStyle=r.state==="bad"||r.state==="down"?"#db5268":r.state==="unknown"?"#c4d0db":"#9cdccc";
   const band=Math.min(width/span,22);
   g.fillRect(cx-band/2,base+9,band+.5,8);
-  if(r.qoe){
-   g.fillStyle=r.qoe[1]?"#db5268":"#9cdccc";
+  if(r.report){
+   g.fillStyle=r.report[1]===5?"#db5268":"#9cdccc";
    g.fillRect(cx-band/2,base+23,band+.5,8);
   }
   if(r.score==null){old=null;continue}
@@ -217,11 +220,21 @@ function draw(rows,baseCut){
  }
  for(const r of rows){
   const t=unix(r);
-  if(t<first||r.qoe?.[2]==null){prior=null;continue}
+  if(t<first)continue;
+  if(r.report){
+   const cy=y(r.report[1]-4),a=x(Math.max(first,t-.5)),b=x(Math.min(end,t+.5));
+   g.lineWidth=2.8;
+   if(previousReport&&unix(previousReport)===t-1)line(a,y(previousReport.report[1]-4),a,cy,"#008373");
+   line(a,cy,b,cy,"#008373");
+   g.lineWidth=1;
+   if(t===end){g.fillStyle="#008373";g.beginPath();g.arc(x(t),cy,4,0,Math.PI*2);g.fill()}
+  }
+  previousReport=r.report?r:null;
+  if(r.qoe?.[2]==null){prior=null;continue}
   const cy=y(r.qoe[2]/1000);
-  g.lineWidth=2;
-  if(prior&&unix(prior)===t-1)line(x(t-1),y(prior.qoe[2]/1000),x(t),cy,"#008373");
-  g.lineWidth=1;g.fillStyle="#008373";g.beginPath();g.arc(x(t),cy,t===end?3.5:1.6,0,Math.PI*2);g.fill();
+  g.lineWidth=1.5;
+  if(prior&&unix(prior)===t-1)line(x(t-1),y(prior.qoe[2]/1000),x(t),cy,"#9465c4");
+  g.lineWidth=1;g.fillStyle="#9465c4";g.beginPath();g.arc(x(t),cy,t===end?3:1.3,0,Math.PI*2);g.fill();
   prior=r;
  }
  if(!rows.length){
@@ -325,20 +338,28 @@ function render(s){
   records=records.filter(x=>time(records.at(-1))-time(x)<120000);
  }
  const valid=records.filter(x=>x.state!=="unknown");
- const paired=records.filter(x=>x.score!=null&&x.qoe);
- $("nativeNow").textContent="原始 Wi-Fi QoE　"+nativeText(r?.qoe)+(r?.qoe?"　"+when(r.time)+"."+String(r.qoe[0]).padStart(3,"0"):"");
- $("agreement").textContent=paired.length?"共同出分 "+paired.length+" 秒　·　判断不同 "+paired.filter(x=>(x.state==="bad")!==!!x.qoe[1]).length+" 秒":
-    records.some(x=>x.qoe)?"暂无共同出分":"未收到原始 QoE 判定"+(demo&&!s.compare?"，可切换淘宝直播":"");
+ const reports=records.filter(x=>x.report),paired=reports.filter(x=>x.score!=null);
+ const logged=reports.at(-1);
+ // A fresh report can arrive while the model still lacks a confirmed wlan0 poll.
+ const current=active||(s.phase==="stale"&&s.age!=null&&s.age<=4)?records.at(-1):null;
+ const report=current?.report;
+ $("nativeNow").textContent="Wi-Fi QoE 上报　"+(report?reportText(report)+(report[1]===5?" · QOE_SLOW":"")+
+    "　"+when(current.time)+"."+String(report[0]).padStart(3,"0"):current?"本秒无上报":"—");
+ $("nativeNow").className=report?.[1]===5?"error":"";
+ $("reportCount").textContent=logged?reports.length+" 秒 · 最近 "+when(logged.time):"暂无";
+ $("agreement").textContent=logged?"报卡 "+reports.filter(x=>x.report[1]===5).length+" 秒　·　同秒对照 "+paired.length+" 秒　·　判断不同 "+paired.filter(x=>(x.state==="bad")!==(x.report[1]===5)).length+" 秒":
+    demo&&!s.compare?"该片段未记录上报，可切换淘宝直播":records.length?"未收到 Wi-Fi 主通道的 networkQoeChanged 上报":"等待 QoE 上报";
  $("summary").textContent=valid.length?"可判 "+valid.length+" 秒　·　报差 "+valid.filter(x=>["bad","down"].includes(x.state)).length+" 秒":"等待有效的主接口信号";
  $("duration").textContent=demo?"模拟手机 · 原速":active?"设备日志时间":"连接后每秒更新";
  draw(records,s.thresholds[0]);
  $("history").replaceChildren();$("empty").hidden=!!records.length;
  for(const x of records.slice(-6).reverse()){
   const tr=document.createElement("tr");
-  for(const [j,str] of [when(x.time),quality[x.state],fmt(x.score),nativeText(x.qoe),fmt(x.threshold),forecast(x),x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"].entries()){
+  for(const [j,str] of [when(x.time),quality[x.state],reportText(x.report),fmt(x.score),nativeText(x.qoe),fmt(x.threshold),forecast(x),x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"].entries()){
    const td=document.createElement("td");td.textContent=str;
    if(j===1)td.className=x.state==="good"?"ok":x.state==="unknown"?"quiet":"error";
-   if(j===3&&x.qoe)td.className=x.qoe[1]?"error":"ok";
+   if(j===2&&x.report)td.className=x.report[1]===5?"error":"ok";
+   if(j===4&&x.qoe)td.className=x.qoe[1]?"error":"ok";
    tr.append(td);
   }
   $("history").append(tr);

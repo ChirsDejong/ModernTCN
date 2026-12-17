@@ -43,6 +43,22 @@ def native_qoe(line, data):
     return int(data[b"NisPsSlow"]), int(score) if score.isdigit() and int(score) <= 1000 else None
 
 
+def wifi_qoe_level(line):
+    """App QoE consumed by WifiNetworkMgrExt, only while Wi-Fi carries most packets."""
+    payload = line.partition(b"networkQoeChanged:")[2].strip()
+    if payload.startswith(b"level="):  # De-identified replay slice.
+        match = re.fullmatch(rb"level=([45]),channel=2", payload)
+        return int(match[1]) if match else None
+    # NetMgrEnhanced logs a 10-field header, then 18 fields per link and optional [details].
+    fields = [v.strip() for v in payload.partition(b"[")[0].rstrip(b", ").split(b",")]
+    if len(fields) < 10 or fields[8] not in (b"1", b"2") or len(fields) != 10 + 18 * int(fields[8]):
+        return None
+    # qoeLevel is the third header field. Per-link levels can disagree with it.
+    if fields[9] == b"2" and b"2" in fields[10::18] and fields[2] in (b"4", b"5"):
+        return int(fields[2])
+    return None
+
+
 def buckets(streams, source, on_signal=None, half=False):
     """Emit closed seconds. Discard lines arriving after their second was emitted."""
     current = None
@@ -115,6 +131,12 @@ def buckets(streams, source, on_signal=None, half=False):
                     bucket["ai"][signature] = retry if valid else None
                     if on_signal:
                         on_signal(current, line, bucket)
+            elif b"networkQoeChanged:" in line:
+                level = wifi_qoe_level(line)
+                if level is not None and line[15:18].isdigit():
+                    ms = int(line[15:18])
+                    if "report" not in bucket or ms >= bucket["report"][0]:
+                        bucket["report"] = (ms, level)
             elif b"AdaBoostPredict# Ada" in line and b",index:2," in line and b",rssi:" in line:
                 data = dict(NUMBERS.findall(line))
                 # Separate display evidence, including decisions with no usable RTT.

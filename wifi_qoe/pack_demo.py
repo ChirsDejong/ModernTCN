@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import kmsg, prelabel
 from .stream import (CALLBACK, COUNTERS, INTERFACE, LINKED, NUMBERS, SIGNAL, STAMP,
-                     file_streams, native_qoe, seconds, wall)
+                     file_streams, native_qoe, seconds, wall, wifi_qoe_level)
 
 HERE = Path(__file__).resolve().parent
 
@@ -89,6 +89,10 @@ class Projector:
             keys = (b"txRate",) + COUNTERS[:4] + (b"txPpduRetryCnt", b"ppduPer")
             if all(k in d for k in COUNTERS[:4]):
                 return "AIWifiInfo:" + ",".join(f"{k.decode()}:{d[k].decode()}" for k in keys if k in d)
+        elif b"networkQoeChanged:" in line:
+            level = wifi_qoe_level(line)
+            if level is not None:
+                return f"networkQoeChanged:level={level},channel=2"
         elif b"AdaBoostPredict# Ada" in line and b",index:2," in line and b",rssi:" in line:
             d = dict(NUMBERS.findall(line))
             kind = "Ada_app" if b"Ada_app," in line else "Ada"

@@ -132,19 +132,18 @@ def frames(observations, model, start=None, end=None, history=None):
 
 def compared_frames(rows, model, history, *, state=None, recent=None, start=None, end=None):
     """Attach only the native result emitted in the same closed second."""
-    qoe = None
+    evidence = {}
 
     def closed():
-        nonlocal qoe
+        nonlocal evidence
         for row, bucket in observed_features(rows, state=state, on_disconnect=history.reset):
             if recent is not None:
                 recent.append(row)
-            qoe = bucket.get("qoe")
+            evidence = {key: bucket[key] for key in ("qoe", "report") if key in bucket}
             yield row
 
     for item in frames(closed(), model, start, end, history):
-        if qoe is not None:
-            item["qoe"] = qoe
+        item.update(evidence)
         yield item
 
 

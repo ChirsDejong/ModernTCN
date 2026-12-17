@@ -10,13 +10,17 @@
 
 第一段从 `hilog.222` 第 21421 行的 `send buffering start event`（15:52:20.582），到 `hilog.223` 第 737 行的 `processBufferingEnded`（15:52:25.642）。两条记录的播放流编号均为 `s-16`。只要观测秒和该区间有交集，就标为卡顿。排除时段不计对错。其余未标卡顿秒只按近似正常统计，不保证用户一定流畅。
 
-## 对比原始 Wi-Fi QoE
+## 对比 Wi-Fi 的卡顿上报
 
-模拟页面点 **淘宝直播 · QoE 对照**，可用 `cases.csv` 的 `taobao_w1` 查看两条曲线。该场景参与过当前权重的训练。要比较留组回测结果，请打开[淘宝直播回放](results/replay.html#case=taobao_w1)，在“同秒对照”查看共同有效样本上的召回率、精确率和误报率。默认华师大演示切片缺少原始判定，保留空白。
+**绿色阶梯线表示应用 QoE 上报，1 为卡，0 为不卡。** USB 实时看板和回放都读取 `NetMgrEnhanced: QOE: networkQoeChanged:`。在已验证的单、双通道日志中，冒号后第 3 项是应用等级 `qoeLevel`，5 为卡（`QOE_SLOW`），4 为不卡。第 10 项是主流量通道 `maxPktRatioChannelId`。只保留该值为 2 且通道列表包含 Wi-Fi 的上报。每秒按设备时间取最后一条有效记录。未上报、蜂窝主通道或格式无法识别的秒留空，不计入分歧统计。
 
-USB 和回放从 `NetMgrEnhanced: QOE: AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:663,rssi:...` 读取 Wi-Fi 通道输出。绿色曲线将 `NProba` 除以 1000 方便同图显示，示例值为 0.663。慢网判断直接用 `NisPsSlow`，1 表示慢，0 表示正常。即使 RTT 为 0 也保留判定。同一秒按设备时间取最后一条，缺测断线，不补零。原始判断和分数单独保存，仅用于展示。
+依据是 `communication_wifi` 仓 `wifi_enhance` 分支的 `9c691c8fb`，见 `wifi_network_manager_ext.cpp` 第 75 行及 `WifiNetworkMgrExt::OnQoeChangedInWifiPro`。下游 `WIFIPRO_QOE_SLOW` 还要求 OTA 慢网原因、连续次数、信号和流量等条件。上报判卡后，WiFiPro 可能不会触发扫描。上报本身也不能证明播放器实际发生了卡顿。
 
-该日志由设备上的网络管理组件输出。当前 `communication_wifi` 的 `WifiDeviceServiceImpl::UpdateNetworkLagInfo` 接收后续慢网通知，WiFiPro 再处理策略。这里对比原始通道模型，排除 `Ada_app`、蜂窝通道和扫描等策略动作。厂商版本若不输出这些字段，页面无法还原原始分数或判定。
+**紫线表示原始 Wi-Fi 通道分数。** 从 `AdaBoostPredict# Ada,index:2` 读取 `NProba` 除以 1000，通道判断取 `NisPsSlow`。通道与应用判断可能不同，两者都只作对照。没有 Ada 分数也可以显示绿线。
+
+更新代码后，关闭旧服务并重新运行 [WiFi-QoE-USB.cmd](../WiFi-QoE-USB.cmd)。若有蓝线但无绿线，先看“输入诊断”中最近 120 秒有效上报的秒数和最近时间。持续为空时，可在业务运行中用 `hdc shell "hilog -v time -e networkQoeChanged"` 检查当前权限下是否能读到该日志。仅有 SignalPoll 或 Ada 时，无法还原应用上报。
+
+模拟页面点 **淘宝直播 · QoE 对照** 可验证显示。该场景参与过当前权重训练。要看留组回测结果，请打开[淘宝直播回放](results/replay.html#case=taobao_w1) 的“同秒对照”。默认华师大演示切片缺少上报，保留空白。
 
 ## 没有手机时
 

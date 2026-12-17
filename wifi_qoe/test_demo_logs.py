@@ -70,12 +70,22 @@ class DemoLogsTest(unittest.TestCase):
         source, = (self.device / "hilog").glob("hilog.*.txt")
         with source.open("ab") as f:
             f.write(b"11-19 20:02:01.824 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:663,rssi:-61,rtt:0\n")
+            f.write(b"11-19 20:02:01.825 networkQoeChanged:level=4,channel=2\n")
         with patch.object(prepare, "WORK", self.raw.parent / "cache"), redirect_stdout(io.StringIO()):
             prepare.extract(self.raw)
             with np.load(prepare.cache_name(self.device, self.raw)) as f:
                 self.assertEqual(f["qoe"].tolist(), [[-1, -1, -1], [824, 1, 663]])
+                self.assertEqual(f["report"].tolist(), [[-1, -1], [825, 4]])
                 self.assertEqual(f["polls"].tolist(), [1, 1])
                 self.assertEqual(f["x"].shape, (2, len(prepare.FUSED)))
+
+    def test_project_wifi_report_without_identifiers_or_measurements(self):
+        msg = (b"NetMgrEnhanced: QOE: networkQoeChanged:123,0,5,1,200,750,0,349,1,2,"
+               b"2,1,4,0,0,350,0,-62,4,349,0,2000,52000,3945,10,98,50,0,[2,-83,831,3935]")
+        projected = Projector().hilog(msg)
+        self.assertEqual(projected, "networkQoeChanged:level=5,channel=2")
+        self.assertTrue(ALLOWED["hilog"].fullmatch(projected.encode()))
+        self.assertFalse(ALLOWED["hilog"].fullmatch(projected.encode() + b",uid=123"))
 
     def test_original_takes_precedence_and_no_mixing(self):
         original = self.raw / "logs/淘宝卡顿test/co+test"
