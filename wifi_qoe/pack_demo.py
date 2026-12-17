@@ -7,7 +7,8 @@ from math import ceil, floor
 from pathlib import Path
 
 from . import kmsg, prelabel
-from .stream import CALLBACK, COUNTERS, LINKED, NUMBERS, SIGNAL, STAMP, file_streams, seconds, wall
+from .stream import (CALLBACK, COUNTERS, INTERFACE, LINKED, NUMBERS, SIGNAL, STAMP,
+                     file_streams, native_qoe, seconds, wall)
 
 HERE = Path(__file__).resolve().parent
 
@@ -75,12 +76,13 @@ class Projector:
             if not all(k in d for k in SIGNAL + COUNTERS):
                 return
             addr = line.split(b"bssid:", 1)[1].split(b",", 1)[0]
-            if self.links.get(b"1") == addr:
+            interface = INTERFACE.search(line)
+            if self.links.get(b"1") == addr or (interface and interface[1] != b"wlan0"):
                 return
             net = self.alias("net", d.get(b"networkId"))
             values = [f"{k.decode()}:{int(d[k])}" for k in (b"freq", b"wifiLinkType") + SIGNAL + COUNTERS if k in d]
             # A slice can start after the callback. Transfer known primary attribution only.
-            iface = ",ifName=wlan0" if self.links.get(b"0") == addr else ""
+            iface = ",ifName=wlan0" if interface or self.links.get(b"0") == addr else ""
             return f"StaStateMachine: SignalPoll,bssid:{self.ap(addr)},networkId:{net}," + ",".join(values) + iface
         elif b"AIWifiInfo:txRate:" in line:
             d = dict(NUMBERS.findall(line))
@@ -89,10 +91,20 @@ class Projector:
                 return "AIWifiInfo:" + ",".join(f"{k.decode()}:{d[k].decode()}" for k in keys if k in d)
         elif b"AdaBoostPredict# Ada" in line and b",index:2," in line and b",rssi:" in line:
             d = dict(NUMBERS.findall(line))
+            kind = "Ada_app" if b"Ada_app," in line else "Ada"
+            head = f"AdaBoostPredict# {kind},index:2,"
+            decision = native_qoe(line, d)
+            if decision is not None:
+                slow, score = decision
+                head += f"NisPsSlow:{slow},"
+                if score is not None:
+                    head += f"NProba:{score},"
             keys = (b"rssi", b"chload", b"uldelay", b"rtt")
-            if all(k in d for k in keys) and 0 < float(d[b"rtt"]) < 60000:
-                kind = "Ada_app" if b"Ada_app," in line else "Ada"
-                return f"AdaBoostPredict# {kind},index:2," + ",".join(f"{k.decode()}:{d[k].decode()}" for k in keys)
+            rtt = float(d.get(b"rtt", -1))
+            if all(k in d for k in keys) and (0 < rtt < 60000 or (decision is not None and rtt == 0)):
+                return head + ",".join(f"{k.decode()}:{d[k].decode()}" for k in keys)
+            if decision is not None:
+                return head + "rssi:" + d[b"rssi"].decode()
         elif b"wlan0:" in line:
             for event in ("Event SCAN_STARTED", "State: ", "CTRL-EVENT-DISCONNECTED", "CTRL-EVENT-CONNECTED"):
                 if ("wlan0: " + event).encode() in line:

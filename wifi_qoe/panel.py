@@ -130,9 +130,14 @@ def bundle(root, results, cases_file="cases.csv", holdout_file="holdout.csv"):
                 if tuple(f["fields"]) != FUSED:
                     raise ValueError("特征已变，请重新提取")
                 ts, x, down = f["t"], f["x"], f["down"]
-                fast = {}
+                fast, qoe, polls = {}, {}, {}
                 if "quick" in f:
                     fast = {int(t): obs.tolist() for t, obs in zip(ts, f["quick"]) if lo <= t < hi and obs[0] >= 0}
+                if "qoe" in f:
+                    qoe = {int(t): [int(ms), int(slow), int(score) if score >= 0 else None]
+                           for t, (ms, slow, score) in zip(ts, f["qoe"]) if lo <= t < hi and ms >= 0}
+                if "polls" in f:
+                    polls = {int(t): int(count) for t, count in zip(ts, f["polls"]) if lo <= t < hi}
             # Twelve prior valid deltas are already included in the feature cache.
             keep = (ts >= lo - max(m.config["window"] for m in models)) & (ts < hi)
             raw = [(int(t), v if np.isfinite(v[0]) else None, bool(d))
@@ -168,6 +173,7 @@ def bundle(root, results, cases_file="cases.csv", holdout_file="holdout.csv"):
                         config=[v["threshold"] for v in rel[profile]["november"]] + [15],
                         rows=[relative[name, profile].get(t) for t in timeline])
             panels.append(dict(studies=studies, fast=[fast.get(t) for t in timeline],
+                               qoe=[qoe.get(t) for t in timeline], polls=[polls.get(t) for t in timeline],
                                half=half_view(half[name], rows) if name in half else None,
                                rx=[rx[name].get(t) for t in timeline],
                                name=name, title=TITLES.get(name, name), start=wall(lo), split=split,

@@ -25,7 +25,7 @@ def device_key(target):
 
 
 class Session:
-    def __init__(self, mode, model, root, target=None):
+    def __init__(self, mode, model, root, target=None, compare=False):
         self.mode, self.model, self.root, self.target = mode, model, root, target
         self.cancel = threading.Event()
         self.lock = threading.Lock()
@@ -35,8 +35,9 @@ class Session:
         self.history = deque(maxlen=120)
         self.devices = {}
         self.last, self.last_poll = None, None
+        self.poll_stamp = None
         self.info = dict(mode=mode, phase="connecting", note="正在检查连接…", route="",
-                         identity="", hdc=False, quick=None, lines=0, polls=0)
+                         identity="", hdc=False, quick=None, lines=0, polls=0, compare=compare)
 
     def _notify(self):
         self.revision += 1
@@ -57,8 +58,14 @@ class Session:
     def quick(self, at, ts, bps, pps, status):
         with self.changed:
             self.last_poll = time.monotonic()
-            self.preview = None
-            self.info["quick"] = dict(at=at[6:], status=status, pps=round(pps) if pps is not None else None)
+            # A valid 100 ms poll is followed by its score. Avoid flashing a blank between the two.
+            if bps is None:
+                self.preview = None
+            interval = (round((ts - self.poll_stamp) * 1000)
+                        if ts is not None and self.poll_stamp is not None and ts > self.poll_stamp else None)
+            self.poll_stamp = ts
+            self.info["quick"] = dict(at=at[6:], status=status, interval=interval,
+                                      pps=round(pps) if pps is not None else None)
             self._notify()
 
     def publish(self, row):
@@ -150,7 +157,7 @@ class Session:
                 with self.lock:
                     self.info.update(identity=user, quick=None, lines=0, polls=0)
                     self.history.clear()
-                    self.last = self.last_poll = None
+                    self.last = self.last_poll = self.poll_stamp = None
                 stream_phone(exe, target, self.model, self.cancel, self.update,
                              self.publish, self.activity, self.quick)
             except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as exc:
@@ -167,7 +174,7 @@ class Session:
             torch.set_num_threads(1)
             if self.mode == "demo":
                 demo(self.root, self.model, self.cancel, self.update, self.publish,
-                     self.activity, self.quick, resume)
+                     self.activity, self.quick, resume, self.info["compare"])
             elif self.mode == "usb":
                 self.usb(request_root)
         except Exception as exc:
@@ -186,7 +193,7 @@ class Monitor:
         self.session.update(phase="stopped", note="尚未开始监听。")
 
     def command(self, action, key=""):
-        if action not in ("usb", "demo", "stop", "root", "unplug", "replug"):
+        if action not in ("usb", "demo", "compare", "stop", "root", "unplug", "replug"):
             raise ValueError("未知操作")
         with self.lock:
             old = self.session
@@ -208,12 +215,13 @@ class Monitor:
             if action == "unplug":
                 old.update(phase="unplugged", note="模拟 USB 已断开，已清除当前判断。点击模拟重连继续。", quick=None, identity="")
                 return
-            if action == "replug":
+            compare = action == "compare" or (action == "replug" and old.info["compare"])
+            if action in ("replug", "compare"):
                 action = "demo"
             if action == "stop":
                 old.update(phase="stopped", note="已停止监听。保留图表供复核。", quick=None, identity="")
                 return
-            self.session = Session("usb" if action == "root" else action, self.model, self.root, target)
+            self.session = Session("usb" if action == "root" else action, self.model, self.root, target, compare)
             self.worker = threading.Thread(target=self.session.run, args=(action == "root", resume), daemon=True)
             self.worker.start()
 

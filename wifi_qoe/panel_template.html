@@ -25,7 +25,10 @@ select,button,input{font:inherit;cursor:pointer;color:inherit}button,select{back
 .good{color:var(--teal)}.bad{color:var(--bad)}.warn{color:var(--warn)}.blue{color:var(--blue)}.dim{color:var(--soft)}
 .chart{margin-top:13px;padding:17px 21px 14px}.stathead{justify-content:space-between;flex-wrap:wrap;gap:6px}
 .legend{font-size:12px;color:var(--soft);flex-wrap:wrap;gap:14px}.legend span:before{content:"";display:inline-block;vertical-align:0;width:9px;height:9px;background:var(--color);border-radius:2px;margin-right:5px}
-.graph{position:relative;margin-top:6px}.graph canvas{display:block;width:100%;height:240px;cursor:crosshair;touch-action:none}
+.graph{position:relative;margin-top:6px}.graph canvas{display:block;width:100%;height:267px;cursor:crosshair;touch-action:none}
+#nativeNow{color:#086d63;font-weight:600}#nativeLink{color:#086d63;border-color:#98cfc6;font-size:13px}
+#paired{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:13px}
+#paired table{margin-top:5px}#paired td:not(:first-child),#paired th:not(:first-child){text-align:right}
 #hover{position:absolute;pointer-events:none;display:none;top:10px;background:#152b47ef;color:white;border-radius:6px;padding:8px 12px;font-size:12px;white-space:pre-line}
 #scrub{width:100%;display:block;accent-color:var(--blue);margin:6px 0 11px;height:15px}
 .buttons{flex-wrap:wrap;gap:7px}.buttons button{font-size:13px}.buttons select{padding:6px}.primary{color:white;background:var(--blue);border-color:var(--blue);min-width:83px;font-weight:600}.primary:hover{background:#194cbe}
@@ -55,8 +58,9 @@ details{margin-top:16px;color:var(--soft);font-size:13px}summary{cursor:pointer;
 </div>
 <section class="box chart">
 <div class="stathead"><div class="flex"><h2>风险与卡顿时间线</h2><span class="pill" id="scope"></span></div>
-<div class="legend"><span style="--color:#344b70" id="legend">实际卡顿</span><span style="--color:#088677">命中</span><span style="--color:#e28c31">误报</span><span style="--color:#db5268">漏报</span><span style="--color:#c3cbd6">不计分</span></div></div>
-<div class="graph"><canvas id="plot" aria-label="风险分、标注和模型判断时间轴，可点击定位"></canvas><div id="hover"></div></div>
+<div class="legend"><span style="--color:#245de0">ModernTCN</span><span style="--color:#008373">原始 QoE</span><span style="--color:#344b70" id="legend">实际卡顿</span><span style="--color:#088677">命中</span><span style="--color:#e28c31">误报</span><span style="--color:#db5268">漏报</span><span style="--color:#c3cbd6">不计分</span></div></div>
+<div class="graph"><canvas id="plot" aria-label="ModernTCN、原始 Wi-Fi QoE 与播放标注时间轴，可点击定位"></canvas><div id="hover"></div></div>
+<div class="stathead"><span id="nativeNow"></span><small id="coverage"></small><button id="nativeLink" hidden>查看淘宝直播双曲线</button></div>
 <input id="scrub" type="range" min="0" value="0" aria-label="按日志秒定位">
 <div class="buttons"><button class="primary" id="play">▶　播放</button><button id="prev" title="左方向键">−1 秒</button><button id="next" title="右方向键">+1 秒</button>
 <select id="rate" aria-label="播放速度"><option value="1">1× 原速</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option></select>
@@ -66,12 +70,16 @@ details{margin-top:16px;color:var(--soft);font-size:13px}summary{cursor:pointer;
 <div class="two">
 <section class="box"><div class="stathead"><h2>整段对照</h2><small id="count"></small></div>
 <div class="numbers" id="metrics"></div>
+<div id="paired" hidden><div class="stathead"><b>同秒对照</b><small id="pairedCount"></small></div>
+<div style="overflow:auto"><table><thead><tr><th>来源</th><th>报差秒数</th><th>召回率</th><th>精确率</th><th>误报率</th></tr></thead><tbody id="pairedRows"></tbody></table></div></div>
 <div class="table"><table><thead><tr><th>定位时间</th><th>事件</th><th>时长</th><th>报差 / 可判秒</th><th>对照</th></tr></thead><tbody id="events"></tbody></table></div>
 </section>
 <section class="box"><div class="stathead"><h2>这一秒的观测</h2><small id="poll"></small></div>
 <p class="note" id="rx"></p><div class="signals" id="signals"></div><p class="note" id="fields"></p></section>
 </div>
 <details><summary>怎样读这张图</summary>
+<p>绿色曲线展示 Wi-Fi 通道 AdaBoost 的 NProba 除以 1000。下方“原始”轨道按日志 NisPsSlow 标出判定，配色与模型轨道相同，空白表示没有判定。每秒只取最后一次，半秒模式显示最近完整秒。两条曲线使用不同判定标准，橙色阈值线仅适用于 ModernTCN。原始 QoE 不参与模型输入。</p>
+<p>同秒对照只统计两者都有分数或判定、且有有效播放标注的整秒。游戏时延与候选事件只比较报差次数和分歧，不计算播放指标。原始慢网与实际播放卡顿的含义不同。</p>
 <p>常规回放的每一格表示从所示时刻开始的 1 秒。半秒更新模式按出分时刻展示，前后两次窗口重叠半秒。播放时等到一秒结束才可得到该秒结果。第 3 秒是从图上时刻加 3 秒后的那一秒，实际提前量约 2 秒。风险分越高越容易报差，分数没有校准成真实概率。</p>
 <p>播放缓冲或画面冻结是对照依据。已核实的业务窗口内，其他可用秒近似算正常。未确认、排除时段或缺失的结果无需判断对错。高延迟只作为游戏的替代指标，候选暂停和域名解析异常不能等同于播放卡顿。</p>
 <p>回测结果来自各自留出的场景或日期，按秒对照模型本身。当前权重回放使用全量重训的模型及断开规则，在开发案例上可能看过训练样本。横线代表无数据，不能解释成零。接收包数和下行流量是主接口的总量，不能单独代表前台应用。</p>
@@ -93,12 +101,32 @@ const stamp=k=>new Date(Date.parse(c.start.replace(" ","T")+"Z")+k*(half?500:100
 const groupMap={};
 data.forEach((item,j)=>{
  if(!groupMap[item.split]){const g=document.createElement("optgroup");g.label=sources[item.split];$("case").append(g);groupMap[item.split]=g}
- groupMap[item.split].append(new Option(item.title,j));
+ groupMap[item.split].append(new Option(item.title+(item.qoe.some(Boolean)?" · QoE":""),j));
 });
-function outcome(k){
- if(!rows[k])return "unknown";
+function outcome(k,bad=rows[k]?.[1]){
+ if(bad==null)return "unknown";
  if(c.truth[k]<0||probe)return "skip";
- return c.truth[k]?(rows[k][1]?"tp":"fn"):(rows[k][1]?"fp":"tn");
+ return c.truth[k]?(bad?"tp":"fn"):(bad?"fp":"tn");
+}
+const nativeText=q=>q?(q[1]?"慢":"正常")+(q[2]==null?"":" · "+(q[2]/1000).toFixed(3)):"—";
+const example=data.findIndex(item=>item.name==="taobao_w1"&&item.qoe.some(Boolean));
+function compareNative(){
+ const available=c.qoe.filter(Boolean).length;
+ const paired=c.qoe.flatMap((q,k)=>q&&rows[k]?.[0]!=null&&(probe||game||c.truth[k]>=0)?[k]:[]);
+ const diff=paired.filter(k=>c.qoe[k][1]!==rows[k][1]).length;
+ $("nativeLink").hidden=!!available||example<0;
+ $("coverage").textContent=!available?"该场景未记录原始 QoE":half?"原始 QoE 取最近完整秒":
+   "原始判定 "+available+" / "+n+" 秒　·　"+(game||probe?"共同出分 ":"共同计分 ")+paired.length+" 秒　·　判断不同 "+diff+" 秒";
+ $("paired").hidden=half||probe||game||!paired.length;
+ if($("paired").hidden)return;
+ $("pairedCount").textContent="共同计分 "+paired.length+" 秒　·　排除缺测和无效标注";
+ const positives=paired.filter(k=>c.truth[k]===1).length;
+ function line(name,bad){
+  const flagged=paired.filter(bad);
+  const tp=flagged.filter(k=>c.truth[k]===1).length;
+  return "<tr><td>"+[name,flagged.length,pct(tp,positives),pct(tp,flagged.length),pct(flagged.length-tp,paired.length-positives)].join("</td><td>")+"</td></tr>";
+ }
+ $("pairedRows").innerHTML=line("ModernTCN",k=>rows[k][1])+line("原始 QoE",k=>c.qoe[k][1]);
 }
 function actual(k){
  if(probe)return c.truth[k]===1?"候选事件":"无标注";
@@ -119,7 +147,7 @@ function refresh(){
    const offset=(Date.parse(points.start.replace(" ","T")+"Z")-Date.parse(c.start.replace(" ","T")+"Z"))/1000-1;
    const mapField=key=>points.rows.map((_,k)=>c[key][Math.floor(offset+k/2)]??null);
    c={...c,truth:points.truth,start:points.start,events:points.events,states:mapField("states"),
-      info:mapField("info"),rx:mapField("rx"),fast:points.rows.map(()=>null)};
+      info:mapField("info"),rx:mapField("rx"),qoe:mapField("qoe"),polls:mapField("polls"),fast:points.rows.map(()=>null)};
  }
  n=c.truth.length;
  if(half!==wasHalf)i=half?2*i:Math.floor(i/2);
@@ -159,7 +187,8 @@ function refresh(){
    tr.cells[1].textContent=kinds[kind]||(game?"延迟超标":kind);
    tr.querySelector("button").onclick=()=>seek(Math.floor(a));$("events").append(tr);
  });
- document.querySelector("thead th:nth-child(4)").textContent=half?"报差 / 可判次":"报差 / 可判秒";
+ $("events").closest("table").querySelector("thead th:nth-child(4)").textContent=half?"报差 / 可判次":"报差 / 可判秒";
+ compareNative();
  $("count").textContent=probe?"未计分 · "+n+" 秒":"计分 "+(tp+fp+fn+tn)+" / "+n+(half?" 次":" 秒");
  $("metrics").innerHTML=probe?stat("候选段",events.length)+stat("有报差",hits+" 段")+stat("全窗报差",rows.filter(r=>r?.[1]).length+" 秒")+stat("缺少输出",counts.unknown+" 秒"):
  stat("命中段数",hits+" / "+events.length)+stat(half?"卡顿点召回率":"卡顿秒召回率",pct(tp,tp+fn))+stat("报差精确率",pct(tp,tp+fp))+stat(half?"正常点误报率":"正常秒误报率",pct(fp,fp+tn));
@@ -176,6 +205,7 @@ function render(){
  for(let k=0;k<events.length;k++)$("events").children[k].classList.toggle("active",k===j);
  $("evidence").textContent=j>=0?(kinds[events[j][2]]||(game?"时延超标":"事件"))+" · 第 "+(j+1)+" 段":probe?"其余秒未知":y<0?"不计入指标":game?"时延低于 100 ms":"业务窗口内近似正常";
  set("pred",!r?"未知":r[1]?"差":"好",!r?"dim":r[1]?"bad":"good");
+ $("nativeNow").textContent="原始 Wi-Fi QoE　"+nativeText(c.qoe[i])+(!half&&c.qoe[i]?"　"+stamp(i)+"."+String(c.qoe[i][0]).padStart(3,"0"):"");
  $("score").textContent=!r?(y<0&&!probe?"该秒未计分":"没有有效结果"):r[0]===null?"主接口已断开":"风险分 "+r[0].toFixed(3);
  const labels={tp:"命中",tn:"一致",fp:"误报",fn:"漏报",skip:"不计分",unknown:"不计分"};
  set("verdict",labels[state],{tp:"good",tn:"good",fp:"warn",fn:"bad"}[state]||"dim");
@@ -183,7 +213,7 @@ function render(){
  $("ahead").textContent=(half?"预测窗口 · ":"第 3 秒 · ")+stamp(i+(half?4:3));
  set("future",r?.[3]==null?"未知":r[3]?"差":"好",r?.[3]==null?"dim":r[3]?"bad":"good");
  $("risk").textContent=r?.[2]==null?"没有预测":"分数 "+r[2].toFixed(3)+" / 阈值 "+threshold[1].toFixed(2);
- $("poll").textContent=c.states[i]===2?"已断开":!x?"无有效轮询":x[9]?"距轮询 "+x[9]+" 秒":"本秒轮询";
+ $("poll").textContent=c.states[i]===2?"已断开":!x?"无有效轮询":x[9]?"距轮询 "+x[9]+" 秒":"本秒轮询 "+(c.polls[i]!=null?c.polls[i]+" 次":"");
  const value=(key,suffix="")=>x?.[key]==null?"—":x[key]+suffix;
  const rate=x?.[0]==null?"—":x[0]>=1048576?(x[0]/1048576).toFixed(2)+" MiB/s":(x[0]/1024).toFixed(1)+" KiB/s";
  const rx=c.rx[i],fast=c.fast[i];
@@ -206,16 +236,20 @@ function draw(){
  const x=k=>left+(k-lo)*width/len, y=v=>139-v*117;
  function line(a,b,c,e,color,dash=[]){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,e);ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([])}
  for(const v of [1,.5,0]){if(Math.abs(v-threshold[0])>.115)ctx.fillText(v.toFixed(1),6,y(v)+4);line(left,y(v),left+width,y(v),"#e4ecf4")}
- ctx.fillText("标注",6,167);ctx.fillText("模型",6,195);
+ ctx.fillText("标注",6,167);ctx.fillText("模型",6,195);ctx.fillText("原始",6,223);
  let ticks=half?Math.max(2,Math.floor(width/135)):w>750?6:w>480?4:2;
  for(let j=0;j<=ticks;j++){
   const k=lo+Math.round((len-1)*j/ticks),cx=x(k+.5);
-  line(cx,21,cx,202,"#e7edf5");ctx.textAlign=j===0?"left":j===ticks?"right":"center";ctx.fillText(stamp(k),cx,224)
+  line(cx,21,cx,230,"#e7edf5");ctx.textAlign=j===0?"left":j===ticks?"right":"center";ctx.fillText(stamp(k),cx,252)
  }
  ctx.textAlign="left";const step=width/len;
  for(let k=lo;k<hi;k++){
   ctx.fillStyle=c.truth[k]===1?"#344b70":c.truth[k]<0?"#c3cbd6":"#eaf0f6";ctx.fillRect(x(k),154,step+.35,17);
   ctx.fillStyle=probe&&rows[k]?.[1]?"#245de0":colors[classes[k]];ctx.fillRect(x(k),182,step+.35,17);
+  if(c.qoe[k]){
+   const bad=c.qoe[k][1];
+   ctx.fillStyle=probe&&bad?"#008373":colors[outcome(k,bad)];ctx.fillRect(x(k),210,step+.35,17);
+  }
  }
  const fill=ctx.createLinearGradient(0,20,0,139);
  fill.addColorStop(0,"#3f85ff44");fill.addColorStop(1,"#3f85ff07");
@@ -227,13 +261,22 @@ function draw(){
   ctx.lineTo(x(k),139);ctx.lineTo(x(a),139);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
  }
  line(left,y(threshold[0]),left+width,y(threshold[0]),"#ac6009",[5,4]);
+ ctx.lineWidth=1.9;
+ for(let k=lo;k<hi;k++){
+  if(c.qoe[k]?.[2]==null)continue;
+  const cy=y(c.qoe[k][2]/1000);
+  if(k>lo&&c.qoe[k-1]?.[2]!=null)line(x(k-.5),y(c.qoe[k-1][2]/1000),x(k+.5),cy,"#008373");
+  ctx.fillStyle="#008373";ctx.beginPath();ctx.arc(x(k+.5),cy,step>8?2.1:1,0,Math.PI*2);ctx.fill();
+ }
+ ctx.lineWidth=1;
  ctx.fillStyle="#915311";ctx.fillText(threshold[0].toFixed(2),5,y(threshold[0])+4);
  ctx.fillStyle="#8738c3";
  for(let k=lo;k<hi;k++)if(c.fast[k]?.[1]===1)ctx.fillRect(x(k),201,Math.max(step,2),4);
- const cursor=x(i+.5);line(cursor,16,cursor,204,"#102f55");
+ const cursor=x(i+.5);line(cursor,16,cursor,230,"#102f55");
  const bw=half?92:64,box=Math.min(w-bw-4,Math.max(left,cursor-bw/2));ctx.fillStyle="#142e50";ctx.fillRect(box,0,bw,18);
  ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(stamp(i),box+bw/2,13);ctx.textAlign="left";
  if(rows[i]?.[0]!=null){ctx.beginPath();ctx.arc(cursor,y(rows[i][0]),4.5,0,Math.PI*2);ctx.fillStyle="#245de0";ctx.fill();ctx.strokeStyle="white";ctx.stroke()}
+ if(c.qoe[i]?.[2]!=null){ctx.beginPath();ctx.arc(cursor,y(c.qoe[i][2]/1000),4,0,Math.PI*2);ctx.fillStyle="#008373";ctx.fill();ctx.strokeStyle="white";ctx.stroke()}
 }
 function pause(){playing=false;$("play").textContent="▶　播放"}
 function seek(k){pause();i=k;render()}
@@ -246,6 +289,7 @@ function tick(){
 $("play").onclick=()=>{if(playing)return pause();if(i===n-1)seek(0);playing=true;offset=i;origin=performance.now();$("play").textContent="Ⅱ　暂停";tick()};
 $("rate").onchange=()=>{offset=i;origin=performance.now()};
 $("case").onchange=()=>{pause();i=0;refresh()};
+$("nativeLink").onclick=()=>{$("case").value=example;$("case").onchange()};
 $("source").onchange=()=>{pause();refresh()};
 document.querySelectorAll("[data-model]").forEach(b=>b.onclick=()=>{pause();m=+b.dataset.model;refresh()});
 $("scrub").oninput=()=>seek(+$("scrub").value);
@@ -259,7 +303,7 @@ function at(e){return Math.min(hi-1,Math.max(lo,Math.floor(lo+(e.clientX-canvas.
 canvas.onpointerdown=e=>{seek(at(e));$("hover").style.display="none"};
 canvas.onpointermove=e=>{
  const k=at(e),r=rows[k],h=$("hover");
- h.textContent=stamp(k)+"  ·  "+actual(k)+"\n"+(r?(r[1]?"差":"好")+"   "+(r[0]?.toFixed(3)??"已断开"):"无结果");
+ h.textContent=stamp(k)+"  ·  "+actual(k)+"\nModernTCN　"+(r?(r[1]?"差":"好")+"   "+(r[0]?.toFixed(3)??"已断开"):"无结果")+"\n原始 QoE　"+nativeText(c.qoe[k]);
  h.style.display="block";h.style.left=Math.min(canvas.clientWidth-h.offsetWidth,Math.max(0,e.clientX-canvas.getBoundingClientRect().left+10))+"px";
 };
 canvas.onpointerleave=()=>$("hover").style.display="none";

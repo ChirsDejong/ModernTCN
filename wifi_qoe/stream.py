@@ -4,7 +4,7 @@ import heapq
 import re
 from collections import deque
 from datetime import datetime, timedelta
-from itertools import groupby
+from itertools import groupby, pairwise
 from math import log1p
 from pathlib import Path
 
@@ -23,6 +23,7 @@ HILOG = ("rssi", "load", "snr", "ul_delay", "tx_speed", "rx_speed", "poll_age",
 FUSED = HILOG + KMSG_FIELDS
 CALLBACK = re.compile(rb"OnConnectChangedCallBack status:([12]), code=\d+, bssid=([^,]+),\s+instId=([01])")
 LINKED = re.compile(rb"AfterApLinkedprocess, Receive bssid=(\S+) m_instId = ([01])")
+INTERFACE = re.compile(rb"(?:ifName|ifaceName|iface)\s*[:=]\s*(wlan\d+)\b")
 
 
 def seconds(value):
@@ -31,6 +32,15 @@ def seconds(value):
 
 def wall(t):
     return (EPOCH + timedelta(seconds=int(t))).isoformat(" ")
+
+
+def native_qoe(line, data):
+    """Wi-Fi channel decision only. The app and cellular classifiers are separate."""
+    if (b"AdaBoostPredict# Ada,index:2," not in line or b"rssi" not in data
+            or data.get(b"NisPsSlow") not in (b"0", b"1")):
+        return None
+    score = data.get(b"NProba", b"")
+    return int(data[b"NisPsSlow"]), int(score) if score.isdigit() and int(score) <= 1000 else None
 
 
 def buckets(streams, source, on_signal=None, half=False):
@@ -86,7 +96,7 @@ def buckets(streams, source, on_signal=None, half=False):
                 # A radio switch can jump to another counter bank even on the same BSSID.
                 link = (line.split(b"bssid:", 1)[1].split(b",", 1)[0], data.get(b"networkId"),
                         data.get(b"freq"), data.get(b"wifiLinkType"))
-                iface = re.search(rb"(?:ifName|ifaceName|iface)\s*[:=]\s*(wlan\d+)\b", line)
+                iface = INTERFACE.search(line)
                 if link[0] == interfaces.get(b"1") or (iface and iface[1] != b"wlan0"):
                     continue
                 main = link[0] == interfaces.get(b"0") or iface is not None
@@ -107,6 +117,12 @@ def buckets(streams, source, on_signal=None, half=False):
                         on_signal(current, line, bucket)
             elif b"AdaBoostPredict# Ada" in line and b",index:2," in line and b",rssi:" in line:
                 data = dict(NUMBERS.findall(line))
+                # Separate display evidence, including decisions with no usable RTT.
+                decision = native_qoe(line, data)
+                if decision is not None and line[15:18].isdigit():
+                    ms = int(line[15:18])
+                    if "qoe" not in bucket or ms >= bucket["qoe"][0]:
+                        bucket["qoe"] = (ms, *decision)
                 rtt = float(data.get(b"rtt", 0))
                 if 0 < rtt < 60000:
                     signature = tuple(float(data.get(k, -999)) for k in (b"rssi", b"chload", b"uldelay"))
@@ -190,12 +206,18 @@ def primary(rows):
 
 def features(rows, *, state=None, on_disconnect=None):
     """Keep causal history. No polling means unknown, not good."""
+    for row, _ in observed_features(rows, state=state, on_disconnect=on_disconnect):
+        yield row
+
+
+def observed_features(rows, *, state=None, on_disconnect=None):
+    """Pair model inputs with their closed bucket for independent dashboard evidence."""
     if state is None:
         state = FeatureState()
     for t, b in primary(rows):
         if b.get("main_disconnect") and on_disconnect:
             on_disconnect(t)
-        yield state.update(t, b)
+        yield state.update(t, b), b
 
 
 class FeatureState:
@@ -206,30 +228,57 @@ class FeatureState:
         self.signatures = deque(maxlen=4)
         self.previous = self.last_poll = self.last_t = self.signal = None
 
+    @staticmethod
+    def frequent(samples):
+        # An isolated extra poll on a roam is common even in a 1 Hz log.
+        return sum(a[0] == b[0] and 0 < round(b[1] - a[1], 3) < 0.2
+                   for a, b in pairwise(samples)) >= 2
+
+    @staticmethod
+    def counter_rates(previous, polls):
+        """Keep the trained one-second scale for a burst of sub-200 ms polls."""
+        if not polls:
+            return None
+        samples = ([previous] if previous else []) + [(link, ts, counts) for link, ts, _, counts in polls]
+        if not FeatureState.frequent(samples):
+            samples = samples[-2:]
+        elif previous is None:
+            return None
+        elapsed = samples[-1][1] - samples[0][1]
+        if not 0.2 <= elapsed <= 4:
+            return None
+        # Even a temporary counter bank change invalidates the endpoint difference.
+        for a, b in pairwise(samples):
+            if a[0] != b[0] or a[1] > b[1] or any(x > y for x, y in zip(a[2], b[2])):
+                return None
+        return [(n - p) / elapsed for n, p in zip(samples[-1][2], samples[0][2])]
+
     def update(self, t, b):
         if self.last_t is None or t != self.last_t + 1:
             self.previous = self.last_poll = None
             self.signatures.clear()
             self.history.clear()
         self.last_t = t
-        delta = None
+        polls = b["polls"]
+        delta = self.counter_rates(self.previous, polls)
         retry = None
-        for link, ts, signal, counts in b["polls"]:
-            delta = None
-            if self.previous and self.previous[0] == link and 0.2 <= ts - self.previous[1] <= 4:
-                diff = [(n - p) / (ts - self.previous[1]) for n, p in zip(counts, self.previous[2])]
-                if min(diff) >= 0:
-                    delta = diff
+        if polls:
+            # Keep a high-rate burst together so early RTT matches survive until settlement.
+            signatures = [(s[0], s[1], s[3]) for _, _, s, _ in polls]
+            if self.frequent(polls):
+                self.signatures.append((t, signatures))
+            else:
+                self.signatures.extend((t, [sig]) for sig in signatures)
+            link, ts, signal, counts = polls[-1]
             self.previous = link, ts, counts
             retry = b["ai"].get(counts[:4])
-            self.signatures.append((t, (signal[0], signal[1], signal[3])))
             self.signal = signal
             self.last_poll = t
         if self.last_poll is None or t - self.last_poll > 4:
             self.history.clear()
             return t, None, b["down"]
         for signature, name, value in b["rtts"]:
-            if any(t - sec <= 2 and signature == sig for sec, sig in self.signatures):
+            if any(t - sec <= 2 and signature in group for sec, group in self.signatures):
                 b[name] = value
         rssi, load, snr, delay, tx_speed, rx_speed = self.signal
         rx, tx, rx_pps, tx_pps, fail = delta or (0,) * 5

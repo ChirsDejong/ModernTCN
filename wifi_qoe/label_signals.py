@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from .kmsg import wlan0_kmsg
-from .stream import primary, recordings
+from .stream import FeatureState, primary, recordings
 
 
 def extract(device: Path) -> dict[int, dict]:
@@ -18,18 +18,14 @@ def extract(device: Path) -> dict[int, dict]:
         last = t
         rx = kib = None
         k = {}
-        for link, stamp, _, counts in bucket["polls"]:
-            # Use the last main poll and its immediate predecessor, as in stream.features.
-            rx = kib = None
-            if not down and previous and link == previous[0]:
-                dt = round(stamp - previous[1], 3)
-                delta = [a - b for a, b in zip(counts, previous[2])]
-                if 0.2 <= dt <= 4 and min(delta) >= 0:
-                    rx = round(delta[2] / dt, 2)
-                    kib = round(delta[0] / dt / 1024, 2)
-            previous = None if down else (link, stamp, counts)
         if bucket["polls"]:
-            k = wlan0_kmsg(bucket.get("kernel", []), bucket["polls"][-1][2][:3])
+            rates = FeatureState.counter_rates(previous, bucket["polls"])
+            if not down and rates:
+                rx = round(rates[2], 2)
+                kib = round(rates[0] / 1024, 2)
+            link, stamp, signal, counts = bucket["polls"][-1]
+            previous = None if down else (link, stamp, counts)
+            k = wlan0_kmsg(bucket.get("kernel", []), signal[:3])
         result[t] = dict(rx=rx, kib=kib, scan=bool(bucket.get("scan")), down=down,
                          k=bool(k), kscan=k.get("k_scan_start", 0),
                          kms=k.get("k_scan_ms", 0), roam=k.get("k_roam", 0))

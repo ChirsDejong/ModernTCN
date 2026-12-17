@@ -6,7 +6,7 @@ import numpy as np
 
 from . import log_paths
 from .fast import ImmediateRx
-from .stream import FUSED, features, recordings, wall
+from .stream import FUSED, observed_features, recordings, wall
 
 
 WORK = Path(__file__).parent / "work"
@@ -40,8 +40,11 @@ def extract(root):
 
         rows = recordings(device, kernel if any(kernel.glob("hilog_kmsg.*")) else None,
                           on_signal=ImmediateRx(receive))
-        times, values, down = [], [], []
-        for t, x, disconnected in features(rows):
+        times, values, down, qoe, polls = [], [], [], [], []
+        for (t, x, disconnected), bucket in observed_features(rows):
+            polls.append(len(bucket["polls"]))
+            ms, slow, score = bucket.get("qoe", (-1, -1, None))
+            qoe.append((ms, slow, -1 if score is None else score))
             down.append(disconnected)
             times.append(t)
             values.append([np.nan] * len(FUSED) if x is None else x)
@@ -50,7 +53,8 @@ def extract(root):
             raise ValueError(f"{device.name} 没有可解析的 SignalPoll")
         dest = cache_name(device, root)
         quick = np.array([updates.get(t, (-1, -1)) for t in times], dtype=np.int16)
-        np.savez_compressed(dest, t=times, x=x, down=down, fields=FUSED, quick=quick)
+        np.savez_compressed(dest, t=times, x=x, down=down, fields=FUSED, quick=quick,
+                            qoe=np.asarray(qoe, dtype=np.int16), polls=polls)
         print(dest.stem, wall(times[0]), wall(times[-1]), "observed", len(times),
               "valid", np.isfinite(x[:, 0]).sum(), "k_station", np.nansum(x[:, FUSED.index("k_station")]),
               flush=True)

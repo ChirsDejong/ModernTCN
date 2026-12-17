@@ -16,7 +16,7 @@ from wifi_qoe.model import HERE
 from wifi_qoe.predict import Predictor
 from wifi_qoe.stream import seconds
 from wifi_qoe.test_label_signals import poll as main_poll
-from wifi_qoe.test_qoe import START, line, poll, raw
+from wifi_qoe.test_qoe import START, line, poll, raw, tenth
 
 
 class LiveTest(unittest.TestCase):
@@ -75,6 +75,45 @@ class LiveTest(unittest.TestCase):
                 self.assertEqual(row["score"], float(decision[1]))
                 self.assertEqual(row["future"], float(decision[3]))
         self.assertEqual(actual[-1]["state"], "down")
+
+    def test_native_qoe_is_same_second_only_and_never_changes_scores(self):
+        def decision(t, slow, score, ms):
+            message = f"QOE: AdaBoostPredict# Ada,index:2,NisPsSlow:{slow},NProba:{score},rssi:-65,rtt:0"
+            return line(t, message).replace(b".250", f".{ms}".encode())
+
+        clean = [START] + [poll(i, i*500) for i in range(4)]
+        lines = [*clean[:2], decision(0, 1, 663, 377), decision(0, 0, 250, 810),
+                 decision(0, 1, 713, 490), clean[2],
+                 decision(1, 1, 900, 330).replace(b"Ada,", b"Ada_app,"),
+                 decision(1, 1, 855, 400).replace(b"index:2", b"index:1"),
+                 decision(1, 2, 667, 500), clean[3], decision(2, 1, 1001, 301), clean[4],
+                 decision(3, 0, 0, 450)]
+        out = []
+        live_stream.phone_frames(filter(relevant, lines), 2026, self.model, threading.Event(), out.append, Mock())
+        settled = [r for r in out if not r.get("provisional")]
+        self.assertEqual([r.pop("qoe", None) for r in settled],
+                         [(810, 0, 250), None, (301, 1, None), (450, 0, 0)])
+        self.assertEqual(settled, list(live_stream.frames(live_stream.features(raw(clean)), self.model)))
+
+    def test_each_100ms_poll_can_preview_without_advancing_model_history(self):
+        session = live.Session("usb", self.model, HERE)
+        lines = [START] + [tenth(i) for i in range(30)]
+        out = []
+        live_stream.phone_frames(iter(lines), 2026, self.model, session.cancel, out.append, session.quick)
+        preview = [r for r in out if r.get("provisional")]
+        self.assertEqual([r["poll_ms"] for r in preview], list(range(0, 1000, 100))*2)
+        self.assertEqual([r["rx"] for r in preview], [(i*i - (i-10)**2)*100 for i in range(10, 30)])
+        self.assertEqual(session.snapshot()["quick"]["interval"], 100)
+        sparse = [START, tenth(9), tenth(19), tenth(29)]
+        self.assertEqual([r for r in out if not r.get("provisional")],
+                         list(live_stream.frames(live_stream.features(raw(sparse)), self.model)))
+
+    def test_comparison_demo_replays_actual_channel_output(self):
+        stop, rows = threading.Event(), []
+        with patch.object(stop, "wait", side_effect=lambda delay: delay > 2):
+            live_stream.demo(HERE / "demo_logs", self.model, stop, Mock(), rows.append, Mock(), Mock(), compare=True)
+        self.assertEqual(rows[0]["time"], "2026-11-19 19:59:56")
+        self.assertEqual(rows[0]["qoe"], (883, 1, 623))
 
     def test_hotspot_loses_upstream_while_wifi_stays_connected(self):
         session = live.Session("usb", self.model, HERE)

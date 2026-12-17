@@ -24,6 +24,8 @@
 
 ## 高频输入和对照
 
+[100 ms SignalPoll 实验](CADENCE.md) 需要配套 Wi-Fi 服务。USB 可在新轮询到达时预判，原有模型、动态阈值和曲线按秒结算。回放选择标有“QoE”的场景，或在实时模拟中点击“淘宝直播 · QoE 对照”，可查看[原始 Wi-Fi 判定与分数](LIVE.md)。用新日志更新同一批案例时，依次运行 `python -m wifi_qoe.prepare` 和 `python -m wifi_qoe.panel`，旧缓存没有原始判定字段。
+
 [动态阈值与前台视频操作实验](ADAPTIVE.md) 使用 `--adaptive`，保留 hilog 风险分并逐秒打印两个阈值。离线回放可用 `--activity` 提供明确的亮灭屏和暂停、播放操作。实时面板的 USB 和模拟模式默认按动态阈值判定，固定阈值仅供对照。命令行回放默认仍用固定阈值。
 
 ```powershell
@@ -47,7 +49,7 @@ $xt = '.\wifi_qoe\demo_logs\capture_02'
 & $py -m wifi_qoe.iterate --add .\new_labels.csv --out wifi_qoe\work\exp01
 ```
 
-新目录保存两张标注表、数值缓存、三组训练结果和 `results\replay.html`。新面板只包含本次数据计算的三组模型与主接口快提示。专项实验依赖指定对照场景，不会自动挪用旧数据。若单独更新本仓回放，先按下方步骤更新主结果，按需执行 `wifi_qoe.rx_study`、`wifi_qoe.relative`、`wifi_qoe.half_second` 重新统计专项结果，最后执行 `& $py -m wifi_qoe.panel`。如果更换数据集，优先用独立目录流程。
+新目录保存两张标注表、数值缓存、三组训练结果和 `results\replay.html`。新面板包含本次数据计算的三组模型、主接口快提示和日志中可用的原始 QoE 判定。专项实验依赖指定对照场景，不会自动挪用旧数据。若单独更新本仓回放，先按下方步骤更新主结果，按需执行 `wifi_qoe.rx_study`、`wifi_qoe.relative`、`wifi_qoe.half_second` 重新统计专项结果，最后执行 `& $py -m wifi_qoe.panel`。如果更换数据集，优先用独立目录流程。
 
 ## 直接运行
 

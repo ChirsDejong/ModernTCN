@@ -11,7 +11,7 @@ from . import hdc, label_signals, prelabel
 from .data import cases
 from .fast import ImmediateRx
 from .half_second import overlap, stamp
-from .stream import FUSED, HILOG, buckets, features, file_streams, recordings, seconds
+from .stream import FUSED, HILOG, buckets, file_streams, observed_features, recordings, seconds
 
 
 DEMO = Path(__file__).resolve().parent / "demo_logs"
@@ -29,6 +29,8 @@ ALLOWED = {
         rb"AIWifiInfo:txRate:\d+,rxBytes:\d+,txBytes:\d+,rxPackets:\d+,txPackets:\d+,"
         rb"txPpduRetryCnt:\d+,ppduPer:\d+(?:\.\d+)?|"
         rb"AdaBoostPredict# Ada(?:_app)?,index:2,rssi:-\d+,chload:\d+,uldelay:\d+,rtt:\d+|"
+        rb"AdaBoostPredict# Ada,index:2,NisPsSlow:[01],(?:NProba:(?:\d{1,3}|1000),)?"
+        rb"rssi:-\d+(?:,chload:\d+,uldelay:\d+,rtt:\d+)?|"
         rb"wlan0: (?:Event SCAN_STARTED|State: changed|CTRL-EVENT-(?:DIS)?CONNECTED)|"
         rb"AVCODEC_JANK_FAULT LAST_FLUSH_TIME:\d+#DURATION:\d+|"
         rb"\d+ 0 I X/App\d+/(?:TBPlayer: \[log_\d+\] kCore(?:Paused|Release|Error|BufferingStarted|"
@@ -56,8 +58,13 @@ def privacy_check(path):
     return count
 
 
-def features_by_time(raw, fields):
-    return {t: (None if x is None else x[:len(fields)], down) for t, x, down in features(raw)}
+def features_by_time(raw, fields, native=None):
+    result = {}
+    for (t, x, down), bucket in observed_features(raw):
+        result[t] = (None if x is None else x[:len(fields)], down)
+        if native is not None and "qoe" in bucket:
+            native[t] = bucket["qoe"]
+    return result
 
 
 def mock_input(path, session):
@@ -83,14 +90,15 @@ def extract(device, sessions):
     def receive(at, ts, bps, pps, status):
         t = seconds(f"{sessions[0]['window_start'][:4]}-{at}")
         quick[int(t)].append((t, ts, bps, pps, status))
-    normal = features_by_time(recordings(device, on_signal=ImmediateRx(receive)), HILOG)
+    native = {}
+    normal = features_by_time(recordings(device, on_signal=ImmediateRx(receive)), HILOG, native)
     kernel = device / "kmsg" if any((device / "kmsg").glob("hilog_kmsg.*")) else None
     fused = features_by_time(recordings(device, kernel), FUSED)
     halves = buckets(file_streams(device / "hilog", "hilog.*.txt"), "hilog", half=True)
     even, odd = tee(overlap(halves))
     half = features_by_time(((t, b) for t, b in even if t % 1 == 0), HILOG)
     half.update(features_by_time(((t, b) for t, b in odd if t % 1 != 0), HILOG))
-    result = dict(hilog=normal, fused=fused, half=half, quick=quick,
+    result = dict(hilog=normal, fused=fused, half=half, quick=quick, qoe=native,
                   context=label_signals.extract(device), player=prelabel.extract(device))
     for r in sessions:
         if r["session"] == "ecnu_roam_pm_video":
@@ -103,7 +111,7 @@ def compare(r, ref, sample):
     start, end = map(seconds, (r["window_start"], r["window_end"]))
     lo, hi = floor(start), ceil(end)
     wrong = {}
-    for mode in ("hilog", "fused", "half", "quick", "context", "mock"):
+    for mode in ("hilog", "fused", "half", "quick", "qoe", "context", "mock"):
         if mode == "mock" and name != "ecnu_roam_pm_video":
             continue
         a, b = ref[mode], sample[mode]

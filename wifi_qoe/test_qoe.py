@@ -25,6 +25,12 @@ def poll(sec, rx, bssid="ab", network=3):
                 f"txBytes:40,rxBytes:{rx},txFailed:0,txPackets:2,rxPackets:5")
 
 
+def tenth(i):
+    return (poll(i // 10, i*i*100).replace(b".250", f".{i%10}00".encode())
+            .replace(b"rxPackets:5", f"rxPackets:{i}".encode())
+            .replace(b"ulDelay:4", f"ulDelay:{i}".encode()))
+
+
 START = line(0, "OnConnectChangedCallBack status:1, code=0, bssid=ab, instId=0")
 
 
@@ -37,6 +43,23 @@ def vector(lines):
 
 
 class StreamTest(unittest.TestCase):
+    def test_100ms_polls_keep_second_rates_and_early_rtt_match(self):
+        lines = [START] + [tenth(i) for i in range(29)]
+        lines.insert(14, line(1, "AdaBoostPredict# Ada,index:2,rssi:-65,chload:500,uldelay:10,rtt:42"))
+        rows = [dict(zip(FUSED, x)) for _, x, _ in features(raw(lines))]
+        self.assertEqual([r["has_delta"] for r in rows], [0, 1, 1])
+        self.assertAlmostEqual(rows[1]["rx"], log1p((36100 - 8100) / 1.0))
+        self.assertAlmostEqual(rows[2]["rx"], log1p((78400 - 36100) / 0.9), places=6)
+        self.assertAlmostEqual(rows[2]["rx_pps"], log1p(10), places=6)
+        self.assertAlmostEqual(rows[1]["rtt"], log1p(42))
+
+    def test_100ms_polls_cannot_hide_intermediate_counter_reset_or_radio_switch(self):
+        for broken in (tenth(15).replace(b"rxBytes:22500", b"rxBytes:0"),
+                       tenth(15).replace(b"rssi:", b"freq:2412,rssi:")):
+            lines = [START] + [broken if i == 15 else tenth(i) for i in range(30)]
+            rows = [x[FUSED.index("has_delta")] for _, x, _ in features(raw(lines))]
+            self.assertEqual(rows, [0, 0, 1])
+
     def test_primary_only_even_when_other_link_is_busier(self):
         lines = [START, line(0, "AfterApLinkedprocess, Receive bssid=cd m_instId = 1"),
                  poll(0, 100), poll(0, 800, "cd", 0), poll(1, 105), poll(1, 30000, "cd", 0),

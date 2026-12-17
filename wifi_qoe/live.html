@@ -35,7 +35,9 @@ small,.muted{color:var(--muted);font-size:12px}#connection{font-weight:650;displ
 .hero .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid #385069}
 .split b{display:block;font-size:18px;margin-top:3px;white-space:nowrap}.hero .warn{color:#ffc17c}
 .bar{justify-content:space-between;flex-wrap:wrap;gap:6px}.legend{gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend span{display:inline-flex;gap:5px;align-items:center}
-#chart{width:100%;height:210px;display:block;margin-top:9px}
+#chart{width:100%;height:235px;display:block;margin-top:9px}
+#native{font-size:13px;margin-top:8px;color:#086d63}
+#compare{color:#086d63;border-color:#98cfc6}
 .chart-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .legend i.reference{width:15px;height:0;border-radius:0;border-top:2px dashed #879aab}
 #comparison{border-top:1px solid var(--edge);margin-top:10px;padding-top:9px;font-size:13px}
@@ -67,7 +69,7 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <span id="connection" role="status" class="quiet">正在启动</span>
 <select id="device" aria-label="选择 USB 设备"><option value="">自动检测 USB</option></select>
 <button id="usb" class="blue">开始监听</button><button id="stop">停止</button>
-<button id="demo">模拟手机</button><button id="cable" hidden>模拟拔线</button>
+<button id="demo">模拟手机</button><button id="compare" hidden>淘宝直播 · QoE 对照</button><button id="cable" hidden>模拟拔线</button>
 <button id="root" class="right" disabled>请求调试 root</button>
 </div>
 <p id="note">正在连接本机服务。</p><small id="baseline"></small><p id="alert" role="alert"></p>
@@ -97,9 +99,10 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 </section>
 <section class="box">
 <div class="bar"><h2>最近 120 秒</h2>
-<div class="legend"><span><i style="color:#245edb"></i>当前风险</span><span><i style="color:#d08122"></i>动态阈值</span><span><i class="reference"></i>固定基准</span><span><i style="color:#d85266"></i>判差</span></div></div>
-<canvas id="chart" aria-label="最近两分钟卡顿风险随日志时间变化"></canvas>
+<div class="legend"><span><i style="color:#245edb"></i>ModernTCN</span><span><i style="color:#008373"></i>原始 QoE</span><span><i style="color:#d08122"></i>动态阈值</span><span><i class="reference"></i>固定基准</span><span><i style="color:#d85266"></i>判差</span></div></div>
+<canvas id="chart" aria-label="最近两分钟 ModernTCN 和原始 Wi-Fi QoE 分数与判差对照"></canvas>
 <div class="chart-note"><small id="summary">等待有效的主接口信号</small><small id="duration">每秒滚动更新</small></div>
+<div class="bar" id="native"><b id="nativeNow"></b><small id="agreement"></small></div>
 <div class="bar" id="comparison"><span class="muted">固定阈值对照</span><span id="fixedNow"></span><span id="fixedFuture"></span><span id="calibration" class="muted"></span></div>
 </section>
 </div>
@@ -114,7 +117,7 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <div class="lower">
 <section class="box">
 <div class="bar"><h2>最近判断</h2><small id="historyHint">按手机日志时间倒序</small></div>
-<div class="twrap"><table><thead><tr><th>时间</th><th>体验</th><th>风险分</th><th>动态阈值</th><th>第 3 秒</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
+<div class="twrap"><table><thead><tr><th>时间</th><th>体验</th><th>风险分</th><th>原始 QoE</th><th>动态阈值</th><th>第 3 秒</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
 <div id="empty">连接后将显示最近 6 条判断。</div>
 </section>
 <section class="box">
@@ -125,16 +128,18 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <div><dt>日志来源</dt><dd id="route">—</dd></div>
 <div><dt>筛选日志 / 原始轮询</dt><dd id="lines">—</dd></div>
 <div><dt>最近主接口更新</dt><dd id="poll">—</dd></div>
+<div><dt>主接口轮询间隔</dt><dd id="interval">—</dd></div>
 <div><dt>模型窗口</dt><dd>15 秒 · 15 个特征</dd></div>
 </dl>
 </section>
 </div>
 <details><summary>连接帮助与判断口径</summary>
+<p>绿色曲线为 Wi-Fi 通道原始 AdaBoost 的 NProba 除以 1000。下方两行分别显示 ModernTCN 和原始 QoE 的判定，红色表示判差。原始判定直接取 NisPsSlow，同一秒保留最后一次，缺测留空。两种分数的阈值和含义不同，原始判定只作对照。分歧仅统计两者都有输出的秒。</p>
 <p>当前风险分达到当时的动态阈值即判差。取最近 3 秒与此前最多 60 秒的收包、时延和信号情况比较，历史不足或缺少有效差分时沿用基础阈值。真机可在收到主接口轮询时预判，随后到达的时延等记录可能改变结果。主卡片、历史曲线、报差统计和计时只使用秒末判断。主接口断开会立即提示。</p>
 <p>将手机通过 USB 数据线接到电脑，在系统允许的情况下开启 USB 调试，并在手机上确认连接授权。若只有一台已授权设备，启动程序会自动尝试监听。多台时先选设备。停止后可重新连接。</p>
 <p>优先使用当前 shell 权限。只有支持调试 root 的系统才可通过按钮请求 hdc smode，手机调试服务可能短暂重连。没有权限或没有可用的主接口记录时，不作不卡判断。</p>
 <p>卡顿风险分不是实际概率。第 3 秒表示观测秒加 3 秒，扣除收集完整秒的时间后约有 2 秒提前量。主接口快提示来自连续低速收包，独立于模型分数。未取到数据时显示横线。网络 RTT 是数据往返时间，本机保留日志原值。</p>
-<p>USB 真机没有实时卡顿标注，页面展示模型判断和链路信号，未接入投屏。可看手机屏幕或自行录屏，再按设备时间补标。模拟模式从 holdout.csv 读取历史日志中播放器缓冲开始和结束的标注，标注只在模型出分后用于对照。模拟 root 仅是界面标识，不向设备发送命令。页面只接收数值、状态和脱敏设备标识，不保存原始 hilog。</p></details>
+<p>USB 真机没有实时卡顿标注，可自行录屏后按设备时间补标。模拟模式使用华师大复测或淘宝直播的历史播放标注，标注只在模型出分后用于对照。模拟 root 仅是界面标识，不向设备发送命令。页面只接收数值、状态和脱敏设备标识，不保存原始 hilog。</p></details>
 <footer>仅本机可见 · 不改 WiFi 策略 · 关闭全部监测页面 90 秒后服务退出</footer>
 </main>
 <script>
@@ -144,6 +149,7 @@ const quality={good:"不卡",bad:"疑似卡顿",down:"WiFi 已断开",unknown:"�
 const token="{{TOKEN}}";
 let prev="", busy=false, last=null, run=0, refresh, trial=null;
 const fmt=v=>v==null?"—":Number(v).toFixed(3);
+const nativeText=q=>q?(q[1]?"慢":"正常")+(q[2]==null?"":" "+fmt(q[2]/1000)):"—";
 const forecast=r=>r?.future==null?"—":r.forecast?"有风险":"低风险";
 const when=s=>s.slice(11);
 function metric(key,v,unit=""){
@@ -159,7 +165,7 @@ function draw(rows,baseCut){
  const canvas=$("chart"),w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
  canvas.width=w*d;canvas.height=h*d;
  const g=canvas.getContext("2d");g.scale(d,d);
- const left=31,width=w-41,base=h-39,top=15;
+ const left=41,width=w-55,base=h-59,top=15;
  const y=v=>base-v*(base-top);
  const unix=row=>Date.parse(row.time.replace(" ","T")+"Z")/1000;
  const end=rows.length?unix(rows.at(-1)):0;
@@ -185,12 +191,18 @@ function draw(rows,baseCut){
  g.textAlign="left";
  line(left,y(baseCut),w-10,y(baseCut),"#879aab",[5,4]);
  g.fillStyle="#61768b";g.fillText(baseCut.toFixed(2),0,y(baseCut)+3);
- let old=null;
+ g.fillText("模型",0,base+17);g.fillText("原始",0,base+31);
+ let old=null,prior=null;
  for(const r of rows){
   const t=unix(r);if(t<first)continue;
   const cx=x(t);
   g.fillStyle=r.state==="bad"||r.state==="down"?"#db5268":r.state==="unknown"?"#c4d0db":"#9cdccc";
-  g.fillRect(cx-width/(2*span),base+9,width/span+.5,6);
+  const band=Math.min(width/span,22);
+  g.fillRect(cx-band/2,base+9,band+.5,8);
+  if(r.qoe){
+   g.fillStyle=r.qoe[1]?"#db5268":"#9cdccc";
+   g.fillRect(cx-band/2,base+23,band+.5,8);
+  }
   if(r.score==null){old=null;continue}
   if(old&&unix(old)===t-1){
    const ox=x(t-1),a=y(old.score),b=y(r.score);
@@ -203,6 +215,15 @@ function draw(rows,baseCut){
   if(!old||t===end){g.fillStyle="#275ed8";g.beginPath();g.arc(cx,y(r.score),3.6,0,Math.PI*2);g.fill()}
   old=r
  }
+ for(const r of rows){
+  const t=unix(r);
+  if(t<first||r.qoe?.[2]==null){prior=null;continue}
+  const cy=y(r.qoe[2]/1000);
+  g.lineWidth=2;
+  if(prior&&unix(prior)===t-1)line(x(t-1),y(prior.qoe[2]/1000),x(t),cy,"#008373");
+  g.lineWidth=1;g.fillStyle="#008373";g.beginPath();g.arc(x(t),cy,t===end?3.5:1.6,0,Math.PI*2);g.fill();
+  prior=r;
+ }
  if(!rows.length){
   g.fillStyle="#718397";g.textAlign="center";g.font='14px "Microsoft YaHei"';g.fillText("连接手机或播放本地日志",left+width/2,y(.35));
  }
@@ -212,7 +233,7 @@ function renderUsb(s,state){
  $("timing").hidden=!live;
  const p=live&&state!=="down"?s.preview:null;
  $("preview").dataset.state=p?.state||"";
- $("previewTime").textContent=p?when(p.time):"";
+ $("previewTime").textContent=p?when(p.time)+"."+String(p.poll_ms).padStart(3,"0"):"";
  $("previewState").textContent=p?(p.state==="bad"?"有卡顿风险":"低风险"):state==="down"?"连接已断开":"等待有效轮询";
  $("previewState").className=p?.state==="bad"?"warn":p?"ok":"quiet";
  $("previewScore").textContent=p?"风险分 "+fmt(p.score)+(p.adaptive_ready?"　动态阈值 ":"　暂用基准 ")+fmt(p.threshold)+"　·　第 3 秒"+forecast(p):"";
@@ -238,12 +259,12 @@ function render(s){
  $("connection").textContent=states[s.phase]||"已停止";
  $("connection").className=active?(demo?"warn":"ok"):s.phase==="error"?"error":"quiet";
  $("note").textContent=s.note;
- $("baseline").textContent=demo?"对照来自 holdout.csv 的历史播放器标注。未标卡顿按近似正常核对，标注不参与预测。":"真机无实时卡顿标注，可人工对照手机画面。";
- const keylist=s.mode+JSON.stringify(s.devices);
+ $("baseline").textContent=demo?(s.compare?"淘宝直播参与过当前权重训练，仅供演示。离线回测可查看留组结果。":"对照来自 holdout.csv 的历史播放器标注。标注不参与预测。"):"真机无实时卡顿标注，可人工对照手机画面。";
+ const keylist=s.mode+s.compare+JSON.stringify(s.devices);
  if(prev!==keylist){
   prev=keylist;
   const menu=$("device");
-  menu.replaceChildren(new Option(demo?"Mate90 PM · 模拟":s.devices.length?"请选择设备":"自动检测 USB",""));
+  menu.replaceChildren(new Option(demo?(s.compare?"淘宝直播 · 模拟":"Mate90 PM · 模拟"):s.devices.length?"请选择设备":"自动检测 USB",""));
   for(const d of s.devices)menu.append(new Option(d.label,d.key));
   menu.value=s.selected&&s.devices.some(d=>d.key===s.selected)?s.selected:"";
  }
@@ -251,7 +272,9 @@ function render(s){
  $("cable").hidden=!demo||!["demo","unplugged"].includes(s.phase);
  $("cable").disabled=busy;
  $("cable").textContent=s.phase==="unplugged"?"模拟重连":"模拟拔线";
- $("demo").textContent=demo?"重新模拟":"模拟手机";
+ $("demo").textContent=demo?(s.compare?"华师大 · 模拟":"重新模拟"):"模拟手机";
+ $("compare").hidden=!demo;$("compare").disabled=busy;
+ $("compare").textContent=s.compare?"重新模拟淘宝直播":"淘宝直播 · QoE 对照";
  $("usb").textContent=demo?"连接 USB 真机":s.phase==="stopped"?"开始监听":active?"重新连接":"刷新连接";
  $("root").hidden=demo;
  $("root").disabled=busy||demo||s.phase==="stopped"||!s.selected||s.identity==="root"||$("device").value!==s.selected;
@@ -293,7 +316,8 @@ function render(s){
  $("route").textContent=demo?"原始 hilog · 模拟 USB":s.route||"—";
  $("lines").textContent=s.lines+" / "+s.polls;
  $("poll").textContent=s.poll_age==null?"未识别":s.poll_age.toFixed(1)+" 秒前";
- $("historyHint").textContent=demo?"历史播放器标注 · holdout.csv":"真机无实时标注 · 仅显示预测与观测";
+ $("interval").textContent=active&&s.quick?.interval!=null?s.quick.interval+" ms":"—";
+ $("historyHint").textContent=demo?"历史播放标注 · "+(s.compare?"cases.csv":"holdout.csv"):"真机无实时标注 · 仅显示预测与观测";
  $("lastCol").textContent=demo?"历史标注":"链路事件";
  let records=s.rows;
  if(records.length){
@@ -301,15 +325,20 @@ function render(s){
   records=records.filter(x=>time(records.at(-1))-time(x)<120000);
  }
  const valid=records.filter(x=>x.state!=="unknown");
+ const paired=records.filter(x=>x.score!=null&&x.qoe);
+ $("nativeNow").textContent="原始 Wi-Fi QoE　"+nativeText(r?.qoe)+(r?.qoe?"　"+when(r.time)+"."+String(r.qoe[0]).padStart(3,"0"):"");
+ $("agreement").textContent=paired.length?"共同出分 "+paired.length+" 秒　·　判断不同 "+paired.filter(x=>(x.state==="bad")!==!!x.qoe[1]).length+" 秒":
+    records.some(x=>x.qoe)?"暂无共同出分":"未收到原始 QoE 判定"+(demo&&!s.compare?"，可切换淘宝直播":"");
  $("summary").textContent=valid.length?"可判 "+valid.length+" 秒　·　报差 "+valid.filter(x=>["bad","down"].includes(x.state)).length+" 秒":"等待有效的主接口信号";
  $("duration").textContent=demo?"模拟手机 · 原速":active?"设备日志时间":"连接后每秒更新";
  draw(records,s.thresholds[0]);
  $("history").replaceChildren();$("empty").hidden=!!records.length;
  for(const x of records.slice(-6).reverse()){
   const tr=document.createElement("tr");
-  for(const [j,str] of [when(x.time),quality[x.state],fmt(x.score),fmt(x.threshold),forecast(x),x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"].entries()){
+  for(const [j,str] of [when(x.time),quality[x.state],fmt(x.score),nativeText(x.qoe),fmt(x.threshold),forecast(x),x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"].entries()){
    const td=document.createElement("td");td.textContent=str;
    if(j===1)td.className=x.state==="good"?"ok":x.state==="unknown"?"quiet":"error";
+   if(j===3&&x.qoe)td.className=x.qoe[1]?"error":"ok";
    tr.append(td);
   }
   $("history").append(tr);
@@ -343,7 +372,7 @@ async function control(action){
  finally{busy=false;sync()}
 }
 $("cable").onclick=()=>control(last.phase==="unplugged"?"replug":"unplug");
-for(const key of ["usb","stop","demo","root"])$(key).onclick=()=>control(key);
+for(const key of ["usb","stop","demo","compare","root"])$(key).onclick=()=>control(key);
 $("device").onchange=()=>{if(last)render(last)};
 window.onresize=()=>{if(last)render(last)};
 sync();

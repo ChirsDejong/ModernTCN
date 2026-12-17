@@ -2,19 +2,25 @@
 import argparse
 import csv
 import sys
+from collections import deque
 from datetime import datetime
 from pathlib import Path
 
 from .fast_rx import FastRx
-from .stream import buckets, file_streams, wall
+from .stream import FeatureState, buckets, file_streams, wall
 
 
 class ImmediateRx:
     def __init__(self, emit):
         self.emit = emit
-        self.rule = FastRx()
-        self.latest = self.previous = None
         self.down = False
+        self._reset()
+
+    def _reset(self):
+        self.rule = FastRx()
+        self.latest = self.previous = self.baseline = None
+        self.samples = deque()
+        self.frequent = False
 
     def __call__(self, t, line, bucket):
         at = line[:18].decode("ascii", errors="replace")
@@ -22,8 +28,7 @@ class ImmediateRx:
             if not self.down:
                 self.emit(at, None, None, None, "已断开")
             self.down = True
-            self.latest = self.previous = None
-            self.rule = FastRx()
+            self._reset()
             return
         if not bucket["polls"]:
             return
@@ -33,18 +38,25 @@ class ImmediateRx:
         same = self.latest and self.latest[0] == link and t - int(self.latest[1]) <= 4
         if not (main or same or counts[:4] in bucket["ai"]):
             return
-        if not same:
-            self.previous = None
-            self.rule = FastRx()
+        if not same or any(n < p for n, p in zip(counts, self.latest[2])):
+            self._reset()
         elif t != int(self.latest[1]):
             self.previous = self.latest
         self.latest = link, ts, counts
         self.down = False
         bps = pps = None
-        if self.previous:
-            dt = ts - self.previous[1]
-            delta = [a-b for a, b in zip(counts, self.previous[2])]
-            if 0.75 <= dt <= 1.5 and min(delta) >= 0:
+        # At 10 Hz the previous second's final poll can be only 100 ms old.
+        while self.samples and ts - self.samples[0][1] > 1.5:
+            self.samples.popleft()
+        self.samples.append(self.latest)
+        self.frequent = FeatureState.frequent(self.samples)
+        self.baseline = self.previous
+        if self.frequent and self.previous:
+            self.baseline = min(self.samples, key=lambda row: abs(ts - row[1] - 1))
+        if self.baseline:
+            dt = ts - self.baseline[1]
+            if 0.75 <= dt <= 1.5:
+                delta = [a-b for a, b in zip(counts, self.baseline[2])]
                 bps, pps = delta[0]/dt, delta[2]/dt
         _, hint = self.rule.update(t, bps, pps, bps is not None)
         status = "数据不足" if hint is None else "持续低速" if hint else "未触发"

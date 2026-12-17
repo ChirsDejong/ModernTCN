@@ -8,9 +8,13 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import numpy as np
+
 from wifi_qoe import data, log_paths, prepare
 from wifi_qoe.__main__ import main
 from wifi_qoe.annotation_store import Store
+from wifi_qoe.check_demo import ALLOWED, privacy_check
+from wifi_qoe.pack_demo import Projector
 from wifi_qoe.test_label_signals import STATION, kernel, poll
 
 
@@ -62,6 +66,17 @@ class DemoLogsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "演示切片"):
                 data.samples(root)
 
+    def test_replay_cache_keeps_native_qoe_outside_features(self):
+        source, = (self.device / "hilog").glob("hilog.*.txt")
+        with source.open("ab") as f:
+            f.write(b"11-19 20:02:01.824 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:663,rssi:-61,rtt:0\n")
+        with patch.object(prepare, "WORK", self.raw.parent / "cache"), redirect_stdout(io.StringIO()):
+            prepare.extract(self.raw)
+            with np.load(prepare.cache_name(self.device, self.raw)) as f:
+                self.assertEqual(f["qoe"].tolist(), [[-1, -1, -1], [824, 1, 663]])
+                self.assertEqual(f["polls"].tolist(), [1, 1])
+                self.assertEqual(f["x"].shape, (2, len(prepare.FUSED)))
+
     def test_original_takes_precedence_and_no_mixing(self):
         original = self.raw / "logs/淘宝卡顿test/co+test"
         (original / "hilog").mkdir(parents=True)
@@ -77,9 +92,34 @@ class DemoLogsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "越界"):
             data.device_path(self.raw, self.pattern)
 
+
+class ProjectionTest(unittest.TestCase):
+    def test_channel_decisions_survive_sanitization_without_rtt(self):
+        project = Projector().hilog
+        raw = (b"QOE: AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:663,"
+               b"rssi:-65,noise:-83,chload:723,uldelay:779,rtt:0,uid:999")
+        expected = (b"AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:663,"
+                    b"rssi:-65,chload:723,uldelay:779,rtt:0")
+        self.assertEqual(project(raw).encode(), expected)
+        self.assertTrue(ALLOWED["hilog"].fullmatch(expected))
+        self.assertFalse(ALLOWED["hilog"].fullmatch(expected + b",uid:999"))
+        self.assertFalse(ALLOWED["hilog"].fullmatch(expected.replace(b"663", b"1001")))
+        self.assertNotIn("NProba", project(raw.replace(b"663", b"1001")))
+        self.assertIsNone(project(raw.replace(b"index:2", b"index:0")))
+        minimal = b"AdaBoostPredict# Ada,index:2,NisPsSlow:0,rssi:-65"
+        self.assertEqual(project(minimal).encode(), minimal)
+        self.assertTrue(ALLOWED["hilog"].fullmatch(minimal))
+        app = raw.replace(b"Ada,index", b"Ada_app,index").replace(b"rtt:0", b"rtt:80")
+        self.assertEqual(project(app), "AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:723,uldelay:779,rtt:80")
+
+    def test_explicit_primary_interface_is_kept_without_connection_callback(self):
+        project = Projector().hilog
+        self.assertTrue(project(poll(0, 0, 0)).endswith(",ifName=wlan0"))
+        self.assertIsNone(project(poll(0, 0, 0, iface="wlan1")))
+
+
 class BundledCaptureTest(unittest.TestCase):
     def test_all_cases_resolve_and_only_replay_fields_are_published(self):
-        from wifi_qoe.check_demo import privacy_check
         groups = {r[0]["path"] for r in [*data.cases().values(), *data.cases("holdout.csv").values()]}
         for pattern in groups:
             folder = data.device_path(log_paths.DEMO, pattern)

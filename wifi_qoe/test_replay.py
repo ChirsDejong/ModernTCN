@@ -9,12 +9,29 @@ from wifi_qoe.panel import replay
 from wifi_qoe.predict import Predictor
 from wifi_qoe.relative import RelativeRisk
 from wifi_qoe.stream import FUSED, buckets, features
-from wifi_qoe.test_qoe import START, line, poll, raw, vector
+from wifi_qoe.test_qoe import START, line, poll, raw, tenth, vector
 
 
 class ReplayTest(unittest.TestCase):
     def setUp(self):
         torch.set_num_threads(1)
+
+    def test_100ms_hints_use_a_rolling_second_across_clock_boundaries(self):
+        emitted = []
+        lines = [START] + [tenth(i) for i in range(30)]
+        run([(lines, 2026)], lambda *r: emitted.append(r))
+        self.assertEqual(len(emitted), 30)
+        for i, (_, _, bps, pps, _) in enumerate(emitted[10:], 10):
+            self.assertEqual(bps, (i*i - (i-10)**2)*100)
+            self.assertEqual(pps, 10)
+
+    def test_100ms_hint_does_not_span_a_counter_reset(self):
+        lines = [START] + [tenth(i) for i in range(30)]
+        lines[16] = tenth(15).replace(b"rxBytes:22500", b"rxBytes:0")
+        emitted = []
+        run([(lines, 2026)], lambda *r: emitted.append(r))
+        self.assertTrue(all(r[2] is None for r in emitted[15:23]))
+        self.assertEqual(emitted[-1][2], (29**2 - 19**2)*100)
 
     def test_change_of_radio_bank_is_not_a_download(self):
         first = poll(0, 100).replace(b"rssi:", b"freq:2462,wifiLinkType:3,rssi:")

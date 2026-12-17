@@ -12,7 +12,7 @@ from .adaptive import History
 from .data import cases, device_path, intervals
 from .fast import ImmediateRx
 from .model import window_rows
-from .stream import FUSED, FeatureState, buckets, features, file_streams, seconds, wall
+from .stream import FUSED, FeatureState, buckets, features, file_streams, observed_features, seconds, wall
 
 
 class FilterUnavailable(RuntimeError):
@@ -130,6 +130,24 @@ def frames(observations, model, start=None, end=None, history=None):
         yield item
 
 
+def compared_frames(rows, model, history, *, state=None, recent=None, start=None, end=None):
+    """Attach only the native result emitted in the same closed second."""
+    qoe = None
+
+    def closed():
+        nonlocal qoe
+        for row, bucket in observed_features(rows, state=state, on_disconnect=history.reset):
+            if recent is not None:
+                recent.append(row)
+            qoe = bucket.get("qoe")
+            yield row
+
+    for item in frames(closed(), model, start, end, history):
+        if qoe is not None:
+            item["qoe"] = qoe
+        yield item
+
+
 def phone_frames(raw, year, model, stop, publish, quick):
     """Score a fresh main-interface delta on arrival, then reconcile at second end."""
     rx = ImmediateRx(quick)
@@ -140,29 +158,28 @@ def phone_frames(raw, year, model, stop, publish, quick):
     def signal(t, line, bucket):
         before = rx.latest
         rx(t, line, bucket)
-        # The first accepted poll must follow the same primary sample as the closed stream.
-        if (stop.is_set() or rx.previous is None or rx.previous != before
+        # At high cadence preview each new poll using a rolling one-second delta.
+        if (stop.is_set() or rx.baseline is None or rx.latest == before
+                or (not rx.frequent and rx.previous != before)
                 or rx.previous != state.previous or state.last_poll != t - 1):
             return
         poll = bucket["polls"][-1]
-        if not 0.75 <= poll[1] - state.previous[1] <= 1.5:
+        if not 0.75 <= poll[1] - rx.baseline[1] <= 1.5:
             return
         # Only the closed second may advance counters, model windows or calibration.
         partial = dict(bucket, polls=[poll[:4]], down=False)
-        row = deepcopy(state).update(t, partial)
+        snapshot = deepcopy(state)
+        snapshot.previous = rx.baseline
+        row = snapshot.update(t, partial)
         if not row[1][FUSED.index("has_delta")]:
             return
         item = next(frames([*recent, row], model, start=t, history=deepcopy(history)))
         item["provisional"] = True
+        item["poll_ms"] = round((poll[1] - t) * 1000)
         publish(item)
 
-    def closed():
-        rows = buckets([(raw, year)], "hilog", on_signal=signal)
-        for row in features(rows, state=state, on_disconnect=history.reset):
-            recent.append(row)
-            yield row
-
-    for item in frames(closed(), model, history=history):
+    rows = buckets([(raw, year)], "hilog", on_signal=signal)
+    for item in compared_frames(rows, model, history, state=state, recent=recent):
         if stop.is_set():
             return
         publish(item)
@@ -187,9 +204,10 @@ def stream_phone(exe, target, model, stop, update, publish, activity, quick):
             hdc.stop(proc)
 
 
-def demo(root, model, stop, update, publish, activity, quick, resume=None):
+def demo(root, model, stop, update, publish, activity, quick, resume=None, compare=False):
     """Pace original hilog bytes through the same receiver and parser as USB."""
-    labels = cases("holdout.csv")["ecnu_roam_pm_video"]
+    labels = cases()["taobao_w1"] if compare else cases("holdout.csv")["ecnu_roam_pm_video"]
+    title = "淘宝直播 · 窗口 1" if compare else "华师大 Mate90 PM 漫游直播"
     path = device_path(root, labels[0]["path"]) / "hilog"
     events, ignored = intervals(labels, "high"), intervals(labels, "ignore")
     first = int(events[0][0]) - 6
@@ -198,7 +216,7 @@ def demo(root, model, stop, update, publish, activity, quick, resume=None):
         first = resume
     year = int(labels[0]["window_start"][:4])
     update(phase="demo", route="模拟 USB · 原速", identity="模拟 root",
-           note="模拟手机 · 华师大 Mate90 PM 漫游直播。输入来自历史 hilog，模型由本机实时计算。")
+           note=f"模拟手机 · {title}。输入来自历史 hilog，模型由本机实时计算。")
     base = time.monotonic()
 
     def simulated_stdout():
@@ -221,9 +239,7 @@ def demo(root, model, stop, update, publish, activity, quick, resume=None):
     rows = buckets([(raw, year)], "hilog", on_signal=ImmediateRx(quick))
     # Accumulate calibration from the same business window as the command-line replay.
     start = int(seconds(labels[0]["window_start"]))
-    history = History()
-    observations = features(rows, on_disconnect=history.reset)
-    for item in frames(observations, model, start=start, end=end, history=history):
+    for item in compared_frames(rows, model, History(), start=start, end=end):
         if stop.is_set():
             return
         t = int(seconds(item["time"]))

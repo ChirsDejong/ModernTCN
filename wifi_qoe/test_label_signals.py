@@ -47,6 +47,12 @@ class LabelSignalTest(unittest.TestCase):
         self.assertEqual((rows[3]["rx"], rows[3]["kib"]), (2.5, 1.5))
         self.assertEqual((rows[4]["rx"], rows[4]["kib"]), (0, 0))
 
+    def test_100ms_counter_rates_use_the_same_endpoints_as_the_model(self):
+        lines = [poll(i // 10, i*i*1024, i).replace(b".125", f".{i%10}00".encode()) for i in range(20)]
+        rows = self.read(lines)
+        self.assertIsNone(rows[0]["rx"])
+        self.assertEqual((rows[1]["rx"], rows[1]["kib"]), (10, 19**2 - 9**2))
+
     def test_resets_switches_and_missing_hilog_do_not_produce_rate(self):
         rows = self.read([poll(0, 0, 0), poll(1, 2048, 5, 2462),
                           poll(2, 4096, 8, 2462, 2), poll(3, 2048, 12, 2462, 2),
