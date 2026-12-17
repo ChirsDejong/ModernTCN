@@ -43,6 +43,16 @@ def vector(lines):
 
 
 class StreamTest(unittest.TestCase):
+    def test_lag_events_are_distinct_from_app_levels_and_model_inputs(self):
+        base = [START, poll(0, 100), poll(1, 250)]
+        pro = line(1, "WifiProService: [ff 1 1]WIFIPRO_QOE_SLOW received")
+        dps = line(1, "WifiNetworkMgrExt: detect qoe slow, notify dps").replace(b".250", b".750")
+        for extra, expected in [([pro], (250, 1)), ([dps], (750, 2)), ([dps, pro], (750, 3))]:
+            b = list(raw(base + extra))[-1][1]
+            self.assertEqual(b["lag"], expected)
+            self.assertNotIn("report", b)
+            self.assertEqual(vector(base + extra), vector(base))
+
     def test_100ms_polls_keep_second_rates_and_early_rtt_match(self):
         lines = [START] + [tenth(i) for i in range(29)]
         lines.insert(14, line(1, "AdaBoostPredict# Ada,index:2,rssi:-65,chload:500,uldelay:10,rtt:42"))

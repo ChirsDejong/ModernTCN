@@ -4,6 +4,7 @@ import hashlib
 import json
 import secrets
 import subprocess
+import sys
 import threading
 import time
 import webbrowser
@@ -17,7 +18,7 @@ from . import hdc
 from .live_stream import demo, stream_phone
 from .model import HERE
 from .predict import Predictor
-from .stream import seconds
+from .stream import qoe_slow, seconds
 
 
 def device_key(target):
@@ -25,14 +26,16 @@ def device_key(target):
 
 
 class Session:
-    def __init__(self, mode, model, root, target=None, compare=False):
+    def __init__(self, mode, model, root, target=None, compare=False, output=None):
         self.mode, self.model, self.root, self.target = mode, model, root, target
+        self.output = output
         self.cancel = threading.Event()
         self.lock = threading.Lock()
         self.changed = threading.Condition(self.lock)
         self.revision = 0
         self.preview = None
         self.history = deque(maxlen=120)
+        self.timings = deque(maxlen=120)
         self.devices = {}
         self.last, self.last_poll = None, None
         self.poll_stamp = None
@@ -70,6 +73,9 @@ class Session:
 
     def publish(self, row):
         with self.changed:
+            # A browser refresh can span multiple polls. Preserve each call, including .000 polls.
+            if row.get("infer_ms") is not None:
+                self.timings.append((row["time"], row.get("poll_ms"), row["infer_ms"]))
             # Poll-time scores never advance the settled clock, history or alarms.
             if row.get("provisional"):
                 self.preview = row
@@ -86,6 +92,11 @@ class Session:
                                          if self.info["polls"] else "等待 wlan0 轮询，请确认手机已连接 WiFi。")
                 else:
                     self.info["note"] = "主接口已断开。" if row["state"] == "down" else "正在接收手机日志。"
+        if self.output is not None:
+            try:
+                print(f"{row['time']} QOE_SLOW={qoe_slow(row.get('report'))}", file=self.output, flush=True)
+            except (OSError, ValueError):
+                self.output = None  # A closed output pipe must not stop the monitor.
 
     def snapshot(self, after=None):
         with self.changed:
@@ -98,7 +109,8 @@ class Session:
             status = dict(self.info, devices=[dict(key=k, label="USB · …"+d[-5:])
                                               for k, d in self.devices.items()],
                           selected=device_key(self.target) if self.target else "",
-                          age=age, poll_age=poll_age, rows=list(self.history), revision=self.revision,
+                          age=age, poll_age=poll_age, rows=list(self.history), timings=list(self.timings),
+                          revision=self.revision,
                           thresholds=self.model.thresholds.tolist())
             if self.mode == "usb" and status["phase"] == "live" and (
                     age is None or age > 4 or poll_age is None or poll_age > 4.5):
@@ -157,6 +169,7 @@ class Session:
                 with self.lock:
                     self.info.update(identity=user, quick=None, lines=0, polls=0)
                     self.history.clear()
+                    self.timings.clear()
                     self.last = self.last_poll = self.poll_stamp = None
                 stream_phone(exe, target, self.model, self.cancel, self.update,
                              self.publish, self.activity, self.quick)
@@ -185,8 +198,9 @@ class Session:
 class Monitor:
     """Run one HDC session at a time and bind root requests to an enumerated target."""
 
-    def __init__(self, model, root):
+    def __init__(self, model, root, output=None):
         self.model, self.root = model, root
+        self.output = output
         self.lock = threading.Lock()
         self.worker = None
         self.session = Session("stop", model, root)
@@ -221,7 +235,8 @@ class Monitor:
             if action == "stop":
                 old.update(phase="stopped", note="已停止监听。保留图表供复核。", quick=None, identity="")
                 return
-            self.session = Session("usb" if action == "root" else action, self.model, self.root, target, compare)
+            self.session = Session("usb" if action == "root" else action, self.model, self.root, target, compare,
+                                   output=self.output)
             self.worker = threading.Thread(target=self.session.run, args=(action == "root", resume), daemon=True)
             self.worker.start()
 
@@ -288,12 +303,12 @@ def main():
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--mock", "--demo", action="store_true", help="启动模拟手机，不连接实际设备（默认）")
     source.add_argument("--usb", action="store_true", help="直接启动 USB 真机监听")
-    parser.add_argument("--no-browser", action="store_true", help="只打印本机地址")
+    parser.add_argument("--no-browser", action="store_true", help="不自动打开浏览器")
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--root", type=Path, default=HERE.parent / "上网慢日志")
     args = parser.parse_args()
     torch.set_num_threads(1)
-    monitor = Monitor(Predictor(), args.root)
+    monitor = Monitor(Predictor(), args.root, output=sys.stdout)
     with make_server(monitor, args.port) as server:
         url = "http://" + server.host + "/"
         print(f"WiFi QoE 实时面板  {url}\n按 Ctrl+C 退出。关闭页面 90 秒后会自动停止。", flush=True)

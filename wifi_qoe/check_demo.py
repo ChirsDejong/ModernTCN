@@ -29,6 +29,7 @@ ALLOWED = {
         rb"AIWifiInfo:txRate:\d+,rxBytes:\d+,txBytes:\d+,rxPackets:\d+,txPackets:\d+,"
         rb"txPpduRetryCnt:\d+,ppduPer:\d+(?:\.\d+)?|"
         rb"networkQoeChanged:level=[45],channel=2|"
+        rb"WifiProService: WIFIPRO_QOE_SLOW received|WifiNetworkMgrExt: detect qoe slow, notify dps|"
         rb"AdaBoostPredict# Ada(?:_app)?,index:2,rssi:-\d+,chload:\d+,uldelay:\d+,rtt:\d+|"
         rb"AdaBoostPredict# Ada,index:2,NisPsSlow:[01],(?:NProba:(?:\d{1,3}|1000),)?"
         rb"rssi:-\d+(?:,chload:\d+,uldelay:\d+,rtt:\d+)?|"
@@ -63,8 +64,8 @@ def features_by_time(raw, fields, native=None):
     result = {}
     for (t, x, down), bucket in observed_features(raw):
         result[t] = (None if x is None else x[:len(fields)], down)
-        if native is not None and ("qoe" in bucket or "report" in bucket):
-            native[t] = (bucket.get("qoe"), bucket.get("report"))
+        if native is not None and ("qoe" in bucket or "report" in bucket or "lag" in bucket):
+            native[t] = (bucket.get("qoe"), bucket.get("report"), bucket.get("lag"))
     return result
 
 

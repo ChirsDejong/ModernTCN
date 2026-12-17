@@ -83,6 +83,8 @@ class HdcTest(unittest.TestCase):
         self.assertEqual(argv[:-1], [str(EXE), "-t", "phone", "shell"])
         self.assertIn("grep --line-buffered", argv[-1])
         self.assertIn("networkQoeChanged", argv[-1])
+        self.assertIn("WIFIPRO_QOE_SLOW", argv[-1])
+        self.assertIn("notify dps", argv[-1])
         self.assertIn("hilog -v time -e", argv[-1])
         self.assertFalse(popen.call_args.kwargs.get("shell"))
         hdc.start(EXE, "phone", local_filter=True)
@@ -91,6 +93,8 @@ class HdcTest(unittest.TestCase):
     def test_filter_matches_all_input_families_and_normalizes_timestamp(self):
         prefix = b"12-17 01:02:03.456  123 456 I C00000/wifi/"
         for message in (b"StaStateMachine: SignalPoll,bssid:ab",
+                        b"WifiProService: [46f6 0 0]WIFIPRO_QOE_SLOW received",
+                        b"WifiNetworkMgrExt: detect qoe slow, notify dps",
                         b"AIWifiInfo:txRate:1",
                         b"AdaBoostPredict# Ada,index:2,NisPsSlow:0,rssi:-90",
                         b"AdaBoostPredict# Ada_app,index:2,NisPsSlow:0,rssi:-90",
@@ -101,6 +105,9 @@ class HdcTest(unittest.TestCase):
                         b"wlan0: Event SCAN_STARTED"):
             self.assertTrue(hdc.relevant(prefix + message))
         for message in (b"wlan1: State: COMPLETED", b"wlan0: other", b"WifiNetStats: total/",
+                        b"WifiNetworkMgrExt: detect switch to cellular, notify dps",
+                        b"Other: WIFIPRO_QOE_SLOW received",
+                        b"WifiProStateMachine: wifi to wifi, app qoe slow, try scan",
                         b"ADA: AdaBoostPredict# Ada,index:1,rsrp:-97"):
             self.assertFalse(hdc.relevant(prefix + message))
         line = b"  \x1b[32m2026-12-17 01:02:03.456789012 \x1b[0mwlan0: Event SCAN_STARTED\r\n"

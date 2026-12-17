@@ -8,7 +8,7 @@ from pathlib import Path
 
 from . import kmsg, prelabel
 from .stream import (CALLBACK, COUNTERS, INTERFACE, LINKED, NUMBERS, SIGNAL, STAMP,
-                     file_streams, native_qoe, seconds, wall, wifi_qoe_level)
+                     file_streams, lag_event, native_qoe, seconds, wall, wifi_qoe_level)
 
 HERE = Path(__file__).resolve().parent
 
@@ -89,6 +89,9 @@ class Projector:
             keys = (b"txRate",) + COUNTERS[:4] + (b"txPpduRetryCnt", b"ppduPer")
             if all(k in d for k in COUNTERS[:4]):
                 return "AIWifiInfo:" + ",".join(f"{k.decode()}:{d[k].decode()}" for k in keys if k in d)
+        elif event := lag_event(line):
+            return ("WifiProService: WIFIPRO_QOE_SLOW received" if event == 1
+                    else "WifiNetworkMgrExt: detect qoe slow, notify dps")
         elif b"networkQoeChanged:" in line:
             level = wifi_qoe_level(line)
             if level is not None:

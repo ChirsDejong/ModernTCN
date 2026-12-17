@@ -13,7 +13,7 @@ import torch
 
 from .data import cases, device_path
 from .predict import Predictor
-from .stream import buckets, file_streams, recordings, seconds, wall
+from .stream import buckets, file_streams, qoe_slow, recordings, seconds, wall
 
 
 def main():
@@ -68,6 +68,17 @@ def main():
             kmsg = (device.parent if device.name == "hilog" else device) / "kmsg"
         rows = recordings(path, kmsg, args.year)
 
+    report_time, report = None, None
+
+    def observe(t, bucket):
+        nonlocal report_time, report
+        report_time, report = t, bucket.get("report")
+
+    def observed(source):
+        for t, bucket in source:
+            observe(t, bucket)
+            yield t, bucket
+
     torch.set_num_threads(1)
     if args.relative:
         from .relative import RelativePredictor
@@ -80,7 +91,7 @@ def main():
             events = read_activity(args.activity) if args.activity else ()
         except (OSError, ValueError, csv.Error) as exc:
             parser.error(str(exc))
-        predictions = adaptive_output(predictor, rows, start, end, events)
+        predictions = adaptive_output(predictor, observed(rows), start, end, events)
         stamp, period = wall, 1
     elif args.half_second:
         from .half_second import interleaved, stamp
@@ -89,10 +100,10 @@ def main():
         else:
             path = path / "hilog" if (path / "hilog").is_dir() else path
             streams = file_streams(path, "hilog.*.txt", args.year)
-        predictions = interleaved(streams, predictor, start, end)
+        predictions = interleaved(streams, predictor, start, end, on_second=observe)
         period = 0.5
     else:
-        predictions = predictor.output(rows, start, end)
+        predictions = predictor.output(observed(rows), start, end)
         stamp, period = wall, 1
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -102,7 +113,7 @@ def main():
     with output as f:
         writer = csv.writer(f, lineterminator="\n")
         header = ("一秒窗口起点" if args.half_second else "观测秒", "当前", "当前风险分", "第3秒", "第3秒风险分", "依据", "内核匹配")
-        writer.writerow(header + (("当前阈值", "第3秒阈值") if args.adaptive else ()))
+        writer.writerow(header + (("当前阈值", "第3秒阈值") if args.adaptive else ()) + ("QOE_SLOW",))
         previous = None
         n = 0
         for t, row in predictions:
@@ -112,7 +123,7 @@ def main():
             else:
                 deadline = time.monotonic()
             previous = t
-            writer.writerow((stamp(t), *row))
+            writer.writerow((stamp(t), *row, qoe_slow(report if report_time == floor(t) else None)))
             f.flush()
             if row[4] != "数据不足":
                 n += 1

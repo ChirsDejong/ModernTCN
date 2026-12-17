@@ -24,6 +24,17 @@ FUSED = HILOG + KMSG_FIELDS
 CALLBACK = re.compile(rb"OnConnectChangedCallBack status:([12]), code=\d+, bssid=([^,]+),\s+instId=([01])")
 LINKED = re.compile(rb"AfterApLinkedprocess, Receive bssid=(\S+) m_instId = ([01])")
 INTERFACE = re.compile(rb"(?:ifName|ifaceName|iface)\s*[:=]\s*(wlan\d+)\b")
+PRO_REPORT = re.compile(rb"\bWifiProService:\s*(?:\[[^\]]*\]\s*)?WIFIPRO_QOE_SLOW received\s*$")
+DPS_REPORT = re.compile(rb"\bWifiNetworkMgrExt:\s*(?:\[[^\]]*\]\s*)?detect qoe slow, notify dps\s*$")
+
+
+def lag_event(line):
+    """Downstream notifications only. Neither is an application QoE level."""
+    if b"WIFIPRO_QOE_SLOW" in line and PRO_REPORT.search(line):
+        return 1
+    if b"notify dps" in line and DPS_REPORT.search(line):
+        return 2
+    return 0
 
 
 def seconds(value):
@@ -41,6 +52,11 @@ def native_qoe(line, data):
         return None
     score = data.get(b"NProba", b"")
     return int(data[b"NisPsSlow"]), int(score) if score.isdigit() and int(score) <= 1000 else None
+
+
+def qoe_slow(report):
+    """Print the application decision without turning a missing report into normal Wi-Fi."""
+    return {4: "0", 5: "1"}.get(report[1], "NA") if report else "NA"
 
 
 def wifi_qoe_level(line):
@@ -131,6 +147,11 @@ def buckets(streams, source, on_signal=None, half=False):
                     bucket["ai"][signature] = retry if valid else None
                     if on_signal:
                         on_signal(current, line, bucket)
+            elif b"WIFIPRO_QOE_SLOW" in line or b"notify dps" in line:
+                event = lag_event(line)
+                if event and line[15:18].isdigit():
+                    ms, mask = bucket.get("lag", (-1, 0))
+                    bucket["lag"] = (max(ms, int(line[15:18])), mask | event)
             elif b"networkQoeChanged:" in line:
                 level = wifi_qoe_level(line)
                 if level is not None and line[15:18].isdigit():

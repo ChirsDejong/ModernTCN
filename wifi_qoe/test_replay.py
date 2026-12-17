@@ -1,11 +1,12 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 import torch
 
 from wifi_qoe.fast import run
 from wifi_qoe.half_second import interleaved
-from wifi_qoe.panel import replay
+from wifi_qoe.panel import replay, strategy_replay
 from wifi_qoe.predict import Predictor
 from wifi_qoe.relative import RelativeRisk
 from wifi_qoe.stream import FUSED, buckets, features
@@ -71,7 +72,37 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(fast, altered[:len(fast)])
         self.assertEqual(fast[1][0]-fast[0][0], 0.5)
 
-    def test_dashboard_batch_matches_live_calls(self):
+    def test_dashboard_times_only_actual_inferences(self):
+        lines = [START, poll(0, 10), poll(1, 99), line(2, "wlan0: CTRL-EVENT-DISCONNECTED")]
+        rows = list(features(raw(lines)))
+        model = Predictor()
+        start = rows[0][0]
+        with patch("wifi_qoe.predict.perf_counter_ns", side_effect=[0, 125000, 500000, 1250000]):
+            result = replay(model, rows, start, start + 4)
+        self.assertEqual([r[4] for r in result[:2]], [.125, .75])
+        self.assertIsNone(result[2][4])
+        self.assertIsNone(result[3])
+
+    def test_strategy_replay_uses_live_holds_but_never_scores_warmup_or_disconnects(self):
+        lines = [START] + [poll(t, 10).replace(b"txPackets:2", f"txPackets:{t}".encode())
+                           for t in range(8)] + [line(8, "wlan0: CTRL-EVENT-DISCONNECTED")]
+        rows = list(features(raw(lines)))
+        start = rows[0][0]
+        for resets in (set(), {start+6}):
+            scores = [np.array([.9 if t == 4 else .1, .4]) for t in range(8)]
+            model = Predictor()
+            with patch.object(model, "score", side_effect=scores) as calls:
+                fixed, strategy = strategy_replay(model, rows, start, start+9, resets)
+            self.assertEqual(calls.call_count, 8)
+            self.assertEqual(strategy[:2], [None, None])
+            self.assertIsNone(strategy[-1])
+            self.assertEqual(fixed[5][1], 0)
+            self.assertEqual(strategy[5][1], 1)
+            self.assertTrue(strategy[5][7])
+            self.assertEqual(strategy[5][4], fixed[5][4])
+            self.assertEqual(strategy[6][1], int(not resets))
+
+    def test_dashboard_matches_live_calls(self):
         lines = [START, poll(0, 10), poll(1, 99), line(2, "wlan0: CTRL-EVENT-DISCONNECTED"),
                  line(6, "heartbeat")]
         rows = list(features(buckets([(lines, 2026)], "hilog")))
@@ -83,7 +114,7 @@ class ReplayTest(unittest.TestCase):
             for t, row in live[:2]:
                 self.assertAlmostEqual(float(row[1]), result[t-start][0], places=5)
                 self.assertEqual(row[0] == "差", result[t-start][1])
-            self.assertEqual(result[2], [None, 1, None, None])
+            self.assertEqual(result[2], [None, 1, None, None, None])
             self.assertIsNone(result[3])
             self.assertIsNone(result[6])
 

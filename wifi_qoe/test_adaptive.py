@@ -13,10 +13,63 @@ from wifi_qoe.adaptive import History, output, read_activity, thresholds
 from wifi_qoe.predict import Predictor
 from wifi_qoe.stream import seconds
 from wifi_qoe.test_label_signals import line, poll
+from wifi_qoe.test_live import decisions
 from wifi_qoe.test_qoe import raw
 
 
 class AdaptiveTest(unittest.TestCase):
+    def test_cold_start_and_small_background_packets(self):
+        torch.set_num_threads(1)
+        model = Predictor()
+        lines = [poll(i, min(i, 18)*1200, min(i, 18)) for i in range(23)]
+        rows = list(live_stream.frames(live_stream.features(raw(lines)), model))
+        self.assertEqual([r["state"] for r in rows[:2]], ["warming", "warming"])
+        self.assertEqual([d[0] for _, d in output(model, raw(lines))][:2], ["未知", "未知"])
+        self.assertNotEqual(rows[2]["state"], "warming")
+        self.assertTrue(rows[-1]["adaptive_ready"])
+        self.assertEqual(rows[-1]["threshold"], .60)
+        self.assertLess(rows[-1]["future_threshold"], .52)
+        # Two small packets after a quiet period must not raise the current threshold either.
+        lines = [poll(i, max(0, i-18)*120, max(0, i-18)) for i in range(21)]
+        rows = list(live_stream.frames(live_stream.features(raw(lines)), model))
+        self.assertEqual(rows[-1]["threshold"], .60)
+        self.assertGreater(rows[-1]["future_threshold"], .52)
+
+    def test_low_receive_hold_requires_traffic_and_a_recent_alarm(self):
+        model = Mock(config={"window": 15}, thresholds=np.array([.60, .52]))
+
+        def run(event=None):
+            lines = []
+            for t in range(13):
+                if t == 6 and event == "missed":
+                    lines.append(line(t, "heartbeat"))
+                    continue
+                size = 50000 if event == "recovery" and t >= 6 else 0
+                sent = 0 if event == "idle" else t
+                if event == "rollback" and t >= 6:
+                    sent -= 6
+                lines.append(poll(t, size, size//1000).replace(b"txPackets:2,", f"txPackets:{sent},".encode()))
+                if event == "reconnect" and t == 6:
+                    lines += [line(t, "wlan0: CTRL-EVENT-DISCONNECTED"),
+                              line(t, "wlan0: CTRL-EVENT-CONNECTED")]
+                if event == "change" and t == 6:
+                    lines.append(line(t, "wlan0: State: changed"))
+            scores = [np.array([.8 if t == 4 else .2, .1]) for t in range(13)]
+            model.score.side_effect = scores
+            rows = list(live_stream.frames(live_stream.features(raw(lines)), model))
+            model.score.side_effect = scores
+            replay = [d for _, d in output(model, raw(lines))]
+            self.assertEqual([r["state"] == "bad" for r in rows], [d[0] == "差" for d in replay])
+            self.assertEqual([r["held"] for r in rows], [d[4] == "持续低收包" for d in replay])
+            return [i for i, r in enumerate(rows) if r["state"] == "bad"]
+
+        self.assertEqual(run(), list(range(4, 11)))
+        self.assertEqual(run("missed"), list(range(4, 11)))
+        self.assertEqual(run("idle"), [4])
+        for event in ("recovery", "rollback", "reconnect", "change"):
+            with self.subTest(event=event):
+                self.assertEqual(run(event), [4, 5])
+
     def test_live_threshold_status_and_decisions_match_replay(self):
         torch.set_num_threads(1)
         model = Predictor()
@@ -56,7 +109,7 @@ class AdaptiveTest(unittest.TestCase):
             final = [r for r in rows if not r.get("provisional")]
             history = History()
             demo = live_stream.features(raw(source), on_disconnect=history.reset)
-            self.assertEqual(final, list(live_stream.frames(demo, model, history=history)))
+            self.assertEqual(decisions(final), decisions(live_stream.frames(demo, model, history=history)))
             for row, (_, decision) in zip(final, output(model, raw(source)), strict=True):
                 self.assertEqual((row["threshold"], row["future_threshold"]), tuple(map(float, decision[6:])))
                 self.assertEqual(row["state"] == "bad", decision[0] == "差")
@@ -84,8 +137,8 @@ class AdaptiveTest(unittest.TestCase):
         rows = []
         live_stream.phone_frames(iter(lines), 2026, model, threading.Event(), rows.append, Mock())
         self.assertEqual([r["time"][-2:] for r in rows if r.get("provisional")], ["01", "06"])
-        self.assertEqual([r for r in rows if not r.get("provisional")],
-                         list(live_stream.frames(live_stream.features(raw(lines)), model)))
+        self.assertEqual(decisions(r for r in rows if not r.get("provisional")),
+                         decisions(live_stream.frames(live_stream.features(raw(lines)), model)))
 
     def test_demo_calibrates_before_first_visible_second(self):
         torch.set_num_threads(1)

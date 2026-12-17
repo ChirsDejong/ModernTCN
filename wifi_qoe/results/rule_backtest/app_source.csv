@@ -1,0 +1,13 @@
+﻿phone,source,seed,available,tp,fp,within2,by_end
+ecnu_roam_video,focus,20261216,651,47,20,10,15
+ecnu_roam_video,focus,20261217,651,24,11,5,9
+ecnu_roam_video,focus,20261218,651,23,8,6,9
+ecnu_roam_video,player,20261216,658,44,19,9,13
+ecnu_roam_video,player,20261217,658,23,9,4,8
+ecnu_roam_video,player,20261218,658,22,8,5,8
+ecnu_roam_pm_video,focus,20261216,0,139,457,28,28
+ecnu_roam_pm_video,focus,20261217,0,133,396,27,27
+ecnu_roam_pm_video,focus,20261218,0,139,400,28,28
+ecnu_roam_pm_video,player,20261216,646,123,145,22,24
+ecnu_roam_pm_video,player,20261217,646,112,91,20,23
+ecnu_roam_pm_video,player,20261218,646,128,160,25,26

@@ -33,14 +33,16 @@ def overlap(halves):
         yield last, prev.copy()
 
 
-def interleaved(streams, model, start=None, end=None):
+def interleaved(streams, model, start=None, end=None, *, on_second=None):
     # The clock drives the matching iterator, avoiding a look-ahead into the next half.
     clock, even, odd = tee(overlap(buckets(streams, "hilog", half=True)), 3)
     aligned = model.output((t, b) for t, b in even if t % 1 == 0)
     shifted = model.output((t, b) for t, b in odd if t % 1 != 0)
-    for t, _ in clock:
+    for t, bucket in clock:
         if end is not None and t >= end:
             break
+        if on_second and t % 1 == 0:
+            on_second(t, bucket)  # Shifted predictions reuse the last complete natural second.
         key, decision = next(shifted if t % 1 else aligned)
         assert key == t
         if start is None or t >= start:

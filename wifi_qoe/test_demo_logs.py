@@ -1,4 +1,5 @@
 """The demo bundle works without local captures and never replaces training inputs."""
+import csv
 import io
 import json
 from contextlib import redirect_stdout
@@ -56,7 +57,7 @@ class DemoLogsTest(unittest.TestCase):
             with patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()) as out:
                 self.assertEqual(main(), 0)
             self.assertIn("2026-11-19 20:02:01", out.getvalue())
-            self.assertTrue(out.getvalue().strip().endswith("模型,1" if mode else "模型,0"))
+            self.assertTrue(out.getvalue().strip().endswith("模型,1,NA" if mode else "模型,0,NA"))
         with patch.object(prepare, "WORK", self.raw.parent / "cache"), redirect_stdout(io.StringIO()):
             prepare.extract(self.raw)
             cache = prepare.cache_name(self.device, self.raw)
@@ -66,16 +67,35 @@ class DemoLogsTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "演示切片"):
                 data.samples(root)
 
+    def test_qoe_slow_printed_for_replay_and_stdin(self):
+        source, = (self.device / "hilog").glob("hilog.*.txt")
+        payload = (poll(0, 0, 0) + b"11-19 20:02:00.200 networkQoeChanged:level=4,channel=2\n"
+                   b"11-19 20:02:00.800 networkQoeChanged:level=5,channel=2\n"
+                   + poll(1, 500, 2) + b"11-19 20:02:01.500 WifiProService: WIFIPRO_QOE_SLOW received\n"
+                   + poll(2, 750, 3) + b"11-19 20:02:02.300 networkQoeChanged:level=4,channel=2\n")
+        source.write_bytes(payload)
+        for mode in ([], ["--adaptive"], ["--framework"], ["--fused"], ["--half-second"]):
+            for path in (str(self.device), "-"):
+                argv = ["wifi_qoe", "--input", path, "--year", "2026", *mode]
+                with self.subTest(mode=mode, path=path), patch.object(sys, "argv", argv), \
+                        patch.object(sys, "stdin", buffer=io.BytesIO(payload)), redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(main(), 0)
+                    rows = list(csv.DictReader(io.StringIO(out.getvalue())))
+                    expected = ["1", "1", "NA", "NA", "0"] if "--half-second" in mode else ["1", "NA", "0"]
+                    self.assertEqual([r["QOE_SLOW"] for r in rows], expected)
+
     def test_replay_cache_keeps_native_qoe_outside_features(self):
         source, = (self.device / "hilog").glob("hilog.*.txt")
         with source.open("ab") as f:
             f.write(b"11-19 20:02:01.824 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:663,rssi:-61,rtt:0\n")
             f.write(b"11-19 20:02:01.825 networkQoeChanged:level=4,channel=2\n")
+            f.write(b"11-19 20:02:01.910 WifiProService: WIFIPRO_QOE_SLOW received\n")
         with patch.object(prepare, "WORK", self.raw.parent / "cache"), redirect_stdout(io.StringIO()):
             prepare.extract(self.raw)
             with np.load(prepare.cache_name(self.device, self.raw)) as f:
                 self.assertEqual(f["qoe"].tolist(), [[-1, -1, -1], [824, 1, 663]])
                 self.assertEqual(f["report"].tolist(), [[-1, -1], [825, 4]])
+                self.assertEqual(f["lag"].tolist(), [[-1, 0], [910, 1]])
                 self.assertEqual(f["polls"].tolist(), [1, 1])
                 self.assertEqual(f["x"].shape, (2, len(prepare.FUSED)))
 

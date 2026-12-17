@@ -19,6 +19,11 @@ from wifi_qoe.test_label_signals import poll as main_poll
 from wifi_qoe.test_qoe import START, line, poll, raw, tenth
 
 
+def decisions(rows):
+    """Replay scores and metadata must agree, independent of CPU scheduling."""
+    return [{key: value for key, value in row.items() if key != "infer_ms"} for row in rows]
+
+
 class LiveTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -40,6 +45,22 @@ class LiveTest(unittest.TestCase):
         self.assertEqual(session.snapshot()["phase"], "live")
         session.last_poll -= 6
         self.assertEqual(session.snapshot()["phase"], "stale")
+
+    def test_terminal_prints_one_qoe_flag_per_settled_second_in_usb_and_demo(self):
+        for mode in ("usb", "demo"):
+            output = io.StringIO()
+            session = live.Session(mode, self.model, HERE, output=output)
+            for i, report in enumerate(((125, 5), (472, 4), None)):
+                row = dict(time=f"2026-11-19 20:02:0{i}", state="warming", report=report)
+                for ms in range(0, 1000, 100):
+                    session.publish(dict(row, provisional=True, poll_ms=ms))
+                session.publish(row)
+            self.assertEqual(output.getvalue().splitlines(),
+                             ["2026-11-19 20:02:00 QOE_SLOW=1", "2026-11-19 20:02:01 QOE_SLOW=0",
+                              "2026-11-19 20:02:02 QOE_SLOW=NA"])
+            output.close()
+            session.publish(dict(time="2026-11-19 20:02:03", state="unknown"))
+            self.assertEqual(len(session.history), 4)
 
     def test_device_clock_discards_backlog_bridges_short_gaps(self):
         lines = [START.replace(b"11-19", b"11-18"), START, poll(0, 100), poll(2, 180)]
@@ -75,6 +96,35 @@ class LiveTest(unittest.TestCase):
                 self.assertEqual(row["score"], float(decision[1]))
                 self.assertEqual(row["future"], float(decision[3]))
         self.assertEqual(actual[-1]["state"], "down")
+        self.assertIsNone(actual[-1]["infer_ms"])
+
+    def test_timings_survive_coalesced_100ms_updates_without_counting_unscored_rows(self):
+        session = live.Session("usb", self.model, HERE)
+        lines = [START] + [tenth(i) for i in range(30)]
+        lines += [line(3, "wlan0: CTRL-EVENT-DISCONNECTED"), line(10, "heartbeat")]
+        ticks = [tick for i in range(23) for tick in (i*1_000_000, i*1_000_000 + 123456 + i)]
+        with patch("wifi_qoe.predict.perf_counter_ns", side_effect=ticks):
+            live_stream.phone_frames(iter(lines), 2026, self.model, session.cancel, session.publish, session.quick)
+        snap = session.snapshot()
+        rows = snap["rows"]
+        self.assertEqual([r["state"] for r in rows[-2:]], ["down", "unknown"])
+        self.assertEqual([r["infer_ms"] for r in rows[-2:]], [None, None])
+        self.assertIsNone(snap["preview"])
+        # No browser refresh until after all 20 previews and 3 settlements.
+        self.assertEqual([ms for _, ms, _ in snap["timings"]], [None] + [*range(0, 1000, 100), None]*2)
+        self.assertEqual([(at, cost) for at, ms, cost in snap["timings"] if ms is None],
+                         [(r["time"], r["infer_ms"]) for r in rows[:3]])
+        self.assertEqual([cost for _, _, cost in snap["timings"]], [(123456+i)/1_000_000 for i in range(23)])
+
+    def test_downstream_markers_need_no_model_score_and_do_not_carry_forward(self):
+        lines = [line(0, "WifiProService: WIFIPRO_QOE_SLOW received"),
+                 line(0, "WifiNetworkMgrExt: detect qoe slow, notify dps").replace(b".250", b".750"),
+                 main_poll(1, 100, 1)]
+        rows = []
+        live_stream.phone_frames(filter(relevant, lines), 2026, self.model, threading.Event(), rows.append, Mock())
+        self.assertEqual([r.get("lag") for r in rows], [(750, 3), None])
+        self.assertIsNone(rows[0]["infer_ms"])
+        self.assertNotIn("report", rows[0])
 
     def test_native_qoe_is_same_second_only_and_never_changes_scores(self):
         def decision(t, slow, score, ms):
@@ -93,7 +143,7 @@ class LiveTest(unittest.TestCase):
         settled = [r for r in out if not r.get("provisional")]
         self.assertEqual([r.pop("qoe", None) for r in settled],
                          [(810, 0, 250), None, (301, 1, None), (450, 0, 0)])
-        self.assertEqual(settled, list(live_stream.frames(live_stream.features(raw(clean)), self.model)))
+        self.assertEqual(decisions(settled), decisions(live_stream.frames(live_stream.features(raw(clean)), self.model)))
 
     def test_usb_qoe_report_uses_app_level_on_wifi_without_needing_ada(self):
         wifi = "2,1,5,200,0,750,0,-62,4,349,0,2000,52000,3945,10,98,50,0"
@@ -115,7 +165,7 @@ class LiveTest(unittest.TestCase):
         live_stream.phone_frames(source, 2026, self.model, session.cancel, session.publish, session.quick)
         rows = session.snapshot()["rows"]
         self.assertEqual([r.pop("report", None) for r in rows], [(421, 5), (803, 4), None, None])
-        self.assertEqual(rows, list(live_stream.frames(live_stream.features(raw(clean)), self.model)))
+        self.assertEqual(decisions(rows), decisions(live_stream.frames(live_stream.features(raw(clean)), self.model)))
 
     def test_each_100ms_poll_can_preview_without_advancing_model_history(self):
         session = live.Session("usb", self.model, HERE)
@@ -127,8 +177,8 @@ class LiveTest(unittest.TestCase):
         self.assertEqual([r["rx"] for r in preview], [(i*i - (i-10)**2)*100 for i in range(10, 30)])
         self.assertEqual(session.snapshot()["quick"]["interval"], 100)
         sparse = [START, tenth(9), tenth(19), tenth(29)]
-        self.assertEqual([r for r in out if not r.get("provisional")],
-                         list(live_stream.frames(live_stream.features(raw(sparse)), self.model)))
+        self.assertEqual(decisions(r for r in out if not r.get("provisional")),
+                         decisions(live_stream.frames(live_stream.features(raw(sparse)), self.model)))
 
     def test_comparison_demo_replays_actual_channel_output(self):
         stop, rows = threading.Event(), []
@@ -167,7 +217,7 @@ class LiveTest(unittest.TestCase):
         self.assertIsNone(session.snapshot()["preview"])
         final = session.snapshot()["rows"]
         expected = list(live_stream.frames(live_stream.features(raw(lines)), self.model))
-        self.assertEqual(final, expected)  # no double counting or loss of later evidence
+        self.assertEqual(decisions(final), decisions(expected))  # no double counting or loss of later evidence
         self.assertEqual(final[22]["rtt"], 35)
         self.assertEqual(final[19]["state"], "good")
         self.assertEqual(next(i for i in range(20, len(final)) if final[i]["state"] == "bad"), 22)

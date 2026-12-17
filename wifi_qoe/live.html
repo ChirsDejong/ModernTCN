@@ -35,8 +35,11 @@ small,.muted{color:var(--muted);font-size:12px}#connection{font-weight:650;displ
 .hero .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid #385069}
 .split b{display:block;font-size:18px;margin-top:3px;white-space:nowrap}.hero .warn{color:#ffc17c}
 .bar{justify-content:space-between;flex-wrap:wrap;gap:6px}.legend{gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend span{display:inline-flex;gap:5px;align-items:center}
-#chart{width:100%;height:235px;display:block;margin-top:9px}
+#chart{width:100%;height:263px;display:block;margin-top:9px}
+#costs .twrap{max-height:288px}#costs th{position:sticky;top:0;background:#fff}
+#costs td:last-child,#costs th:last-child{text-align:right}
 #native{font-size:13px;margin-top:8px;color:#086d63}
+#agreement{color:var(--ink);font-size:13px;font-weight:600;margin:4px 0}
 #compare{color:#086d63;border-color:#98cfc6}
 .chart-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .legend i.reference{width:15px;height:0;border-radius:0;border-top:2px dashed #879aab}
@@ -76,7 +79,7 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <div id="timing" hidden>
 <div id="preview" class="controls">
 <b>轮询预判</b><span id="previewTime" class="number"></span><b id="previewState"></b>
-<span id="previewScore"></span><small class="right">仅作提示，以秒末判断为准</small>
+<span id="previewScore"></span><span id="previewCost"></span><small class="right">仅作提示，以秒末判断为准</small>
 </div>
 <div class="controls">
 <button id="mark">标记热点断网</button>
@@ -87,22 +90,26 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 </section>
 <div class="layout">
 <section class="box hero" id="hero">
-<div class="bar"><h2 id="estimate">模型估计的网络体验</h2><small id="stamp" class="number">--:--:--</small></div>
+<div class="bar"><h2 id="estimate">模型 + 规则 · 秒末</h2><small id="stamp" class="number">--:--:--</small></div>
+<small>ModernTCN · 动态阈值 · 低收包延续</small>
 <strong id="quality" aria-live="polite">等待数据</strong>
 <div class="row"><small>卡顿风险分</small><span id="score" class="right number">—</span></div>
 <div class="meter"><div id="fill"></div><div id="cut"></div></div>
 <div class="bar"><small id="criterion">动态阈值 —</small><small id="age"></small></div>
+<div class="bar"><small>秒末推理耗时</small><b class="number" id="infer">—</b></div>
 <div class="split">
 <div><small>第 3 秒预测</small><b id="future">—</b><small id="futureCut"></small></div>
 <div><small id="aux">主接口快提示</small><b id="quick">—</b></div>
 </div>
 </section>
 <section class="box">
-<div class="bar"><h2>最近 120 秒</h2>
-<div class="legend"><span><i style="color:#245edb"></i>ModernTCN</span><span><i style="color:#008373"></i>QoE 上报 · 1 卡 / 0 不卡</span><span><i style="color:#9465c4"></i>Ada 通道分数</span><span><i style="color:#d08122"></i>动态阈值</span><span><i class="reference"></i>固定基准</span><span><i style="color:#d85266"></i>判差</span></div></div>
-<canvas id="chart" aria-label="最近两分钟 ModernTCN、Wi-Fi QoE 卡顿上报与原始通道分数"></canvas>
-<div class="bar" id="native"><b id="nativeNow"></b><small id="agreement"></small></div>
-<div class="chart-note"><small id="summary">等待有效的主接口信号</small><small id="duration">每秒滚动更新</small></div>
+<div class="bar"><h2>模型 + 规则 vs 系统 QOE_SLOW</h2><small>最近 120 秒</small>
+<div class="legend"><span><i style="color:#245edb"></i>模型风险分</span><span><i style="color:#008373"></i>系统应用上报 · 1 卡 / 0 不卡</span><span><i style="color:#9465c4"></i>Ada 通道分数</span><span><i style="color:#d08122"></i>动态阈值</span><span><i class="reference"></i>固定基准</span><span><i style="color:#d85266"></i>判差</span><span><i style="color:#126c99"></i>WiFiPro 收到慢网事件</span><span><i style="color:#a75015"></i>DPS 厂商通知</span></div></div>
+<canvas id="chart" aria-label="最近两分钟 ModernTCN、Wi-Fi QoE 卡顿上报、原始通道分数与下游事件"></canvas>
+<div class="bar" id="native"><b id="nativeNow"></b><small id="duration">每秒滚动更新</small></div>
+<p id="agreement"></p>
+<div class="chart-note" id="truthStats" hidden><small id="hits"></small><small id="falseAlarms"></small></div>
+<small id="summary">等待有效的主接口信号</small>
 <div class="bar" id="comparison"><span class="muted">固定阈值对照</span><span id="fixedNow"></span><span id="fixedFuture"></span><span id="calibration" class="muted"></span></div>
 </section>
 </div>
@@ -117,7 +124,7 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <div class="lower">
 <section class="box">
 <div class="bar"><h2>最近判断</h2><small id="historyHint">按手机日志时间倒序</small></div>
-<div class="twrap"><table><thead><tr><th>时间</th><th>ModernTCN</th><th>QoE 上报</th><th>风险分</th><th>Ada 通道</th><th>动态阈值</th><th>第 3 秒</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
+<div class="twrap"><table><thead><tr><th>时间</th><th>模型 + 规则</th><th>系统 QoE</th><th>风险分</th><th>Ada 通道</th><th>推理 ms</th><th>下游事件</th><th>动态阈值</th><th>第 3 秒</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
 <div id="empty">连接后将显示最近 6 条判断。</div>
 </section>
 <section class="box">
@@ -134,10 +141,17 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 </dl>
 </section>
 </div>
+<details class="box" id="costs"><summary>逐次推理耗时 · 最近 120 次</summary>
+<p>按调用顺序倒排。预判标出轮询毫秒，秒末判断标出观测秒。电脑端每次调用模型单独计时，包含输入归一化和两个风险分的计算，不含采集、USB 传输、特征提取、阈值判断和页面刷新。</p>
+<div class="twrap"><table><thead><tr><th>手机观测时间</th><th>推理类型</th><th>耗时 ms</th></tr></thead><tbody id="costRows"></tbody></table></div>
+</details>
 <details><summary>连接帮助与判断口径</summary>
-<p>绿色阶梯线取 networkQoeChanged 中主流量走 Wi-Fi 的应用等级。5（QOE_SLOW）画在 1，表示卡，4 画在 0，表示不卡。下方两行红色表示判卡。每秒取最后一次有效上报，缺测留空。分歧只统计 ModernTCN 和上报都有结果的秒。</p>
+<p>蓝线是模型风险分，下方“策略”一行显示加上动态阈值和低收包延续后的秒末判断。“系统”一行和绿色阶梯线取 networkQoeChanged 中主流量走 Wi-Fi 的应用等级。每秒取最后一次有效上报，等级 5 显示 QOE_SLOW=1（慢），等级 4 显示 QOE_SLOW=0（正常）。没有有效上报时显示 QOE_SLOW=NA，曲线留空。</p>
+<p>同秒对照只统计双方都有结果的秒。采样中、断开或缺测均排除。分歧表示仅一方判差。模拟时再用共同秒内的历史标注核对命中和误报，已排除时段不计对错，未标卡顿秒只作近似正常。真机没有实时标注，无法据分歧判定谁对谁错。</p>
+<p>WiFiPro 和 DPS 两行只标出日志中明确出现的事件。前者表示 WiFiPro 收到慢网上报，后者表示厂商 DPS 通知。同秒两项均出现就各画一个点，表中给出最后一条事件的毫秒。空白表示没有记录，不能推断网络正常。事件不参与模型判定或分歧统计。</p>
 <p>紫线是 Wi-Fi 通道 AdaBoost 的 NProba 除以 1000，通道判断取 NisPsSlow，可能与应用上报不同。两者仅作对照。若只有蓝线，请检查设备 hilog 是否输出 NetMgrEnhanced 的 networkQoeChanged 日志。</p>
-<p>当前风险分达到当时的动态阈值即判差。取最近 3 秒与此前最多 60 秒的收包、时延和信号情况比较，历史不足或缺少有效差分时沿用基础阈值。真机可在收到主接口轮询时预判，随后到达的时延等记录可能改变结果。主卡片、历史曲线、报差统计和计时只使用秒末判断。主接口断开会立即提示。</p>
+<p>模型刚开始采样的前两秒只显示分数。之后风险分达到动态阈值即判差。若近期仍在发包而下行持续低于 2 KiB/s，已有报警最多延续 6 秒，显示“持续低收包”。网络恢复后，播放器可能仍在缓冲。</p>
+<p>阈值比较最近 3 秒与此前最多 60 秒的收包、时延和信号。两段下行中位数都低于 2 KiB/s 时，当前阈值忽略收包涨跌。历史不足或缺少有效差分时沿用基础阈值。真机可在收到主接口轮询时预判。主卡片、曲线、报差统计和热点断网计时只使用秒末判断。主接口断开会立即提示。</p>
 <p>将手机通过 USB 数据线接到电脑，在系统允许的情况下开启 USB 调试，并在手机上确认连接授权。若只有一台已授权设备，启动程序会自动尝试监听。多台时先选设备。停止后可重新连接。</p>
 <p>优先使用当前 shell 权限。只有支持调试 root 的系统才可通过按钮请求 hdc smode，手机调试服务可能短暂重连。没有权限或没有可用的主接口记录时，不作不卡判断。</p>
 <p>卡顿风险分不是实际概率。第 3 秒表示观测秒加 3 秒，扣除收集完整秒的时间后约有 2 秒提前量。主接口快提示来自连续低速收包，独立于模型分数。未取到数据时显示横线。网络 RTT 是数据往返时间，本机保留日志原值。</p>
@@ -147,14 +161,31 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <script>
 "use strict";
 const $=id=>document.getElementById(id), states={waiting:"等待设备",unplugged:"模拟 USB 断开",listening:"等待轮询",connecting:"正在连接",live:"正在监听",stale:"数据过期",error:"连接异常",stopped:"已停止",demo:"模拟运行中",done:"演示结束"};
-const quality={good:"不卡",bad:"疑似卡顿",down:"WiFi 已断开",unknown:"数据不足"};
+const quality={good:"不卡",bad:"疑似卡顿",down:"WiFi 已断开",unknown:"数据不足",warming:"采样中"};
 const token="{{TOKEN}}";
 let prev="", busy=false, last=null, run=0, refresh, trial=null;
 const fmt=v=>v==null?"—":Number(v).toFixed(3);
 const nativeText=q=>q?(q[1]?"慢":"正常")+(q[2]==null?"":" "+fmt(q[2]/1000)):"—";
-const reportText=q=>q?(q[1]===5?"卡":"不卡"):"—";
-const forecast=r=>r?.future==null?"—":r.forecast?"有风险":"低风险";
+const hasReport=r=>r?.report?.[1]===4||r?.report?.[1]===5;
+const reportText=q=>q?.[1]===5?"QOE_SLOW=1 · 慢":q?.[1]===4?"QOE_SLOW=0 · 正常":"QOE_SLOW=NA · 未上报";
+const judged=r=>r.score!=null&&(r.state==="good"||r.state==="bad");
+const forecast=r=>r?.future==null||r.state==="warming"?"—":r.forecast?"有风险":"低风险";
 const when=s=>s.slice(11);
+const millis=v=>String(v).padStart(3,"0");
+const lagText=v=>v?["","WiFiPro","DPS","WiFiPro + DPS"][v[1]]+" · ."+millis(v[0]):"—";
+const duration=v=>v==null?"—":fmt(v)+" ms";
+function renderTimings(){
+ if(!$("costs").open)return;
+ const rows=$("costRows");
+ rows.replaceChildren();
+ for(const [at,ms,cost] of (last?.timings??[]).slice().reverse()){
+  const tr=rows.insertRow();
+  tr.insertCell().textContent=when(at)+(ms==null?"":"."+millis(ms));
+  tr.insertCell().textContent=ms==null?"秒末判断":"轮询预判";
+  tr.insertCell().textContent=fmt(cost);
+ }
+}
+$("costs").ontoggle=renderTimings;
 function metric(key,v,unit=""){
  const el=$(key);
  el.textContent=v==null?"—":v;
@@ -168,7 +199,7 @@ function draw(rows,baseCut){
  const canvas=$("chart"),w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
  canvas.width=w*d;canvas.height=h*d;
  const g=canvas.getContext("2d");g.scale(d,d);
- const left=41,width=w-55,base=h-59,top=15;
+ const left=54,width=w-68,base=h-87,top=15;
  const y=v=>base-v*(base-top);
  const unix=row=>Date.parse(row.time.replace(" ","T")+"Z")/1000;
  const end=rows.length?unix(rows.at(-1)):0;
@@ -194,17 +225,23 @@ function draw(rows,baseCut){
  g.textAlign="left";
  line(left,y(baseCut),w-10,y(baseCut),"#879aab",[5,4]);
  g.fillStyle="#61768b";g.fillText(baseCut.toFixed(2),0,y(baseCut)+3);
- g.fillText("模型",0,base+17);g.fillText("QoE",0,base+31);
+ g.fillText("策略",0,base+17);g.fillText("系统",0,base+31);
+ g.fillText("WiFiPro",0,base+45);g.fillText("DPS",0,base+59);
  let old=null,prior=null,previousReport=null;
  for(const r of rows){
   const t=unix(r);if(t<first)continue;
   const cx=x(t);
-  g.fillStyle=r.state==="bad"||r.state==="down"?"#db5268":r.state==="unknown"?"#c4d0db":"#9cdccc";
+  g.fillStyle=!judged(r)?"#c4d0db":r.state==="bad"?"#db5268":"#9cdccc";
   const band=Math.min(width/span,22);
   g.fillRect(cx-band/2,base+9,band+.5,8);
-  if(r.report){
+  if(hasReport(r)){
    g.fillStyle=r.report[1]===5?"#db5268":"#9cdccc";
    g.fillRect(cx-band/2,base+23,band+.5,8);
+  }
+  if(r.lag){
+   for(const [bit,dy,color] of [[1,41,"#126c99"],[2,55,"#a75015"]]){
+    if(r.lag[1]&bit){g.fillStyle=color;g.beginPath();g.arc(cx,base+dy,3,0,Math.PI*2);g.fill()}
+   }
   }
   if(r.score==null){old=null;continue}
   if(old&&unix(old)===t-1){
@@ -221,7 +258,7 @@ function draw(rows,baseCut){
  for(const r of rows){
   const t=unix(r);
   if(t<first)continue;
-  if(r.report){
+  if(hasReport(r)){
    const cy=y(r.report[1]-4),a=x(Math.max(first,t-.5)),b=x(Math.min(end,t+.5));
    g.lineWidth=2.8;
    if(previousReport&&unix(previousReport)===t-1)line(a,y(previousReport.report[1]-4),a,cy,"#008373");
@@ -229,7 +266,7 @@ function draw(rows,baseCut){
    g.lineWidth=1;
    if(t===end){g.fillStyle="#008373";g.beginPath();g.arc(x(t),cy,4,0,Math.PI*2);g.fill()}
   }
-  previousReport=r.report?r:null;
+  previousReport=hasReport(r)?r:null;
   if(r.qoe?.[2]==null){prior=null;continue}
   const cy=y(r.qoe[2]/1000);
   g.lineWidth=1.5;
@@ -246,9 +283,10 @@ function renderUsb(s,state){
  $("timing").hidden=!live;
  const p=live&&state!=="down"?s.preview:null;
  $("preview").dataset.state=p?.state||"";
- $("previewTime").textContent=p?when(p.time)+"."+String(p.poll_ms).padStart(3,"0"):"";
- $("previewState").textContent=p?(p.state==="bad"?"有卡顿风险":"低风险"):state==="down"?"连接已断开":"等待有效轮询";
- $("previewState").className=p?.state==="bad"?"warn":p?"ok":"quiet";
+ $("previewTime").textContent=p?when(p.time)+"."+millis(p.poll_ms):"";
+ $("previewState").textContent=p?(p.held?"持续低收包":p.state==="warming"?"采样中":p.state==="bad"?"有卡顿风险":"低风险"):state==="down"?"连接已断开":"等待有效轮询";
+ $("previewState").className=p?.state==="bad"?"warn":p?.state==="good"?"ok":"quiet";
+ $("previewCost").textContent=p?"推理耗时 "+duration(p.infer_ms):"";
  $("previewScore").textContent=p?"风险分 "+fmt(p.score)+(p.adaptive_ready?"　动态阈值 ":"　暂用基准 ")+fmt(p.threshold)+"　·　第 3 秒"+forecast(p):"";
  if(!live||state==="down"||busy)trial=null;
  const elapsed=trial?(performance.now()-trial.start)/1000:0;
@@ -262,6 +300,7 @@ $("mark").onclick=()=>{
 };
 function render(s){
  last=s;
+ renderTimings();
  let demo=s.mode==="demo", active=["live","demo"].includes(s.phase);
  const r=active?s.rows.at(-1):null;
  const instant=!demo&&active&&s.poll_age!=null&&s.poll_age<=4.5?s.quick:null;
@@ -293,11 +332,12 @@ function render(s){
  $("root").disabled=busy||demo||s.phase==="stopped"||!s.selected||s.identity==="root"||$("device").value!==s.selected;
  $("stop").disabled=busy||s.phase==="stopped";$("demo").disabled=busy||s.phase==="connecting";$("usb").disabled=busy;
  $("stamp").textContent=r?when(r.time):"--:--:--";
- $("estimate").textContent=demo?"模型估计的网络体验":state==="down"?"主接口状态":"模型判断 · 秒末";
+ $("estimate").textContent=state==="down"?"主接口状态":"模型 + 规则 · 秒末";
  $("hero").dataset.state=state||"";
  $("quality").textContent=quality[state]||({unplugged:"连接中断",stopped:"已停止",done:"演示结束",error:"无法判断",stale:"数据不足"}[s.phase]||"等待数据");
  $("score").textContent=fmt(state==="down"?null:r?.score);
- const scored=state!=="down"&&r?.score!=null;
+ $("infer").textContent=duration(state==="down"?null:r?.infer_ms);
+ const scored=state!=="down"&&state!=="warming"&&r?.score!=null;
  $("criterion").textContent=scored?(r.adaptive_ready?"动态阈值 ":"暂用基准 ")+fmt(r.threshold):"动态阈值 —";
  $("age").textContent=r?"更新于 "+s.age.toFixed(1)+" 秒前":"";
  $("cut").hidden=state==="down"||r?.threshold==null;
@@ -311,14 +351,14 @@ function render(s){
  $("fixedFuture").textContent="第 3 秒 "+s.thresholds[1].toFixed(2)+" · "+(scored?(r.fixed_forecast?"有风险":"低风险"):"—");
  $("fixedNow").className=nowDiff?"warn":"";
  $("fixedFuture").className=futureDiff?"warn":"";
- $("calibration").textContent=!scored?"等待有效数据":!r.adaptive_ready?(r.rx==null?"本秒缺少收包差分":"收包历史积累中"):
+ $("calibration").textContent=!scored?"等待有效数据":r.held?"持续低收包，延续判差":!r.adaptive_ready?(r.rx==null?"本秒缺少收包差分":"收包历史积累中"):
    nowDiff||futureDiff?"动态阈值改变了判断":"动态判定与基准一致";
  $("future").className=r?.forecast?"warn":"";
  $("aux").textContent=demo?"历史播放标注":"主接口快提示";
  $("quick").textContent=demo?(r?.truth||"—"):instant?.status||"—";
  $("quick").className=r?.truth==="卡顿"||instant?.status==="持续低速"?"warn":"";
- if(demo&&r?.truth&&state!=="unknown"){
-  const match=(state==="bad"||state==="down")===(r.truth==="卡顿");
+ if(demo&&r?.truth&&judged(r)){
+  const match=(state==="bad")===(r.truth==="卡顿");
   $("quick").textContent=r.truth==="已排除"?"已排除":(r.truth==="卡顿"?"卡顿":"未标卡顿")+" · "+(match?(r.truth==="卡顿"?"命中":"一致"):(r.truth==="卡顿"?"漏报":"误报"));
   $("quick").style.fontSize="15px";
  }else $("quick").style.fontSize="";
@@ -337,28 +377,38 @@ function render(s){
   const time=s=>Date.parse(s.time.replace(" ","T")+"Z");
   records=records.filter(x=>time(records.at(-1))-time(x)<120000);
  }
- const valid=records.filter(x=>x.state!=="unknown");
- const reports=records.filter(x=>x.report),paired=reports.filter(x=>x.score!=null);
+ const reports=records.filter(hasReport),paired=reports.filter(judged);
  const logged=reports.at(-1);
  // A fresh report can arrive while the model still lacks a confirmed wlan0 poll.
  const current=active||(s.phase==="stale"&&s.age!=null&&s.age<=4)?records.at(-1):null;
- const report=current?.report;
- $("nativeNow").textContent="Wi-Fi QoE 上报　"+(report?reportText(report)+(report[1]===5?" · QOE_SLOW":"")+
-    "　"+when(current.time)+"."+String(report[0]).padStart(3,"0"):current?"本秒无上报":"—");
- $("nativeNow").className=report?.[1]===5?"error":"";
+ const report=hasReport(current)?current.report:null;
+ $("nativeNow").textContent="系统应用 QoE　"+reportText(report)+(current?"　"+when(current.time)+(report?"."+millis(report[0]):""):"");
+ $("nativeNow").className=report?.[1]===5?"error":report?"ok":"quiet";
  $("reportCount").textContent=logged?reports.length+" 秒 · 最近 "+when(logged.time):"暂无";
- $("agreement").textContent=logged?"报卡 "+reports.filter(x=>x.report[1]===5).length+" 秒　·　同秒对照 "+paired.length+" 秒　·　判断不同 "+paired.filter(x=>(x.state==="bad")!==(x.report[1]===5)).length+" 秒":
-    demo&&!s.compare?"该片段未记录上报，可切换淘宝直播":records.length?"未收到 Wi-Fi 主通道的 networkQoeChanged 上报":"等待 QoE 上报";
- $("summary").textContent=valid.length?"可判 "+valid.length+" 秒　·　报差 "+valid.filter(x=>["bad","down"].includes(x.state)).length+" 秒":"等待有效的主接口信号";
+ const strategy=x=>x.state==="bad", system=x=>x.report[1]===5;
+ const counts=(rows,what)=>"策略"+what+" "+rows.filter(strategy).length+" 秒 · 系统"+what+" "+rows.filter(system).length+" 秒";
+ $("agreement").textContent=paired.length?"同秒对照 "+paired.length+" 秒　·　"+counts(paired,"判差")+
+   "　·　分歧 "+paired.filter(x=>strategy(x)!==system(x)).length+" 秒":
+   logged?"暂无双方都可判断的秒":"等待有效的 Wi-Fi 应用上报";
+ $("truthStats").hidden=!demo||!paired.length;
+ let excluded=0;
+ if(demo&&paired.length){
+  const stalled=paired.filter(x=>x.truth==="卡顿"),normal=paired.filter(x=>x.truth==="未标卡顿");
+  excluded=paired.length-stalled.length-normal.length;
+  $("hits").textContent=stalled.length?"卡顿 "+stalled.length+" 秒　"+counts(stalled,"命中"):"暂无可对照的卡顿秒";
+  $("falseAlarms").textContent=normal.length?"未标卡顿 "+normal.length+" 秒　"+counts(normal,"误报"):"暂无可对照的未标卡顿秒";
+ }
+ $("summary").textContent=records.length?"策略可判 "+records.filter(judged).length+" 秒　·　系统有效上报 "+reports.length+" 秒　·　主接口断开 "+records.filter(x=>x.state==="down").length+" 秒"+
+   (excluded?"　·　同秒中未计对错 "+excluded+" 秒":""):"等待有效的主接口信号";
  $("duration").textContent=demo?"模拟手机 · 原速":active?"设备日志时间":"连接后每秒更新";
  draw(records,s.thresholds[0]);
  $("history").replaceChildren();$("empty").hidden=!!records.length;
  for(const x of records.slice(-6).reverse()){
   const tr=document.createElement("tr");
-  for(const [j,str] of [when(x.time),quality[x.state],reportText(x.report),fmt(x.score),nativeText(x.qoe),fmt(x.threshold),forecast(x),x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"].entries()){
+  for(const [j,str] of [when(x.time),x.held?"持续低收包":quality[x.state],reportText(x.report),fmt(x.score),nativeText(x.qoe),fmt(x.infer_ms),lagText(x.lag),fmt(x.threshold),forecast(x),x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"].entries()){
    const td=document.createElement("td");td.textContent=str;
-   if(j===1)td.className=x.state==="good"?"ok":x.state==="unknown"?"quiet":"error";
-   if(j===2&&x.report)td.className=x.report[1]===5?"error":"ok";
+   if(j===1)td.className=x.state==="good"?"ok":["unknown","warming"].includes(x.state)?"quiet":"error";
+   if(j===2)td.className=hasReport(x)?x.report[1]===5?"error":"ok":"quiet";
    if(j===4&&x.qoe)td.className=x.qoe[1]?"error":"ok";
    tr.append(td);
   }

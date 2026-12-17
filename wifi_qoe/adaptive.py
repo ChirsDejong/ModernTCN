@@ -9,6 +9,7 @@ import numpy as np
 
 from .model import window_rows
 from .panel import observations
+from .rules import LOW_RX
 from .stream import FUSED, features, seconds
 
 
@@ -28,11 +29,14 @@ class History:
         self.last = None
         self.reset_at = None
         self.ready = False
+        self.low_traffic = False
+        self.hold_left = 0
 
     def reset(self, t):
         self.rows.clear()
         self.reset_at = t
         self.ready = False
+        self.hold_left = 0
 
     def cuts(self, base, t, x, down):
         # A disconnect followed by a reconnect in one bucket still breaks calibration.
@@ -40,12 +44,39 @@ class History:
         if x is not None and t != self.reset_at and not x[-1, FUSED.index("disconnect")]:
             info = observations(x[-1])
         context = self.update(t, info, down)
-        return thresholds(base, context)
+        cuts = thresholds(base, context)
+        # The archived study uses the original context. A few background packets
+        # above a zero baseline should not look like a download recovering.
+        if self.ready and self.low_traffic:
+            cuts[0] = thresholds(base, (0., *context[1:]))[0]
+        return cuts
+
+    def decide(self, x, scores, cuts):
+        """Keep a recent alarm only while requests continue with very little data back."""
+        if np.isnan(x[-3, 0]):
+            return "warming", False, False
+        bad, forecast = scores >= cuts
+        held = False
+        if bad:
+            self.hold_left = 6
+        elif self.hold_left and len(self.rows) >= 4:
+            recent = x[-4:]
+            valid = recent[:, FUSED.index("has_delta")] == 1
+            # Allow one missed poll, never a link change or counter reset.
+            held = bool(valid.sum() >= 3 and np.all(valid | (recent[:, FUSED.index("poll_age")] > 0))
+                        and not recent[:, FUSED.index("wpa")].any()
+                        and np.all(recent[valid, FUSED.index("rx")] < log1p(LOW_RX))
+                        and np.count_nonzero(recent[valid, FUSED.index("tx_pps")] > 0) >= 2)
+            self.hold_left = self.hold_left - 1 if held else 0
+        else:
+            self.hold_left = 0
+        return "bad" if bad or held else "good", bool(forecast), held
 
     def update(self, t, info, down=False):
         self.ready = False
         if self.last is None or t != self.last + 1 or down or info is None:
             self.rows.clear()
+            self.hold_left = 0
         self.last = t
         if down or info is None:
             return (0., 0., 0.)
@@ -68,6 +99,8 @@ class History:
         if speed is None or packets is None:
             return (0., 0., 0.)
         self.ready = True
+        self.low_traffic = all(median(v[0] for v in part if v[0] is not None) < LOW_RX
+                               for part in (past, recent))
         drop = -(speed + packets) / 2
         signal = (median(v[3] for v in past) + 65) / 10
         return (max(-1., min(1., drop)), max(-1., min(1., delay or 0.)), max(-1., min(0., signal)))
@@ -138,7 +171,12 @@ def _episode(model, rows, start, reason, restart):
             yield t, ("未知", "", "未知", "", "恢复采样", 0, "", "")
             continue
         scores = model.score(x)
-        row = []
-        for score, cut in zip(scores, cuts):
-            row.extend(("差" if score >= cut else "好", f"{score:.6f}"))
-        yield t, (*row, "动态阈值实验", 0, *(f"{v:.6f}" for v in cuts))
+        state, forecast, held = history.decide(x, scores, cuts)
+        if state == "warming":
+            now = future = "未知"
+            reason_text = "起始采样"
+        else:
+            now, future = "差" if state == "bad" else "好", "差" if forecast else "好"
+            reason_text = "持续低收包" if held else "动态阈值实验"
+        yield t, (now, f"{scores[0]:.6f}", future, f"{scores[1]:.6f}", reason_text, 0,
+                  *(f"{v:.6f}" for v in cuts))

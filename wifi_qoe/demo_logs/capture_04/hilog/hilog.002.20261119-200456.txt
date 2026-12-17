@@ -8,6 +8,7 @@
 11-19 20:04:56.897 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:336,rssi:-59,chload:948,uldelay:14,rtt:114
 11-19 20:04:56.897 AdaBoostPredict# Ada_app,index:2,rssi:-59,chload:948,uldelay:14,rtt:111
 11-19 20:04:56.898 networkQoeChanged:level=5,channel=2
+11-19 20:04:56.899 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:04:57.067 tick
 11-19 20:04:57.544 tick
 11-19 20:04:57.912 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-53,chload:948,snr:24,ulDelay:323,txLinkSpeed:613,rxLinkSpeed:650,rxBytes:12715635,txBytes:764427,rxPackets:20227,txPackets:5262,txFailed:15,ifName=wlan0
@@ -236,6 +237,7 @@
 11-19 20:05:34.564 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:428,rssi:-53,chload:819,uldelay:18,rtt:243
 11-19 20:05:34.564 AdaBoostPredict# Ada_app,index:2,rssi:-53,chload:819,uldelay:18,rtt:333
 11-19 20:05:34.564 networkQoeChanged:level=5,channel=2
+11-19 20:05:34.570 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:05:35.000 tick
 11-19 20:05:35.315 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-49,chload:756,snr:18,ulDelay:47,txLinkSpeed:613,rxLinkSpeed:1485,rxBytes:23217042,txBytes:1311715,rxPackets:34832,txPackets:8424,txFailed:15,ifName=wlan0
 11-19 20:05:35.562 tick
@@ -361,6 +363,7 @@
 11-19 20:05:56.002 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-62,chload:968,uldelay:1055,rtt:55
 11-19 20:05:56.002 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:968,uldelay:1055,rtt:36
 11-19 20:05:56.002 networkQoeChanged:level=5,channel=2
+11-19 20:05:56.003 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:05:56.022 wlan0: Event SCAN_STARTED
 11-19 20:05:56.493 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-61,chload:938,snr:26,ulDelay:1055,txLinkSpeed:613,rxLinkSpeed:89,rxBytes:28181576,txBytes:1396144,rxPackets:40888,txPackets:9076,txFailed:15,ifName=wlan0
 11-19 20:05:56.505 tick
@@ -379,6 +382,7 @@
 11-19 20:05:59.129 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:659,rssi:-64,chload:938,uldelay:3539,rtt:194
 11-19 20:05:59.130 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:938,uldelay:3539,rtt:2
 11-19 20:05:59.132 networkQoeChanged:level=5,channel=2
+11-19 20:05:59.134 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:05:59.500 tick
 11-19 20:05:59.533 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-62,chload:887,snr:15,ulDelay:3619,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:28460441,txBytes:1403982,rxPackets:41205,txPackets:9171,txFailed:15,ifName=wlan0
 11-19 20:06:00.000 tick
@@ -394,6 +398,7 @@
 11-19 20:06:02.009 tick
 11-19 20:06:02.243 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:423,rssi:-60,chload:868,uldelay:135,rtt:38
 11-19 20:06:02.244 networkQoeChanged:level=5,channel=2
+11-19 20:06:02.245 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:02.502 tick
 11-19 20:06:02.560 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-60,chload:928,snr:26,ulDelay:16,txLinkSpeed:613,rxLinkSpeed:73,rxBytes:28828027,txBytes:1412162,rxPackets:41644,txPackets:9270,txFailed:15,ifName=wlan0
 11-19 20:06:03.024 tick
@@ -410,6 +415,7 @@
 11-19 20:06:05.000 tick
 11-19 20:06:05.362 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-63,chload:912,uldelay:912,rtt:2
 11-19 20:06:05.362 networkQoeChanged:level=5,channel=2
+11-19 20:06:05.363 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:05.505 tick
 11-19 20:06:05.596 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-60,chload:825,snr:33,ulDelay:1493,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:29171676,txBytes:1419190,rxPackets:41949,txPackets:9348,txFailed:15,ifName=wlan0
 11-19 20:06:06.001 tick
@@ -425,6 +431,7 @@
 11-19 20:06:08.036 tick
 11-19 20:06:08.482 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-60,chload:927,uldelay:1493,rtt:0
 11-19 20:06:08.482 networkQoeChanged:level=5,channel=2
+11-19 20:06:08.483 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:08.538 tick
 11-19 20:06:08.653 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:880,snr:28,ulDelay:1493,txLinkSpeed:1225,rxLinkSpeed:60,rxBytes:29467194,txBytes:1425364,rxPackets:42319,txPackets:9429,txFailed:15,ifName=wlan0
 11-19 20:06:09.040 tick
@@ -443,6 +450,7 @@
 11-19 20:06:11.507 tick
 11-19 20:06:11.607 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-65,chload:828,uldelay:3887,rtt:125
 11-19 20:06:11.609 networkQoeChanged:level=5,channel=2
+11-19 20:06:11.613 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:11.683 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-67,chload:867,snr:14,ulDelay:5062,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:29741711,txBytes:1436393,rxPackets:42653,txPackets:9507,txFailed:15,ifName=wlan0
 11-19 20:06:11.708 wlan0: Event SCAN_STARTED
 11-19 20:06:12.066 tick
@@ -461,6 +469,7 @@
 11-19 20:06:14.721 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-68,chload:915,snr:24,ulDelay:4135,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:29810923,txBytes:1444384,rxPackets:42730,txPackets:9567,txFailed:24,ifName=wlan0
 11-19 20:06:14.722 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-65,chload:867,uldelay:4163,rtt:18
 11-19 20:06:14.722 networkQoeChanged:level=5,channel=2
+11-19 20:06:14.723 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:14.737 wlan0: Event SCAN_STARTED
 11-19 20:06:15.000 tick
 11-19 20:06:15.532 tick
@@ -478,6 +487,7 @@
 11-19 20:06:17.761 wlan0: Event SCAN_STARTED
 11-19 20:06:17.847 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:615,rssi:-65,chload:915,uldelay:633,rtt:0
 11-19 20:06:17.851 networkQoeChanged:level=5,channel=2
+11-19 20:06:17.855 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:18.016 tick
 11-19 20:06:18.540 tick
 11-19 20:06:18.747 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-67,chload:788,snr:28,ulDelay:982,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:29970576,txBytes:1454245,rxPackets:42936,txPackets:9642,txFailed:31,ifName=wlan0
@@ -493,6 +503,7 @@
 11-19 20:06:20.773 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-68,chload:817,snr:26,ulDelay:825,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:30106526,txBytes:1458661,rxPackets:43099,txPackets:9692,txFailed:31,ifName=wlan0
 11-19 20:06:20.962 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:642,rssi:-68,chload:817,uldelay:825,rtt:0
 11-19 20:06:20.963 networkQoeChanged:level=5,channel=2
+11-19 20:06:20.965 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:21.000 tick
 11-19 20:06:21.567 tick
 11-19 20:06:21.778 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-66,chload:810,snr:24,ulDelay:825,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:30182944,txBytes:1460763,rxPackets:43179,txPackets:9719,txFailed:31,ifName=wlan0
@@ -525,6 +536,7 @@
 11-19 20:06:26.812 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-66,chload:833,snr:30,ulDelay:2181,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:30468454,txBytes:1474343,rxPackets:43436,txPackets:9861,txFailed:31,ifName=wlan0
 11-19 20:06:26.884 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-66,chload:833,uldelay:2181,rtt:0
 11-19 20:06:26.888 networkQoeChanged:level=5,channel=2
+11-19 20:06:26.888 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:26.898 wlan0: Event SCAN_STARTED
 11-19 20:06:27.017 tick
 11-19 20:06:27.500 tick
@@ -543,6 +555,7 @@
 11-19 20:06:30.000 tick
 11-19 20:06:30.003 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:505,rssi:-66,chload:833,uldelay:313,rtt:75
 11-19 20:06:30.004 networkQoeChanged:level=5,channel=2
+11-19 20:06:30.004 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:30.030 wlan0: Event SCAN_STARTED
 11-19 20:06:30.517 tick
 11-19 20:06:30.877 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:833,snr:28,ulDelay:356,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:30896064,txBytes:1485833,rxPackets:43956,txPackets:9997,txFailed:31,ifName=wlan0
@@ -559,6 +572,7 @@
 11-19 20:06:33.015 tick
 11-19 20:06:33.122 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-64,chload:837,uldelay:938,rtt:4
 11-19 20:06:33.123 networkQoeChanged:level=5,channel=2
+11-19 20:06:33.123 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:33.508 tick
 11-19 20:06:33.758 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:837,snr:7,ulDelay:938,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:31104733,txBytes:1493028,rxPackets:44223,txPackets:10097,txFailed:31,ifName=wlan0
 11-19 20:06:34.017 tick
@@ -574,6 +588,7 @@
 11-19 20:06:36.014 tick
 11-19 20:06:36.242 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-62,chload:873,uldelay:2002,rtt:0
 11-19 20:06:36.243 networkQoeChanged:level=5,channel=2
+11-19 20:06:36.244 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:36.517 tick
 11-19 20:06:36.773 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-62,chload:873,snr:26,ulDelay:2002,txLinkSpeed:1225,rxLinkSpeed:60,rxBytes:31384916,txBytes:1502090,rxPackets:44532,txPackets:10209,txFailed:31,ifName=wlan0
 11-19 20:06:37.017 tick
@@ -589,6 +604,7 @@
 11-19 20:06:39.018 tick
 11-19 20:06:39.365 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:477,rssi:-61,chload:926,uldelay:431,rtt:0
 11-19 20:06:39.370 networkQoeChanged:level=5,channel=2
+11-19 20:06:39.371 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:39.517 tick
 11-19 20:06:39.698 wlan0: Event SCAN_STARTED
 11-19 20:06:39.816 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-61,chload:926,snr:25,ulDelay:431,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:32003805,txBytes:1516901,rxPackets:45598,txPackets:10422,txFailed:31,ifName=wlan0
@@ -608,6 +624,7 @@
 11-19 20:06:42.017 tick
 11-19 20:06:42.483 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-60,chload:934,uldelay:1572,rtt:0
 11-19 20:06:42.483 networkQoeChanged:level=5,channel=2
+11-19 20:06:42.485 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:42.517 tick
 11-19 20:06:42.844 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-60,chload:934,snr:35,ulDelay:1572,txLinkSpeed:613,rxLinkSpeed:73,rxBytes:33196014,txBytes:1539221,rxPackets:47696,txPackets:10770,txFailed:31,ifName=wlan0
 11-19 20:06:43.016 tick
@@ -626,6 +643,7 @@
 11-19 20:06:45.607 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:923,rssi:-61,chload:826,uldelay:1209,rtt:821
 11-19 20:06:45.607 AdaBoostPredict# Ada_app,index:2,rssi:-61,chload:826,uldelay:1209,rtt:1447
 11-19 20:06:45.607 networkQoeChanged:level=5,channel=2
+11-19 20:06:45.608 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:45.862 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-61,chload:826,snr:18,ulDelay:1209,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:33996630,txBytes:1578354,rxPackets:49740,txPackets:11225,txFailed:31,ifName=wlan0
 11-19 20:06:46.006 tick
 11-19 20:06:46.517 tick
@@ -644,6 +662,7 @@
 11-19 20:06:48.725 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:615,rssi:-65,chload:792,uldelay:3871,rtt:52
 11-19 20:06:48.725 AdaBoostPredict# Ada_app,index:2,rssi:-65,chload:792,uldelay:3871,rtt:92
 11-19 20:06:48.726 networkQoeChanged:level=5,channel=2
+11-19 20:06:48.727 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:48.895 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-65,chload:792,snr:20,ulDelay:3871,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:34341302,txBytes:1590647,rxPackets:50162,txPackets:11341,txFailed:31,ifName=wlan0
 11-19 20:06:49.006 tick
 11-19 20:06:49.354 wlan0: Event SCAN_STARTED
@@ -679,6 +698,7 @@
 11-19 20:06:54.509 tick
 11-19 20:06:54.962 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:505,rssi:-66,chload:812,uldelay:436,rtt:0
 11-19 20:06:54.963 networkQoeChanged:level=5,channel=2
+11-19 20:06:54.964 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:54.969 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-66,chload:812,snr:10,ulDelay:436,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:34691698,txBytes:1619452,rxPackets:50716,txPackets:11606,txFailed:31,ifName=wlan0
 11-19 20:06:55.000 tick
 11-19 20:06:55.517 tick
@@ -697,6 +717,7 @@
 11-19 20:06:58.006 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-62,chload:856,snr:30,ulDelay:1361,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:34920783,txBytes:1626757,rxPackets:50958,txPackets:11688,txFailed:31,ifName=wlan0
 11-19 20:06:58.082 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-62,chload:856,uldelay:1361,rtt:0
 11-19 20:06:58.082 networkQoeChanged:level=5,channel=2
+11-19 20:06:58.083 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:06:58.517 tick
 11-19 20:06:59.011 tick
 11-19 20:06:59.019 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-68,chload:856,snr:30,ulDelay:1361,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:34986781,txBytes:1629089,rxPackets:51034,txPackets:11717,txFailed:31,ifName=wlan0
@@ -713,6 +734,7 @@
 11-19 20:07:01.048 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-67,chload:912,snr:24,ulDelay:1,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:35092523,txBytes:1634007,rxPackets:51163,txPackets:11764,txFailed:31,ifName=wlan0
 11-19 20:07:01.214 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:364,rssi:-67,chload:912,uldelay:1,rtt:0
 11-19 20:07:01.215 networkQoeChanged:level=5,channel=2
+11-19 20:07:01.217 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:01.517 tick
 11-19 20:07:02.011 tick
 11-19 20:07:02.059 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-68,chload:912,snr:16,ulDelay:1,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:35167450,txBytes:1636411,rxPackets:51266,txPackets:11790,txFailed:31,ifName=wlan0
@@ -728,6 +750,7 @@
 11-19 20:07:04.084 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-68,chload:831,snr:30,ulDelay:781,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:35255014,txBytes:1641702,rxPackets:51407,txPackets:11842,txFailed:44,ifName=wlan0
 11-19 20:07:04.326 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:642,rssi:-68,chload:831,uldelay:1281,rtt:0
 11-19 20:07:04.329 networkQoeChanged:level=5,channel=2
+11-19 20:07:04.339 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:04.517 tick
 11-19 20:07:05.000 tick
 11-19 20:07:05.106 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-68,chload:854,snr:29,ulDelay:658,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:35277842,txBytes:1644089,rxPackets:51438,txPackets:11859,txFailed:46,ifName=wlan0
@@ -744,6 +767,7 @@
 11-19 20:07:07.141 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-67,chload:944,snr:28,ulDelay:1550,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:35284538,txBytes:1646910,rxPackets:51448,txPackets:11889,txFailed:58,ifName=wlan0
 11-19 20:07:07.446 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:610,rssi:-67,chload:944,uldelay:2050,rtt:0
 11-19 20:07:07.449 networkQoeChanged:level=5,channel=2
+11-19 20:07:07.455 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:07.504 tick
 11-19 20:07:08.012 tick
 11-19 20:07:08.156 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-68,chload:721,snr:25,ulDelay:235,txLinkSpeed:742,rxLinkSpeed:60,rxBytes:35346894,txBytes:1649313,rxPackets:51543,txPackets:11914,txFailed:58,ifName=wlan0
@@ -760,6 +784,7 @@
 11-19 20:07:10.517 tick
 11-19 20:07:10.562 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:447,rssi:-68,chload:890,uldelay:235,rtt:0
 11-19 20:07:10.563 networkQoeChanged:level=5,channel=2
+11-19 20:07:10.569 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:11.012 tick
 11-19 20:07:11.201 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-67,chload:800,snr:13,ulDelay:1737,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:35504797,txBytes:1656589,rxPackets:51740,txPackets:11997,txFailed:58,ifName=wlan0
 11-19 20:07:11.517 tick
@@ -775,6 +800,7 @@
 11-19 20:07:13.503 tick
 11-19 20:07:13.682 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:425,rssi:-65,chload:859,uldelay:254,rtt:0
 11-19 20:07:13.683 networkQoeChanged:level=5,channel=2
+11-19 20:07:13.683 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:14.017 tick
 11-19 20:07:14.253 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-65,chload:750,snr:25,ulDelay:1716,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:35759937,txBytes:1669723,rxPackets:52091,txPackets:12123,txFailed:58,ifName=wlan0
 11-19 20:07:14.505 tick
@@ -792,6 +818,7 @@
 11-19 20:07:16.518 tick
 11-19 20:07:16.802 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:599,rssi:-63,chload:750,uldelay:1716,rtt:0
 11-19 20:07:16.803 networkQoeChanged:level=5,channel=2
+11-19 20:07:16.816 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:17.017 tick
 11-19 20:07:17.299 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:843,snr:25,ulDelay:3983,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:35890956,txBytes:1678581,rxPackets:52219,txPackets:12195,txFailed:58,ifName=wlan0
 11-19 20:07:17.408 wlan0: Event SCAN_STARTED
@@ -808,6 +835,7 @@
 11-19 20:07:19.508 tick
 11-19 20:07:19.924 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:423,rssi:-62,chload:843,uldelay:92,rtt:0
 11-19 20:07:19.925 networkQoeChanged:level=5,channel=2
+11-19 20:07:19.926 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:20.000 tick
 11-19 20:07:20.359 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-62,chload:909,snr:25,ulDelay:92,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:36079980,txBytes:1689825,rxPackets:52469,txPackets:12306,txFailed:58,ifName=wlan0
 11-19 20:07:20.517 tick
@@ -824,6 +852,7 @@
 11-19 20:07:23.017 tick
 11-19 20:07:23.042 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:423,rssi:-63,chload:836,uldelay:61,rtt:0
 11-19 20:07:23.043 networkQoeChanged:level=5,channel=2
+11-19 20:07:23.044 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:23.407 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:923,snr:35,ulDelay:10,txLinkSpeed:1485,rxLinkSpeed:60,rxBytes:36396498,txBytes:1698180,rxPackets:52852,txPackets:12402,txFailed:58,ifName=wlan0
 11-19 20:07:23.503 tick
 11-19 20:07:24.017 tick
@@ -856,6 +885,7 @@
 11-19 20:07:29.017 tick
 11-19 20:07:29.284 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:402,rssi:-63,chload:932,uldelay:82,rtt:0
 11-19 20:07:29.284 networkQoeChanged:level=5,channel=2
+11-19 20:07:29.286 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:29.485 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:823,snr:21,ulDelay:3803,txLinkSpeed:1485,rxLinkSpeed:60,rxBytes:36678674,txBytes:1701920,rxPackets:53177,txPackets:12439,txFailed:58,ifName=wlan0
 11-19 20:07:29.513 tick
 11-19 20:07:30.000 tick
@@ -872,6 +902,7 @@
 11-19 20:07:32.186 wlan0: Event SCAN_STARTED
 11-19 20:07:32.403 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-64,chload:868,uldelay:2074,rtt:0
 11-19 20:07:32.403 networkQoeChanged:level=5,channel=2
+11-19 20:07:32.404 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:32.513 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:919,snr:4,ulDelay:2074,txLinkSpeed:1485,rxLinkSpeed:60,rxBytes:36866179,txBytes:1702582,rxPackets:53374,txPackets:12448,txFailed:58,ifName=wlan0
 11-19 20:07:33.017 tick
 11-19 20:07:33.442 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:608,rssi:-63,chload:919,uldelay:2074,rtt:0
@@ -929,6 +960,7 @@
 11-19 20:07:43.637 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:817,snr:24,ulDelay:1801,txLinkSpeed:742,rxLinkSpeed:60,rxBytes:37936583,txBytes:1718884,rxPackets:54569,txPackets:12640,txFailed:58,ifName=wlan0
 11-19 20:07:43.842 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-64,chload:817,uldelay:1801,rtt:8
 11-19 20:07:43.842 networkQoeChanged:level=5,channel=2
+11-19 20:07:43.843 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:07:44.013 tick
 11-19 20:07:44.518 tick
 11-19 20:07:44.647 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:809,snr:35,ulDelay:1801,txLinkSpeed:742,rxLinkSpeed:60,rxBytes:38052326,txBytes:1719718,rxPackets:54709,txPackets:12644,txFailed:58,ifName=wlan0
@@ -1018,6 +1050,7 @@
 11-19 20:08:01.504 tick
 11-19 20:08:01.524 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-64,chload:885,uldelay:1422,rtt:18
 11-19 20:08:01.526 networkQoeChanged:level=5,channel=2
+11-19 20:08:01.530 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:01.853 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-61,chload:772,snr:30,ulDelay:2158,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39538953,txBytes:1726946,rxPackets:56654,txPackets:12734,txFailed:59,ifName=wlan0
 11-19 20:08:02.003 tick
 11-19 20:08:02.516 tick
@@ -1033,6 +1066,7 @@
 11-19 20:08:04.500 tick
 11-19 20:08:04.643 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:411,rssi:-64,chload:782,uldelay:204,rtt:0
 11-19 20:08:04.644 networkQoeChanged:level=5,channel=2
+11-19 20:08:04.645 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:04.894 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:939,snr:30,ulDelay:1289,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39584567,txBytes:1728521,rxPackets:56746,txPackets:12751,txFailed:64,ifName=wlan0
 11-19 20:08:05.000 tick
 11-19 20:08:05.511 tick
@@ -1048,6 +1082,7 @@
 11-19 20:08:07.517 tick
 11-19 20:08:07.762 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-64,chload:839,uldelay:1789,rtt:0
 11-19 20:08:07.763 networkQoeChanged:level=5,channel=2
+11-19 20:08:07.765 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:07.935 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-65,chload:891,snr:21,ulDelay:1289,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39599075,txBytes:1802677,rxPackets:56834,txPackets:13491,txFailed:68,ifName=wlan0
 11-19 20:08:08.016 tick
 11-19 20:08:08.517 tick
@@ -1064,6 +1099,7 @@
 11-19 20:08:10.517 tick
 11-19 20:08:10.882 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-61,chload:943,uldelay:1289,rtt:0
 11-19 20:08:10.883 networkQoeChanged:level=5,channel=2
+11-19 20:08:10.885 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:10.965 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-59,chload:943,snr:31,ulDelay:1289,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39621316,txBytes:1805897,rxPackets:56860,txPackets:13524,txFailed:68,ifName=wlan0
 11-19 20:08:11.009 tick
 11-19 20:08:11.517 tick
@@ -1081,6 +1117,7 @@
 11-19 20:08:14.002 tick
 11-19 20:08:14.002 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:599,rssi:-62,chload:710,uldelay:8276,rtt:0
 11-19 20:08:14.003 networkQoeChanged:level=5,channel=2
+11-19 20:08:14.004 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:14.508 tick
 11-19 20:08:15.002 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-62,chload:805,snr:19,ulDelay:8276,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39705071,txBytes:1811204,rxPackets:57020,txPackets:13580,txFailed:69,ifName=wlan0
 11-19 20:08:15.044 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:609,rssi:-62,chload:793,uldelay:8276,rtt:0
@@ -1116,6 +1153,7 @@
 11-19 20:08:21.103 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-59,chload:947,snr:10,ulDelay:3977,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39730805,txBytes:1820362,rxPackets:57088,txPackets:13681,txFailed:90,ifName=wlan0
 11-19 20:08:21.285 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-59,chload:947,uldelay:4477,rtt:0
 11-19 20:08:21.298 networkQoeChanged:level=5,channel=2
+11-19 20:08:21.299 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:21.511 tick
 11-19 20:08:22.017 tick
 11-19 20:08:22.128 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-59,chload:874,snr:25,ulDelay:29,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39752729,txBytes:1822386,rxPackets:57129,txPackets:13704,txFailed:90,ifName=wlan0
@@ -1133,6 +1171,7 @@
 11-19 20:08:24.142 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-61,chload:900,snr:26,ulDelay:2094,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39764172,txBytes:1827343,rxPackets:57150,txPackets:13733,txFailed:93,ifName=wlan0
 11-19 20:08:24.402 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-61,chload:900,uldelay:2094,rtt:2
 11-19 20:08:24.403 networkQoeChanged:level=5,channel=2
+11-19 20:08:24.403 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:24.514 tick
 11-19 20:08:25.000 tick
 11-19 20:08:25.155 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-60,chload:777,snr:28,ulDelay:2094,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39769227,txBytes:1828223,rxPackets:57162,txPackets:13744,txFailed:93,ifName=wlan0
@@ -1151,6 +1190,7 @@
 11-19 20:08:27.525 tick
 11-19 20:08:27.542 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-55,chload:871,uldelay:4077,rtt:0
 11-19 20:08:27.545 networkQoeChanged:level=5,channel=2
+11-19 20:08:27.551 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:28.070 tick
 11-19 20:08:28.180 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-57,chload:796,snr:30,ulDelay:4077,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39805901,txBytes:1851939,rxPackets:57203,txPackets:13839,txFailed:93,ifName=wlan0
 11-19 20:08:28.563 tick
@@ -1179,6 +1219,7 @@
 11-19 20:08:32.517 tick
 11-19 20:08:32.724 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-58,chload:825,uldelay:3938,rtt:0
 11-19 20:08:32.725 networkQoeChanged:level=5,channel=2
+11-19 20:08:32.726 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:33.000 tick
 11-19 20:08:33.132 wlan0: Event SCAN_STARTED
 11-19 20:08:33.236 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-57,chload:825,snr:30,ulDelay:5406,txLinkSpeed:742,rxLinkSpeed:60,rxBytes:39854124,txBytes:1867381,rxPackets:57289,txPackets:13948,txFailed:93,ifName=wlan0
@@ -1196,6 +1237,7 @@
 11-19 20:08:35.529 tick
 11-19 20:08:35.844 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:599,rssi:-57,chload:776,uldelay:5406,rtt:0
 11-19 20:08:35.844 networkQoeChanged:level=5,channel=2
+11-19 20:08:35.851 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:36.037 tick
 11-19 20:08:36.281 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-58,chload:889,snr:25,ulDelay:5406,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:39904760,txBytes:1882138,rxPackets:57387,txPackets:14015,txFailed:94,ifName=wlan0
 11-19 20:08:36.506 tick
@@ -1212,6 +1254,7 @@
 11-19 20:08:38.548 tick
 11-19 20:08:38.965 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-57,chload:960,uldelay:10043,rtt:0
 11-19 20:08:38.965 networkQoeChanged:level=5,channel=2
+11-19 20:08:38.970 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:39.003 tick
 11-19 20:08:39.330 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-58,chload:806,snr:5,ulDelay:10405,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:40092908,txBytes:1886450,rxPackets:57650,txPackets:14057,txFailed:95,ifName=wlan0
 11-19 20:08:39.518 tick
@@ -1234,6 +1277,7 @@
 11-19 20:08:43.000 tick
 11-19 20:08:43.123 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-58,chload:912,uldelay:677,rtt:81
 11-19 20:08:43.126 networkQoeChanged:level=5,channel=2
+11-19 20:08:43.129 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:43.369 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-58,chload:912,snr:30,ulDelay:235,txLinkSpeed:613,rxLinkSpeed:177,rxBytes:40870538,txBytes:1894047,rxPackets:59000,txPackets:14136,txFailed:95,ifName=wlan0
 11-19 20:08:43.560 tick
 11-19 20:08:44.008 tick
@@ -1249,6 +1293,7 @@
 11-19 20:08:46.001 tick
 11-19 20:08:46.253 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-61,chload:937,uldelay:1185,rtt:4
 11-19 20:08:46.254 networkQoeChanged:level=5,channel=2
+11-19 20:08:46.258 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:46.392 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-59,chload:854,snr:25,ulDelay:1758,txLinkSpeed:613,rxLinkSpeed:244,rxBytes:41457416,txBytes:1901522,rxPackets:59839,txPackets:14209,txFailed:95,ifName=wlan0
 11-19 20:08:46.507 tick
 11-19 20:08:47.012 tick
@@ -1287,6 +1332,7 @@
 11-19 20:08:50.564 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:407,rssi:-62,chload:835,uldelay:1,rtt:170
 11-19 20:08:50.564 AdaBoostPredict# Ada_app,index:2,rssi:-62,chload:835,uldelay:1,rtt:173
 11-19 20:08:50.565 networkQoeChanged:level=5,channel=2
+11-19 20:08:50.572 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:08:51.002 tick
 11-19 20:08:51.464 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-57,chload:835,snr:23,ulDelay:1888,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:41905608,txBytes:1929529,rxPackets:60439,txPackets:14384,txFailed:95,ifName=wlan0
 11-19 20:08:51.523 tick
@@ -1418,6 +1464,7 @@
 11-19 20:09:12.402 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-63,chload:825,uldelay:713,rtt:34
 11-19 20:09:12.402 AdaBoostPredict# Ada_app,index:2,rssi:-63,chload:825,uldelay:713,rtt:44
 11-19 20:09:12.403 networkQoeChanged:level=5,channel=2
+11-19 20:09:12.404 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:12.419 wlan0: Event SCAN_STARTED
 11-19 20:09:12.504 tick
 11-19 20:09:12.728 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:833,snr:26,ulDelay:713,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47724730,txBytes:2361754,rxPackets:72505,txPackets:17592,txFailed:96,ifName=wlan0
@@ -1438,6 +1485,7 @@
 11-19 20:09:15.524 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:606,rssi:-64,chload:780,uldelay:4579,rtt:9
 11-19 20:09:15.524 AdaBoostPredict# Ada_app,index:2,rssi:-64,chload:780,uldelay:4579,rtt:2
 11-19 20:09:15.524 networkQoeChanged:level=5,channel=2
+11-19 20:09:15.525 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:15.762 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-65,chload:892,snr:29,ulDelay:3121,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47768366,txBytes:2367351,rxPackets:72544,txPackets:17635,txFailed:104,ifName=wlan0
 11-19 20:09:16.000 tick
 11-19 20:09:16.512 tick
@@ -1453,6 +1501,7 @@
 11-19 20:09:18.503 tick
 11-19 20:09:18.648 AdaBoostPredict# Ada,index:2,NisPsSlow:0,NProba:436,rssi:-65,chload:810,uldelay:201,rtt:0
 11-19 20:09:18.653 networkQoeChanged:level=5,channel=2
+11-19 20:09:18.657 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:18.786 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-67,chload:819,snr:23,ulDelay:879,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47805752,txBytes:2372942,rxPackets:72579,txPackets:17675,txFailed:114,ifName=wlan0
 11-19 20:09:18.796 wlan0: Event SCAN_STARTED
 11-19 20:09:19.018 tick
@@ -1472,6 +1521,7 @@
 11-19 20:09:21.510 AVCODEC_JANK_FAULT LAST_FLUSH_TIME:1795090151210321#DURATION:10300008
 11-19 20:09:21.762 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-64,chload:819,uldelay:879,rtt:0
 11-19 20:09:21.764 networkQoeChanged:level=5,channel=2
+11-19 20:09:21.769 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:21.782 wlan0: Event SCAN_STARTED
 11-19 20:09:21.838 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:844,snr:27,ulDelay:4159,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47852748,txBytes:2382322,rxPackets:72670,txPackets:17733,txFailed:117,ifName=wlan0
 11-19 20:09:22.002 tick
@@ -1491,6 +1541,7 @@
 11-19 20:09:24.890 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:895,snr:26,ulDelay:4159,txLinkSpeed:1225,rxLinkSpeed:60,rxBytes:47875104,txBytes:2404791,rxPackets:72688,txPackets:17797,txFailed:118,ifName=wlan0
 11-19 20:09:24.905 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:624,rssi:-62,chload:844,uldelay:4159,rtt:31
 11-19 20:09:24.906 networkQoeChanged:level=5,channel=2
+11-19 20:09:24.908 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:25.000 tick
 11-19 20:09:25.542 tick
 11-19 20:09:25.903 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:951,snr:28,ulDelay:4159,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47876398,txBytes:2414169,rxPackets:72690,txPackets:17820,txFailed:118,ifName=wlan0
@@ -1519,6 +1570,7 @@
 11-19 20:09:30.000 tick
 11-19 20:09:30.083 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-63,chload:947,uldelay:4159,rtt:0
 11-19 20:09:30.086 networkQoeChanged:level=5,channel=2
+11-19 20:09:30.087 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:30.556 tick
 11-19 20:09:30.959 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:911,snr:33,ulDelay:4159,txLinkSpeed:1225,rxLinkSpeed:60,rxBytes:47883150,txBytes:2428866,rxPackets:72705,txPackets:17878,txFailed:119,ifName=wlan0
 11-19 20:09:31.015 tick
@@ -1535,6 +1587,7 @@
 11-19 20:09:33.043 tick
 11-19 20:09:33.208 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:610,rssi:-65,chload:934,uldelay:4159,rtt:0
 11-19 20:09:33.210 networkQoeChanged:level=5,channel=2
+11-19 20:09:33.214 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:33.618 tick
 11-19 20:09:33.949 wlan0: Event SCAN_STARTED
 11-19 20:09:34.000 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-65,chload:963,snr:29,ulDelay:4159,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47889382,txBytes:2431784,rxPackets:72717,txPackets:17900,txFailed:120,ifName=wlan0
@@ -1550,6 +1603,7 @@
 11-19 20:09:36.044 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:957,snr:22,ulDelay:4159,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47889382,txBytes:2432492,rxPackets:72717,txPackets:17909,txFailed:120,ifName=wlan0
 11-19 20:09:36.322 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:610,rssi:-64,chload:957,uldelay:4159,rtt:0
 11-19 20:09:36.323 networkQoeChanged:level=5,channel=2
+11-19 20:09:36.324 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:36.614 tick
 11-19 20:09:37.057 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-63,chload:962,snr:23,ulDelay:18145,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47889382,txBytes:2433166,rxPackets:72717,txPackets:17920,txFailed:121,ifName=wlan0
 11-19 20:09:37.362 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:603,rssi:-63,chload:962,uldelay:18145,rtt:0
@@ -1574,6 +1628,7 @@
 11-19 20:09:41.522 tick
 11-19 20:09:41.522 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:610,rssi:-64,chload:941,uldelay:18145,rtt:0
 11-19 20:09:41.526 networkQoeChanged:level=5,channel=2
+11-19 20:09:41.530 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:42.020 tick
 11-19 20:09:42.091 wlan0: Event SCAN_STARTED
 11-19 20:09:42.130 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:953,snr:26,ulDelay:18145,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47900869,txBytes:2435174,rxPackets:72743,txPackets:17939,txFailed:121,ifName=wlan0
@@ -1590,6 +1645,7 @@
 11-19 20:09:44.529 tick
 11-19 20:09:44.674 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:610,rssi:-64,chload:953,uldelay:18145,rtt:0
 11-19 20:09:44.674 networkQoeChanged:level=5,channel=2
+11-19 20:09:44.676 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:45.001 tick
 11-19 20:09:45.164 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:951,snr:22,ulDelay:18145,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47900952,txBytes:2435854,rxPackets:72744,txPackets:17948,txFailed:121,ifName=wlan0
 11-19 20:09:45.628 tick
@@ -1619,6 +1675,7 @@
 11-19 20:09:49.505 tick
 11-19 20:09:49.850 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:610,rssi:-64,chload:938,uldelay:18145,rtt:0
 11-19 20:09:49.851 networkQoeChanged:level=5,channel=2
+11-19 20:09:49.855 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:50.000 tick
 11-19 20:09:50.224 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-65,chload:875,snr:26,ulDelay:31919,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:47955712,txBytes:2444470,rxPackets:72790,txPackets:17979,txFailed:123,ifName=wlan0
 11-19 20:09:50.310 wlan0: Event SCAN_STARTED
@@ -1636,6 +1693,7 @@
 11-19 20:09:52.504 tick
 11-19 20:09:52.962 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-64,chload:875,uldelay:31613,rtt:0
 11-19 20:09:52.963 networkQoeChanged:level=5,channel=2
+11-19 20:09:52.965 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:53.023 tick
 11-19 20:09:53.260 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-64,chload:875,snr:28,ulDelay:31113,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:48029741,txBytes:2447853,rxPackets:72853,txPackets:17993,txFailed:135,ifName=wlan0
 11-19 20:09:53.503 tick
@@ -1652,6 +1710,7 @@
 11-19 20:09:56.002 tick
 11-19 20:09:56.084 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:606,rssi:-66,chload:764,uldelay:33066,rtt:0
 11-19 20:09:56.093 networkQoeChanged:level=5,channel=2
+11-19 20:09:56.098 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:56.307 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-68,chload:852,snr:23,ulDelay:33066,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:48131720,txBytes:2451804,rxPackets:72940,txPackets:18017,txFailed:136,ifName=wlan0
 11-19 20:09:56.509 tick
 11-19 20:09:57.011 tick
@@ -1667,6 +1726,7 @@
 11-19 20:09:59.005 tick
 11-19 20:09:59.208 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:606,rssi:-66,chload:751,uldelay:35763,rtt:0
 11-19 20:09:59.221 networkQoeChanged:level=5,channel=2
+11-19 20:09:59.222 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:09:59.350 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-66,chload:778,snr:25,ulDelay:37909,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:48180471,txBytes:2453900,rxPackets:72989,txPackets:18032,txFailed:138,ifName=wlan0
 11-19 20:09:59.444 wlan0: Event SCAN_STARTED
 11-19 20:09:59.560 tick
@@ -1684,6 +1744,7 @@
 11-19 20:10:02.105 wlan0: Event SCAN_STARTED
 11-19 20:10:02.322 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:599,rssi:-63,chload:778,uldelay:40182,rtt:0
 11-19 20:10:02.323 networkQoeChanged:level=5,channel=2
+11-19 20:10:02.324 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:10:02.374 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-62,chload:748,snr:13,ulDelay:39982,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:48214431,txBytes:2455446,rxPackets:73031,txPackets:18047,txFailed:139,ifName=wlan0
 11-19 20:10:02.509 tick
 11-19 20:10:03.035 tick
@@ -1700,6 +1761,7 @@
 11-19 20:10:05.399 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-65,chload:683,snr:26,ulDelay:43597,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:48305173,txBytes:2459096,rxPackets:73134,txPackets:18063,txFailed:146,ifName=wlan0
 11-19 20:10:05.448 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:606,rssi:-65,chload:723,uldelay:42976,rtt:0
 11-19 20:10:05.448 networkQoeChanged:level=5,channel=2
+11-19 20:10:05.450 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:10:05.642 tick
 11-19 20:10:06.021 tick
 11-19 20:10:06.415 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-66,chload:835,snr:9,ulDelay:43597,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:48329169,txBytes:2459990,rxPackets:73164,txPackets:18069,txFailed:146,ifName=wlan0
@@ -1717,6 +1779,7 @@
 11-19 20:10:08.504 tick
 11-19 20:10:08.567 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-67,chload:834,uldelay:43597,rtt:0
 11-19 20:10:08.567 networkQoeChanged:level=5,channel=2
+11-19 20:10:08.568 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:10:09.058 tick
 11-19 20:10:09.434 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-66,chload:834,snr:6,ulDelay:43597,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:48431457,txBytes:2462790,rxPackets:73264,txPackets:18089,txFailed:146,ifName=wlan0
 11-19 20:10:09.500 tick
@@ -1735,6 +1798,7 @@
 11-19 20:10:11.519 tick
 11-19 20:10:11.682 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:631,rssi:-65,chload:838,uldelay:49440,rtt:0
 11-19 20:10:11.684 networkQoeChanged:level=5,channel=2
+11-19 20:10:11.685 WifiNetworkMgrExt: detect qoe slow, notify dps
 11-19 20:10:12.084 tick
 11-19 20:10:12.451 StaStateMachine: SignalPoll,bssid:AP1,networkId:1,freq:5180,wifiLinkType:5,rssi:-67,chload:813,snr:25,ulDelay:49440,txLinkSpeed:613,rxLinkSpeed:60,rxBytes:48462881,txBytes:2464988,rxPackets:73292,txPackets:18107,txFailed:147,ifName=wlan0
 11-19 20:10:12.500 tick

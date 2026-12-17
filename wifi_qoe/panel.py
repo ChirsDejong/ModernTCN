@@ -10,13 +10,14 @@ import numpy as np
 import torch
 
 from .data import cases, device_path, level_of, targets
-from .model import HERE, normalize, window_rows
-from .predict import Predictor
+from .model import HERE, window_rows
+from .predict import Predictor, timed_score
 from .prepare import cache_name
 from .stream import FUSED, seconds, wall
 
 MODES = ("hilog", "fused", "framework")
 TITLES = {
+    "outage": "12 月 17 日 · 实盘断网",
     "ecnu_roam_pm_video": "华师大 · Mate90 PM 漫游直播",
     "ecnu_roam_video": "华师大 · Mate90 漫游直播",
     "ecnu_live": "华师大 · 漫游直播", "ecnu_weak": "华师大 · 弱场短视频",
@@ -51,28 +52,50 @@ def read_scores(results, mode):
     return scores
 
 
-@torch.inference_mode()
 def replay(model, rows, lo, hi):
-    """Batch independent past-only windows; preserve explicit disconnect overrides."""
+    """Measure the same individual CPU calls used by live monitoring."""
     output = [None] * (hi - lo)
-    inputs, indices = [], []
     for t, window, down in window_rows(rows, model.config["window"]):
         if t < lo:
             continue
         if t >= hi:
             break
         if down:
-            output[t-lo] = [None, 1, None, None]
+            output[t-lo] = [None, 1, None, None, None]
         elif window is not None:
-            inputs.append(window[:, model.indices])
-            indices.append(t-lo)
-    if inputs:
-        z = normalize(torch.from_numpy(np.stack(inputs)), model.mean, model.scale, model.config)
-        p = torch.cat([model.model(v.transpose(1, 2).contiguous()).sigmoid()
-                       for v in z.split(256)]).numpy()
-        for i, score, flag in zip(indices, p, p >= model.thresholds):
-            output[i] = [round(float(score[0]), 6), int(flag[0]), round(float(score[1]), 6), int(flag[1])]
+            score, elapsed = timed_score(model, window)
+            flag = score >= model.thresholds
+            output[t-lo] = [round(float(score[0]), 6), int(flag[0]),
+                            round(float(score[1]), 6), int(flag[1]), elapsed]
     return output
+
+
+def strategy_replay(model, rows, lo, hi, resets, *, preheated=False):
+    """Compute the live and fixed decisions from the same hilog call for each second."""
+    from .adaptive import History
+    from .live_stream import frames
+
+    history = History()
+
+    def stream():
+        for row in rows:
+            if row[0] in resets:
+                history.reset(row[0])
+            yield row
+
+    fixed, strategy = [None] * (hi-lo), [None] * (hi-lo)
+    for r in frames(stream(), model, None if preheated else lo, hi, history):
+        i = int(seconds(r["time"])) - lo
+        if i < 0:
+            continue
+        if r["state"] == "down":
+            fixed[i] = [None, 1, None, None, None]
+        if r["score"] is not None:
+            fixed[i] = [r["score"], int(r["fixed_bad"]), r["future"], int(r["fixed_forecast"]), r["infer_ms"]]
+        if r["state"] in ("good", "bad"):
+            strategy[i] = [r["score"], int(r["state"] == "bad"), r["future"], int(r["forecast"]),
+                           r["infer_ms"], r["threshold"], r["future_threshold"], r["held"]]
+    return fixed, strategy
 
 
 def half_view(records, rows):
@@ -119,18 +142,22 @@ def bundle(root, results, cases_file="cases.csv", holdout_file="holdout.csv"):
                     float(row["score_3s"]) if row["score_3s"] else None,
                     int(row["bad_3s"]) if row["bad_3s"] else None]
     panels = []
-    for filename, held in [(holdout_file, True), (cases_file, False)]:
+    files = [(holdout_file, True), (cases_file, False)]
+    if cases_file == "cases.csv" and holdout_file == "holdout.csv" and (Path(root) / "实盘数据").is_dir():
+        files.append(("outage.csv", True))
+    for filename, held in files:
         for name, rows in cases(filename).items():
             r = rows[0]
             lo, hi = floor(seconds(r["window_start"])), ceil(seconds(r["window_end"]))
             level = level_of(rows)
-            split = "holdout" if held else "cv" if level == "high" else level
+            split = "field" if filename == "outage.csv" else "holdout" if held else "cv" if level == "high" else level
             device = device_path(root, r["path"])
             with np.load(cache_name(device, root)) as f:
                 if tuple(f["fields"]) != FUSED:
                     raise ValueError("特征已变，请重新提取")
                 ts, x, down = f["t"], f["x"], f["down"]
-                fast, qoe, reports, polls = {}, {}, {}, {}
+                resets = set(f["resets"]) if "resets" in f else set()
+                fast, qoe, reports, polls, lag, rules = {}, {}, {}, {}, {}, {}
                 if "quick" in f:
                     fast = {int(t): obs.tolist() for t, obs in zip(ts, f["quick"]) if lo <= t < hi and obs[0] >= 0}
                 if "qoe" in f:
@@ -141,8 +168,14 @@ def bundle(root, results, cases_file="cases.csv", holdout_file="holdout.csv"):
                                if lo <= t < hi and report[0] >= 0}
                 if "polls" in f:
                     polls = {int(t): int(count) for t, count in zip(ts, f["polls"]) if lo <= t < hi}
+                if "lag" in f:
+                    lag = {int(t): v.tolist() for t, v in zip(ts, f["lag"]) if lo <= t < hi and v[1]}
+                if "rules" in f:
+                    rules = {int(t): int(v) for t, v in zip(ts, f["rules"]) if lo <= t < hi and v >= 0}
             # Twelve prior valid deltas are already included in the feature cache.
             keep = (ts >= lo - max(m.config["window"] for m in models)) & (ts < hi)
+            if split == "field":
+                keep = ts < hi  # As in continuous monitoring, calibrate before the video starts.
             raw = [(int(t), v if np.isfinite(v[0]) else None, bool(d))
                    for t, v, d in zip(ts[keep], x[keep], down[keep])]
             info = [None] * (hi-lo)
@@ -175,8 +208,12 @@ def bundle(root, results, cases_file="cases.csv", holdout_file="holdout.csv"):
                     studies[profile] = dict(
                         config=[v["threshold"] for v in rel[profile]["november"]] + [15],
                         rows=[relative[name, profile].get(t) for t in timeline])
+            archived = [[mode[name].get(t) for t in timeline] for mode in scores]
+            fixed, strategy = strategy_replay(models[0], raw, lo, hi, resets, preheated=split == "field")
             panels.append(dict(studies=studies, fast=[fast.get(t) for t in timeline],
                                qoe=[qoe.get(t) for t in timeline], report=[reports.get(t) for t in timeline],
+                               lag=[lag.get(t) for t in timeline],
+                               rules=[rules.get(t) for t in timeline],
                                polls=[polls.get(t) for t in timeline],
                                half=half_view(half[name], rows) if name in half else None,
                                rx=[rx[name].get(t) for t in timeline],
@@ -184,9 +221,9 @@ def bundle(root, results, cases_file="cases.csv", holdout_file="holdout.csv"):
                                truth=truth.astype(int).tolist(), events=sorted(events),
                                info=info, states=states, config=configs,
                                saved=[[m.thresholds[0], m.thresholds[1], m.config["window"]] for m in models],
-                               cv=[[mode[name].get(t) for t in timeline] for mode in scores],
-                               live=[replay(m, raw, lo, hi) for m in models]))
-    panels.sort(key=lambda c: (["holdout", "cv", "proxy", "probe"].index(c["split"]),
+                               cv=archived, strategy=strategy,
+                               live=[fixed, *(replay(m, raw, lo, hi) for m in models[1:])]))
+    panels.sort(key=lambda c: (["holdout", "field", "cv", "proxy", "probe"].index(c["split"]),
                                c["name"] != "ecnu_roam_pm_video", c["start"]))
     return panels
 

@@ -12,6 +12,7 @@ from .adaptive import History
 from .data import cases, device_path, intervals
 from .fast import ImmediateRx
 from .model import window_rows
+from .predict import timed_score
 from .stream import FUSED, FeatureState, buckets, features, file_streams, observed_features, seconds, wall
 
 
@@ -110,16 +111,18 @@ def frames(observations, model, start=None, end=None, history=None):
         if start is not None and t < start:
             continue
         cuts = history.cuts(model.thresholds, t, x, down)
-        item = dict(time=wall(t), state="down" if down else "unknown", score=None, future=None)
+        item = dict(time=wall(t), state="down" if down else "unknown", score=None, future=None, infer_ms=None)
         if x is not None and not down:
             v = dict(zip(FUSED, x[-1]))
-            score, future = model.score(x)
-            item.update(state="bad" if score >= cuts[0] else "good",
+            scores, infer_ms = timed_score(model, x)
+            score, future = scores
+            state, forecast, held = history.decide(x, scores, cuts)
+            item.update(state=state, held=held, infer_ms=infer_ms,
                         adaptive_ready=history.ready, fixed_bad=bool(score >= model.thresholds[0]),
                         fixed_forecast=bool(future >= model.thresholds[1]),
                         threshold=round(float(cuts[0]), 6), future_threshold=round(float(cuts[1]), 6),
                         score=round(float(score), 6), future=round(float(future), 6),
-                        forecast=bool(future >= cuts[1]),
+                        forecast=forecast,
                         signal=int(v["rssi"]), load=int(v["load"]), age=int(v["poll_age"]),
                         scan=bool(v["scan"]), change=bool(v["wpa"]),
                         rx=round(expm1(v["rx"])) if v["has_delta"] else None,
@@ -139,7 +142,7 @@ def compared_frames(rows, model, history, *, state=None, recent=None, start=None
         for row, bucket in observed_features(rows, state=state, on_disconnect=history.reset):
             if recent is not None:
                 recent.append(row)
-            evidence = {key: bucket[key] for key in ("qoe", "report") if key in bucket}
+            evidence = {key: bucket[key] for key in ("qoe", "report", "lag") if key in bucket}
             yield row
 
     for item in frames(closed(), model, start, end, history):

@@ -6,15 +6,15 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-from .stream import STAMP, wifi_qoe_level
+from .stream import STAMP, lag_event, wifi_qoe_level
 
 
 _TOOLS = Path(__file__).resolve().parent / "work" / "hdc"
 _FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 _SERIAL = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._-]{0,127}")
 # Only content patterns: hilog -e searches messages, not process names or tags.
-_FILTER = ("SignalPoll,|AIWifiInfo:|AdaBoostPredict#|networkQoeChanged:|OnConnectChanged|"
-           "AfterApLinked|wlan0: (Event SCAN|State:|CTRL-)")
+_FILTER = ("SignalPoll,|AIWifiInfo:|AdaBoost|networkQoeChanged|OnConnectC|AfterApL|"
+           "wlan0: (Event|State:|CTRL-)|WIFIPRO_QOE_SLOW|notify dps")
 _MATCH = re.compile(rb"StaStateMachine: SignalPoll,bssid:|AIWifiInfo:txRate:|"
                     rb"AdaBoostPredict# Ada(_app)?,index:2,.*?\brssi:|"
                     rb"OnConnectChangedCallBack status:|AfterApLinkedprocess, Receive bssid=|"
@@ -127,7 +127,7 @@ def relevant(line: bytes) -> bool:
         return False
     if b"networkQoeChanged:" in line:
         return wifi_qoe_level(line) is not None
-    return bool(_MATCH.search(line))
+    return bool(_MATCH.search(line) or lag_event(line))
 
 
 def start(exe, target, local_filter=False) -> subprocess.Popen[bytes]:

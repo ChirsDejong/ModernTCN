@@ -1,10 +1,18 @@
 """Streaming inference for one device, using the same feature and window code as training."""
+from time import perf_counter_ns
 
 import numpy as np
 import torch
 
 from .model import HERE, HORIZONS, classifier, normalize, window_rows
 from .stream import FUSED, features
+
+
+def timed_score(model, x):
+    """Wall time of one CPU score call, including input selection and normalization."""
+    start = perf_counter_ns()
+    scores = model.score(x)
+    return scores, round((perf_counter_ns() - start) / 1_000_000, 6)
 
 
 class Predictor:
