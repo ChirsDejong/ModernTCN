@@ -1,12 +1,2 @@
-einops
-matplotlib
-numpy
-pandas
-patool
-reformer-pytorch
-scikit-learn
-scipy
-sktime
-sympy
-torch
-tqdm
+numpy==1.26.4
+torch==2.5.1

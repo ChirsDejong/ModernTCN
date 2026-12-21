@@ -1,0 +1,3 @@
+session,group,path,window_start,window_end,start,end,confidence,kind,source
+outage,field,实盘数据,2026-12-17 20:45:53,2026-12-17 20:47:47,2026-12-17 20:46:00,2026-12-17 20:47:37,high,outage,人工记录断网和恢复
+outage,field,实盘数据,2026-12-17 20:45:53,2026-12-17 20:47:47,2026-12-17 20:47:37,2026-12-17 20:47:47,ignore,recovery,恢复观察

@@ -1,0 +1,6 @@
+WiFi-QoE*.cmd text eol=crlf
+wifi_qoe/** text=auto eol=lf
+wifi_qoe/**/*.pt binary
+wifi_qoe/**/*.onnx binary
+wifi_qoe/**/*.ms binary
+wifi_qoe/**/*.png binary

@@ -1,0 +1,2 @@
+session,group,path,window_start,window_end,start,end,confidence,kind,source
+ap_1221,field,ap_1221.npz,2026-12-21 12:01:59,2026-12-21 12:03:33,2026-12-21 12:02:29,2026-12-21 12:03:00,high,outage,人工记录 AP 断网和恢复

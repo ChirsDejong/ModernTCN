@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi 体验回放 · 多模型对比</title>
+<style>
+:root{--ink:#14263c;--soft:#566b81;--line:#dae4ee;--blue:#245de0;--teal:#007e70;--bad:#c7354d;--warn:#aa570c;--muted:#f2f6fb}
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:var(--ink);font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#12263e;color:white}header>div,main{width:min(1580px,96%);margin:auto}
+header>div,.flex,.buttons,.segment,.summary,.legend,.stathead{display:flex;align-items:center;gap:12px}
+header>div{height:61px}header svg{width:32px}h1,h2,p{margin:0}h1{font-size:19px;letter-spacing:.3px}h2{font-size:16px}
+.mark{font-weight:700;color:#85e6d8;font-size:17px;border-right:1px solid #496079;padding-right:15px}
+.right{margin-left:auto}header small{color:#c2d4e4}main{padding:19px 0 40px}
+select,button,input{font:inherit;cursor:pointer;color:inherit}button,select{background:white;border:1px solid #cddbe9;border-radius:7px;padding:7px 12px;white-space:nowrap;min-height:36px}button:hover,select:hover{border-color:#7495d3;background:#f4f8ff}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #7aacfe;outline-offset:2px}
+.segment{background:#e2eaf4;border-radius:9px;padding:3px;gap:1px}.segment button{border:0;background:none;color:#4c617a;font-size:13px;padding:4px 14px;min-height:32px}
+.segment .selected{color:var(--blue);background:white;font-weight:650;box-shadow:0 1px 4px #182e491a;border-radius:6px}
+.toolbar{flex-wrap:wrap;margin:0 0 13px}.toolbar #case{min-width:265px;font-weight:600}small,.note{color:var(--soft);font-size:12px}
+.box{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 4px #1b3f7005}
+.summary{gap:0;display:grid;grid-template-columns:1.16fr .96fr 1fr .85fr 1.13fr 1.12fr;padding:16px 2px}
+.summary>div{padding:0 21px;border-left:1px solid #e4eaf2;min-width:0}.summary>div:first-child{border:0}
+.summary span{display:block;color:var(--soft);font-size:13px}.summary strong{display:block;font-weight:650;font-size:21px;line-height:1.35;margin:4px 0}
+.summary #clock{font:600 28px/1.02 Consolas,monospace;letter-spacing:1px}
+.good{color:var(--teal)}.bad{color:var(--bad)}.warn{color:var(--warn)}.blue{color:var(--blue)}.dim{color:var(--soft)}
+.chart{margin-top:13px;padding:17px 21px 14px}.stathead{justify-content:space-between;flex-wrap:wrap;gap:6px}
+.legend{font-size:13px;color:var(--soft);flex-wrap:wrap;gap:6px 16px}.legend span:before{content:"";display:inline-block;vertical-align:0;width:9px;height:9px;background:var(--color);border-radius:2px;margin-right:5px}
+.graph{position:relative;margin-top:6px}.graph canvas{display:block;width:100%;height:clamp(520px,57vh,740px);cursor:crosshair;touch-action:none}
+.chart .flex{flex-wrap:wrap;gap:8px}
+#models{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;margin:12px 0}
+#models button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px 12px;padding:9px 14px;flex-wrap:wrap;border-color:#d8e2ed}
+#models button[aria-pressed=true]{border-color:var(--color);box-shadow:inset 3px 0 var(--color);background:color-mix(in srgb,var(--color) 5%,white)}
+#models b{font-size:15px;color:var(--color)}#models b:before{display:inline-block;content:"";width:16px;height:3px;vertical-align:middle;background:currentColor;border-radius:2px;margin-right:6px}
+#models span{display:block;font-size:13px;line-height:1.7}#models strong{margin-right:8px}
+#models small{display:block}#expand{font-size:13px;color:var(--blue);font-weight:600;padding:5px 10px}
+.expanded header,.expanded main>:not(.chart){display:none}
+.expanded main{width:100%;padding:0}.expanded .chart{margin:0;border:0;border-radius:0;min-height:100dvh}
+.expanded .graph canvas{height:max(570px,calc(100dvh - 310px))}
+.expanded #models b{font-size:17px}.expanded #models span{font-size:15px}
+#chartScope{font-size:13px;color:var(--soft)}
+.chart details{margin:0 0 6px}
+#infer{font-variant-numeric:tabular-nums;font-size:18px}#latency{color:var(--soft);font-size:12px}
+#nativeNow{color:#086d63;font-weight:600;display:flex;flex-wrap:wrap;column-gap:16px}#nativeLink{color:#086d63;border-color:#98cfc6;font-size:13px}
+#paired{margin-top:13px;padding:14px 20px;font-size:13px}
+#paired table{margin:5px 0;font-variant-numeric:tabular-nums}#paired td:not(:first-child),#paired th:not(:first-child){text-align:right}
+#paired td:first-child{font-weight:600;color:var(--color)}
+#paired .flex{flex-wrap:wrap}#paired select{font-size:13px;padding:4px 8px;min-height:30px}
+#pairedNote,#pairedEvents{display:block}#pairedEvents{margin:7px 0 4px}
+@media(max-width:680px){
+ #paired{padding:12px}
+ #paired table{display:grid;grid-template-columns:repeat(var(--columns,4),minmax(max-content,1fr))}
+ #paired thead,#paired tbody{display:contents}
+ #paired tr{display:grid;grid-template-rows:repeat(9,30px)}
+ #paired td,#paired th{position:static;text-align:right;padding:5px 4px;font-size:12px}
+ #paired th:not(:first-child),#paired th:first-child{text-align:left}
+}
+#hover{position:absolute;pointer-events:none;display:none;top:10px;background:#152b47ef;color:white;border-radius:6px;padding:8px 12px;font-size:12px;white-space:pre-line}
+#scrub{width:100%;display:block;accent-color:var(--blue);margin:6px 0 11px;height:15px}
+.buttons{flex-wrap:wrap;gap:7px}.buttons button{font-size:13px}.buttons select{padding:6px}.primary{color:white;background:var(--blue);border-color:var(--blue);min-width:83px;font-weight:600}.primary:hover{background:#194cbe}
+.note{margin-top:9px}.pill{background:#e8f0ff;color:#174ab8;border-radius:5px;padding:3px 7px;font-size:12px;font-weight:500}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:13px;margin-top:13px}.two>.box{padding:18px 21px;min-width:0}
+.numbers,.signals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.numbers>div,.signals>div{background:#f4f7fb;padding:10px 12px;border-radius:8px}.numbers b,.signals b{display:block;font-size:18px;font-weight:600;white-space:nowrap}.signals{grid-template-columns:repeat(3,1fr)}.signals b{font-size:16px}
+.table{overflow:auto;max-height:205px;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;font-weight:400;padding:7px 5px;border-bottom:1px solid #e4ebf2;white-space:nowrap}th{color:var(--soft);background:white;position:sticky;top:0}td button{color:var(--blue);padding:1px 3px;min-height:0;font:600 14px Consolas,monospace;border:0;background:none}tr.active,tr:hover{background:#edf4ff}
+details{margin-top:16px;color:var(--soft);font-size:13px}summary{cursor:pointer;font-weight:600}details p{margin:6px 0}
+@media(max-width:980px){.summary>div{padding:0 12px}.summary small{font-size:11px}.two{grid-template-columns:1fr}.toolbar .right{margin-left:0}.signals{grid-template-columns:repeat(4,1fr)}.buttons .right{margin-left:0}}
+@media(max-width:740px){.summary{grid-template-columns:repeat(2,1fr);gap:15px 0}.summary>div:nth-child(odd){border-left:none}.summary>div:first-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:6px}.summary>div:nth-child(even){border-left:none}.summary #clock{font-size:23px}.chart,.two>.box{padding:13px}.toolbar{gap:7px}.toolbar label,header small{display:none}.segment{flex-wrap:wrap}.segment button{padding:4px 8px}.numbers,.signals{grid-template-columns:repeat(2,1fr)}.mark{font-size:14px}.legend{gap:8px}h1{font-size:16px}main{padding-top:12px}}
+@media(max-width:1060px){.summary{grid-template-columns:repeat(3,1fr);row-gap:12px}.summary>div:nth-child(4){border:0}}
+@media(max-width:740px){.summary{grid-template-columns:repeat(2,1fr)}.summary>div:last-child{grid-column:1/-1}}
+@media(max-width:740px){
+ .toolbar select,.toolbar #case{max-width:100%;min-width:0}
+ #models{grid-template-columns:1fr;gap:5px}#models button{padding:5px 9px;gap:2px 6px}
+ #models span,#models small,.expanded #models span{font-size:12px}#models b,.expanded #models b{font-size:13px}
+ #models strong{margin:0}.chart .legend{font-size:12px;gap:5px 10px}
+}
+</style></head>
+<body>
+<header><div><svg viewBox="0 0 32 32" fill="none" stroke="#85e6d8" stroke-width="2.6" stroke-linecap="round"><path d="M3 10Q16 0 29 10M8 16Q16 9 24 16M12 22Q16 18 20 22"/><circle cx="16" cy="27" r="1.7" fill="#85e6d8" stroke="none"/></svg><span class="mark">Wi-Fi QoE</span><h1>体验回放 · 多模型对比</h1><small class="right">离线回放 · 已计算分数　/　UTC+8</small></div></header>
+<main>
+<div class="flex toolbar">
+<label for="case">场景</label><select id="case" aria-label="回放案例"></select>
+<select id="source" aria-label="回放来源"><option value="strategy">历史对照 · 动态门限与延续</option><option value="cv">回测结果</option><option value="live">当前权重 · 固定阈值</option><option value="field_trial">生产复测 v2</option></select>
+<label><input id="assist" type="checkbox"> AP 断流辅助</label>
+<label><input id="levelAssist" type="checkbox"> 应用等级 5 补报（实验）</label>
+</div>
+<div class="summary box">
+<div><span>日志时间</span><strong id="clock"></strong><small id="date"></small></div>
+<div><span id="labelTitle">播放器记录</span><strong id="truth"></strong><small id="evidence"></small></div>
+<div><span id="selectedModel">模型判断</span><strong id="pred"></strong><small id="score"></small></div>
+<div><span>逐秒对照</span><strong id="verdict"></strong><small id="reason"></small></div>
+<div><span id="ahead">第 3 秒预测</span><strong id="future"></strong><small id="risk"></small></div>
+<div><span id="timingTitle">单次推理</span><strong id="infer"></strong><small id="latency"></small></div>
+</div>
+<section class="box chart">
+<div class="stathead">
+<div class="flex"><h2>风险与卡顿时间线</h2><span id="chartScope"></span><span class="pill" id="scope"></span></div>
+<div class="flex">
+<div class="segment" aria-label="风险曲线"><button data-horizon="0">当前秒</button><button data-horizon="1">第 3 秒预测</button></div>
+<button id="expand" aria-pressed="false" title="按 Esc 退出放大">放大图表</button>
+</div></div>
+<div id="models" aria-label="选择主模型，切换阈值线、逐秒判断与事件列表"></div>
+<div class="stathead">
+<div class="legend"><span style="--color:#c67819" id="cutLegend"></span><span style="--color:#344b70" id="legend">播放器记录</span><span style="--color:#088677">命中</span><span style="--color:#e28c31">误报</span><span style="--color:#db5268">漏报</span><span style="--color:#c3cbd6">不计分</span><span style="--color:#086d63" id="qoeLegend">当前 QoE</span></div>
+<small id="modelHint"></small>
+</div>
+<div class="graph"><canvas id="plot" aria-label="模型风险、逐秒对照和当前 QoE 时间线，可点击定位"></canvas><div id="hover"></div></div>
+<div class="stathead"><span id="nativeNow"><span id="appNow"></span></span><span id="ruleNow"></span><small id="coverage"></small><button id="nativeLink" hidden>查看淘宝直播的当前 QoE</button></div>
+<input id="scrub" type="range" min="0" value="0" aria-label="按日志秒定位">
+<div class="buttons"><button class="primary" id="play">▶　播放</button><button id="prev" title="左方向键">−1 秒</button><button id="next" title="右方向键">+1 秒</button>
+<select id="rate" aria-label="播放速度"><option value="1">1× 原速</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option></select>
+<small id="elapsed"></small><button id="different" class="right">下一处分歧</button><button id="jump">下一段卡顿</button><button id="miss">下一处漏报</button><button id="false">下一处误报</button><button id="slow" hidden>下一处低速</button><button id="zoom">放大至 60 秒</button></div>
+<div class="stathead"><p class="note" id="hint"></p><small style="color:#126c99">━　主接口快提示 · 不改变模型分数</small></div>
+<details><summary>纯规则的具体门限与应用等级 5</summary>
+<p>纯规则只看主接口收发计数，以下三项任一满足就报差。同一秒可命中多项，悬停曲线能看到具体原因。取相邻两秒末次轮询，间隔须在 0.75–1.5 秒内，链路一致且计数不回退。缺测、断开或差分无效时留空并清除连续记录。</p>
+<p><b>有发无收</b>　两次轮询之间发送至少 2 包，收到 0 包。</p>
+<p><b>持续少收</b>　连续 4 秒下行均低于 2,048 B/s，至少 2 秒仍有发包，且这 4 秒都未出现连接状态机记录。</p>
+<p><b>持续低速</b>　连续 3 秒每秒接收 20–150 包、31,250–156,250 字节，平均每包至少 700 字节。三秒速率最高值不超过最低值的 1.6 倍，在当前秒之前第 3 至第 15 秒内曾达到三秒中位速率的 2 倍。</p>
+<p><b>应用等级 5</b>　取当前秒最后一条有效的主 Wi-Fi 应用上报。5 表示应用报慢，4 表示正常，无上报时留空。勾选补报后，当秒为 5 且模型原判正常才补报，缺报和等级 4 均不撤销原报警。此实验可能增加误报，不改变纯规则和系统确认事件。</p>
+</details>
+<details><summary>模型阈值与系统慢网判定说明</summary>
+<p>点选模型后，顶部判断、橙色阈值线、逐段对照和跳转按钮跟随该模型。风险曲线可在当前秒和第 3 秒之间切换，横轴均为观测秒，下方判定色带始终对照当前秒。生产复测 v2 用当前秒得分判断，预警只供对照。</p>
+<p>ModernTCN 默认只比较当前分数和固定门限。冷启动前两秒只显示分数。选择“历史对照 · 动态门限与延续”时，ModernTCN 综合动态阈值和低收包延续规则。HistGBDT 和 CatBoost 始终使用各自固定阈值。纯规则独立检查主接口，至少发 2 包且收 0 包、持续有发少收、持续低速提示中任一项即可触发。</p>
+<p><b>AP 断流辅助</b>在最近 6 秒持续有发少收，并有近期高速下载或明显收发不对称时补报。仅调整已有当前判断的秒，模型原始风险分、阈值和第 3 秒预警保持不变。仅限 hilog 整秒结果，12 月 17 日的存档缺少完整输入。</p>
+<p><b>当前 QoE</b>以系统接收或处理慢网事件为准。手机会检查亮屏状态、同一应用的连续上报、Wi-Fi 主流量、信号和速率等条件。应用等级 5 单列显示，两个辅助开关均不改变系统曲线。</p>
+<p>绿色阶梯线的 1 表示已触发慢网事件，0 表示有应用上报但未见触发，不能据此保证网络正常。两者均无时留空，不计分。色带对照各模型和当前 QoE 与播放器记录或相应场景标注的差异。</p>
+</details>
+</section>
+<section class="box" id="paired" hidden>
+<div class="stathead"><div class="flex"><h2 id="pairedTitle">同一批样本对照</h2>
+<select id="metric" aria-label="对比目标"><option value="now">当前秒</option><option value="early">预警 · 当前正常的第 3 秒</option><option value="native">选中模型与当前 QoE</option><option value="evidence">纯规则与应用等级 5</option></select>
+<select id="scopeSelect" aria-label="对比范围"><option value="one">当前场景</option><option value="group">同组汇总</option></select></div>
+<small id="pairedCount"></small></div>
+<div style="overflow:auto"><table><thead><tr><th>判断来源</th><th>命中段 / 总段</th><th>命中秒</th><th>漏报秒</th><th>误报秒</th><th>召回率</th><th>精确率</th><th>误报率</th><th>F1</th></tr></thead><tbody id="pairedRows"></tbody></table></div>
+<div id="pairedEvents"></div><small id="pairedNote"></small>
+</section>
+<div class="two">
+<section class="box"><div class="stathead"><h2 id="eventTitle">当前场景 · 模型全部可判秒</h2><small id="count"></small></div>
+<div class="numbers" id="metrics"></div>
+<div class="table"><table><thead><tr><th>定位时间</th><th>事件</th><th>时长</th><th>报差 / 可判秒</th><th>对照</th></tr></thead><tbody id="events"></tbody></table></div>
+</section>
+<section class="box"><div class="stathead"><h2>这一秒的观测</h2><small id="poll"></small></div>
+<p class="note" id="rx"></p><div class="signals" id="signals"></div><p class="note" id="fields"></p></section>
+</div>
+<details><summary>怎样读这张图</summary>
+<p>推理时间取生成本页时电脑 CPU 的单次实测，含选列、归一化和网络前向计算，不含采样、日志解析、规则与刷新。P95 表示本场景 95% 的调用耗时不超过该值。历史回测没有保存耗时，另标同秒当前权重复算值。未调用模型的秒留空。页面播放时不运行模型。</p>
+<p>表格只对照所列各方均有判定和有效标注的秒。预警只统计当前正常、目标秒有标注的样本，命中段按目标秒与事件重叠计算。F1 综合衡量精确率与召回率。时间线与事件列表跟随当前场景，未标注的业务窗口不计算播放指标。</p>
+<p>常规回放的每一格表示从所示时刻开始的 1 秒。播放时等到一秒结束才可得到该秒结果。第 3 秒是从图上时刻加 3 秒后的那一秒，实际提前量约 2 秒。风险分越高越容易报差，分数没有校准成真实概率。</p>
+<p>播放缓冲或画面冻结是对照依据。已核实的业务窗口内，其他可用秒近似算正常。未确认、排除时段或缺失的结果无需判断对错。高延迟只作为游戏的替代指标，候选暂停和域名解析异常不能等同于播放卡顿。</p>
+<p>回测结果来自各自留出的场景或日期，按秒对照模型本身。当前权重回放使用全量重训的模型及断开规则，在开发案例上可能看过训练样本。横线代表无数据，不能解释成零。接收包数和下行流量是主接口的总量，不能单独代表前台应用。</p>
+<p>模型轨道下方蓝色短线是仅依赖主接口轮询的低速快提示，不等待应用流量统计。同一秒有多次有效轮询时展示最后一条。快提示不改变三模型当前秒判定。</p>
+<p>点击图表或拖动滑块定位，空格暂停或继续，左右方向键逐秒移动。事件可点击跳转。全段指标只在本页当前场景内统计，段数沿用合并重叠后的区间。</p>
+</details>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/;
+
+const $=id=>document.getElementById(id);
+const sources={capture:"导入日志",holdout:"留后验证",field:"实盘断网",cv:"留组回测",proxy:"游戏时延对照",probe:"候选现象核查"};
+const colors={tp:"#088677",fn:"#db5268",fp:"#e28c31",tn:"#eaf0f6",skip:"#c3cbd6",unknown:"#8c9db0"};
+const kinds={manual:"标注卡顿",outage:"人工断网",buffer:"播放缓冲",freeze:"画面冻结",audio_pause:"候选暂停",roam_timeout:"漫游超时",roam_slow:"漫游慢",dns_wait:"解析迟答",dns_timeout:"解析超时"};
+let c, n, i=0, lo=0, hi, rows, threshold, classes, events, probe, game, saved, strategy, differences, playing=false, zoom=false, origin, offset;
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+"%":"—";
+const stamp=k=>new Date(Date.parse(c.start.replace(" ","T")+"Z")+k*1000).toISOString().slice(11,19);
+const groupMap={};
+let tracks, active, focusKey="modern_tcn", horizon=0;
+data.forEach((item,j)=>{
+ // Older bundles carry a receipt bit and a separate raw application report.
+ item.fast??=[];
+ item.slow??=item.report.map((q,k)=>(item.lag?.[k]?.[1]&1)?1:q?0:null);
+ item.level=item.report.map(q=>q?.[1]===5?1:q?.[1]===4?0:null);
+ if(!groupMap[item.split]){const g=document.createElement("optgroup");g.label=sources[item.split];$("case").append(g);groupMap[item.split]=g}
+ groupMap[item.split].append(new Option(item.title+(item.slow.some(v=>v!=null)?" · 当前 QoE":""),j));
+});
+function modelTracks(item){
+ const source=$("source").value;
+ const modern={key:"modern_tcn",name:"ModernTCN",color:"#275ed8",
+   title:strategy?"ModernTCN · 历史对照":"ModernTCN",
+   config:(strategy||saved?item.saved:item.config)[0],
+   rows:strategy?item.strategy:(saved?item.live:item.cv)[0],
+   fixed:item.live[0]};
+ const result=[modern];
+ if(item.trees){
+  for(const [key,name,color] of [["hist_gbdt","HistGBDT","#00827b"],["catboost","CatBoost","#ba4b8b"]]){
+   const tree=item.trees?.[key];
+   if(!tree)continue;
+   // Never replace missing out-of-group scores with in-sample refits.
+   const scores=source==="cv"?tree.cv:tree.rows;
+   if(scores?.some(Boolean))result.push({key,name,color,title:name,config:tree.config,rows:scores,fixed:tree.rows});
+  }
+ }
+ if(source==="field_trial"){
+  for(const track of result){
+   const first=item.field_trial.find(frame=>frame?.[track.key]);
+   if(first)track.config=[first[track.key][1],...track.config.slice(1)];
+   track.rows=track.rows.map((r,k)=>{
+    const trial=item.field_trial[k]?.[track.key];
+    if(!trial)return null;
+    const [bad,cut,why]=trial,copy=r.slice();
+    copy[1]=bad==null?null:+bad;copy[5]=cut;
+    copy[8]=({warming:"采样中",ap:"断流补报",level:"等级 5 + 少收",idle:"窗口无有效收发"})[why]||"生产复测 v2";
+    return copy;
+   });
+  }
+ }
+ const ap=$("assist").checked&&!$("assist").disabled;
+ const level=$("levelAssist").checked&&!$("levelAssist").disabled;
+ if(ap||level){
+  for(const track of result){
+   track.rows=track.rows.map((r,k)=>{
+    if(r?.[1]!==0||item.states[k]===2)return r;
+    const why=ap&&item.outage_seconds?.includes(k)?"断流补报":level&&item.level[k]?"等级 5 补报":"";
+    if(!why)return r;
+    const aided=r.slice();aided[1]=1;aided[8]=why;return aided;
+   });
+  }
+ }
+ return result;
+}
+function outcome(k,bad){
+ if(bad==null)return "unknown";
+ if(c.truth[k]<0||probe)return "skip";
+ return c.truth[k]?(bad?"tp":"fn"):(bad?"fp":"tn");
+}
+const reportText=k=>"当前 QoE　"+(c.slow[k]===1?"1 · 已触发慢网":c.slow[k]===0?"0 · 未见触发":"— · 无记录")+
+  (c.slow[k]===1&&c.lag?.[k]? " · "+stamp(k)+"."+String(c.lag[k][0]).padStart(3,"0"):"");
+function ruleText(k){
+ if(c.rules[k]==null)return "无有效差分";
+ if(!c.rules[k])return "未报差";
+ return ["有发无收","持续少收","持续低速"].filter((_,j)=>c.rule_hits?.[k]?.[j]).join(" + ")||"报差";
+}
+const timing=k=>rows[k]?.[4]??active.fixed?.[k]?.[4];
+const duration=k=>timing(k)==null?"—":timing(k).toFixed(3)+" ms";
+const example=data.findIndex(item=>item.name==="taobao_w1"&&item.slow.some(v=>v!=null));
+function mergedEvents(list){
+ const merged=[];
+ for(const [a,b,kind] of list){
+  const prev=merged.at(-1);
+  if(prev&&prev[1]>=a)prev[1]=Math.max(prev[1],b);else merged.push([a,b,kind]);
+ }
+ return merged;
+}
+function compareNative(){
+ const available=c.slow.filter(v=>v!=null).length;
+ const paired=c.slow.flatMap((v,k)=>v!=null&&rows[k]?.[1]!=null&&(probe||game||c.truth[k]>=0)?[k]:[]);
+ differences=paired.filter(k=>!!c.slow[k]!==!!rows[k][1]);
+ $("different").disabled=!differences.length;
+ $("different").title=active.title+" 与当前 QoE 的下一处分歧";
+ $("nativeLink").hidden=!!available||example<0;
+ $("coverage").textContent=!available?"该场景缺少当前 QoE 记录":
+   "有记录 "+available+" / "+n+" 秒　·　触发 "+c.slow.filter(v=>v===1).length+" 秒　·　"+(game||probe?"共同出分 ":"共同计分 ")+paired.length+" 秒　·　与 "+active.name+" 分歧 "+differences.length+" 秒";
+ $("paired").hidden=probe||game;
+ if($("paired").hidden)return;
+ const native=$("metric").value==="native", early=$("metric").value==="early", evidence=$("metric").value==="evidence";
+ const scope=$("scopeSelect");
+ const group=c.split==="field"||c.split==="capture"?[c]:data.filter(v=>v.split===c.split);
+ scope.hidden=group.length<2;
+ scope.options[1].textContent=(c.split==="cv"?"开发集":"留后验证")+" · "+group.length+" 场";
+ const cases=!scope.hidden&&scope.value==="group"?group:[c];
+ let labelled=0,common=0,positive=0,total=0,covered=0,both=0;
+ const series=evidence?[{key:"rules",title:"纯规则",color:"#275ed8"},{key:"level",title:"应用等级 5",color:"#99468d"}]:
+   native?[active,{key:"native",title:"当前 QoE",color:"#086d63"}]:tracks;
+ const counters=series.map(()=>({tp:0,fp:0,hits:0}));
+ for(const item of cases){
+  const availableTracks=modelTracks(item);
+  const predictions=series.map(t=>availableTracks.find(v=>v.key===t.key)?.rows);
+  // Index by target second so event overlap for a prediction at t uses t + 3.
+  const flags=item.truth.map((y,target)=>{
+   const k=early?target-3:target;
+   if(y<0||(early&&item.truth[k]!==0))return null;
+   labelled++;
+   const decisions=series.map((t,j)=>{
+    if(evidence)return item[t.key][k];
+    if(t.key==="native")return item.slow[k];
+    const r=predictions[j]?.[k];
+    if(r?.[early?2:0]==null)return null;
+    return r[early?3:1];
+   });
+   if(decisions.some(v=>v==null))return null;
+   common++;positive+=y;
+   decisions.forEach((bad,j)=>{if(bad)counters[j][y?"tp":"fp"]++});
+   return decisions;
+  });
+  for(const [a,b] of mergedEvents(item.events)){
+   total++;
+   const within=flags.slice(Math.floor(a),Math.ceil(b)).filter(Boolean);
+   if(within.length)covered++;
+   const hits=counters.map((_,j)=>within.some(pair=>pair[j]));
+   if(hits[0]&&hits[1])both++;
+   counters.forEach((v,j)=>{if(hits[j])v.hits++});
+  }
+ }
+ $("pairedTitle").textContent=evidence?"纯规则与应用等级 5":native?active.title+" 对比当前 QoE":early?"第 3 秒预警对照":"当前秒判断对照";
+ $("pairedCount").textContent="共同计分 "+common+" / "+labelled+" 秒　·　覆盖 "+covered+" / "+total+" 段";
+ $("paired").style.setProperty("--columns",series.length+1);
+ $("pairedRows").innerHTML=counters.map(({tp,fp,hits},j)=>{
+   const cells=[series[j].title,...(common?[hits+" / "+total,positive?tp:"—",positive?positive-tp:"—",common>positive?fp:"—",pct(tp,positive),common>positive?pct(tp,tp+fp):"—",pct(fp,common-positive),common>positive&&positive?pct(2*tp,positive+tp+fp):"—"]:Array(8).fill("—"))];
+   return '<tr style="--color:'+series[j].color+'"><td>'+cells.join("</td><td>")+"</td></tr>";
+ }).join("");
+ $("pairedEvents").textContent=native&&covered?"双方命中 "+both+" 段　·　仅模型命中 "+(counters[0].hits-both)+" 段　·　仅系统命中 "+(counters[1].hits-both)+" 段　·　双方漏掉 "+(covered-counters[0].hits-counters[1].hits+both)+" 段":"";
+ $("pairedNote").textContent=(!common?"没有可比秒。":(c.split==="field"?"断网 ":"卡顿 ")+positive+" 秒，正常对照 "+(common-positive)+" 秒。")+
+   (evidence?"只计规则和应用上报均有效的秒，辅助开关不影响此表。":early?"当前正常时，按第 3 秒标注计分。":native?"仅统计有慢网事件或原始上报的秒。":"各模型均有分数时计分。")+
+   (!evidence&&c.split==="cv"&&(strategy||saved)?"当前权重训练用过这些场景，仅供回看。":"缺测与排除时段不计对错。")+
+   (cases.length>1?"时间线只显示所选场景。":"");
+ if(evidence){
+  const all=cases.flatMap(item=>item.truth.flatMap((v,k)=>v===1?[{rules:item.rules[k],level:item.level[k]}]:[]));
+  $("pairedNote").textContent+=" 全部 "+all.length+" 个标注阳性秒中，"+series.map(t=>
+   t.title+" 命中 "+all.filter(x=>x[t.key]===1).length+" 秒、缺测 "+all.filter(x=>x[t.key]==null).length+" 秒").join("，")+"。";
+ }
+}
+$("scopeSelect").onchange=$("metric").onchange=compareNative;
+function actual(k){
+ if(c.split==="capture")return c.truth[k]===1?"卡顿":c.truth[k]===0?"已核对正常":"未标注";
+ if(c.split==="field")return c.truth[k]===1?"断网":c.truth[k]<0?"恢复观察":k<c.events[0][0]?"断网前":"恢复后";
+ if(probe)return c.truth[k]===1?"候选事件":"无标注";
+ if(game)return c.truth[k]===1?"高延迟":"未超标";
+ return ["未标卡顿","卡顿"][c.truth[k]]||"已排除";
+}
+function set(id,s,cls=""){const el=$(id);el.textContent=s;el.className=cls}
+function stat(title,num){return "<div><small>"+title+"</small><b>"+num+"</b></div>"}
+function scoreText(t,k,h){
+ const r=t.rows[k],score=r?.[h*2],cut=r?.[5+h]??t.config[h];
+ const state=r?.[h*2+1]==null?(score==null?"未知":"采样中"):r[h*2+1]?"差":"好";
+ return state+"　"+(score==null?(r&&!h?"已断开":"—"):score.toFixed(3))+" / "+cut.toFixed(3)+(h?"":r?.[8]?" · "+r[8]:r?.[7]?" · 延续":"");
+}
+function modelControls(){
+ const buttons=tracks.map(t=>{
+  const button=document.createElement("button");
+  button.style.setProperty("--color",t.color);
+  button.setAttribute("aria-pressed",t===active);
+  button.innerHTML="<div><b>"+t.title+"</b><small>风险分 / 阈值</small></div><div><span></span><span></span></div>";
+  button.onclick=()=>{if(active!==t){focusKey=t.key;refresh();$("models").children[tracks.indexOf(active)].focus({preventScroll:true})}};
+  t.labels=button.querySelectorAll("span");
+  return button;
+ });
+ $("models").replaceChildren(...buttons);
+ $("selectedModel").textContent=active.title;
+ $("eventTitle").textContent=active.title+" · 当前场景全部可判秒";
+ $("chartScope").textContent=c.title;
+ $("modelHint").textContent=(tracks.length>1?"点选模型切换主线 · ":"")+"色带对照当前秒";
+ $("cutLegend").textContent=active.name+(horizon?" 预警阈值":" 当前阈值");
+ document.querySelectorAll("[data-horizon]").forEach(b=>{
+  const selected=+b.dataset.horizon===horizon;
+  b.classList.toggle("selected",selected);b.setAttribute("aria-pressed",selected);
+ });
+}
+function refresh(){
+ c=data[+$("case").value];probe=c.split==="probe";game=c.split==="proxy";
+ const field=c.split==="field";
+ const options=$("source"), capture=c.split==="capture";
+ options.value=preferredSource;
+ options.options[1].disabled=field||capture;
+ options.options[3].disabled=!c.field_trial;
+ if(options.selectedOptions[0].disabled)options.value=c.field_trial?"field_trial":"live";
+ const deployed=options.value==="field_trial";
+ saved=options.value==="live"||deployed;
+ strategy=options.value==="strategy";
+ n=c.truth.length;
+ $("assist").disabled=deployed||!c.outage_seconds;
+ $("levelAssist").disabled=deployed;
+ tracks=modelTracks(c);
+ active=tracks.find(t=>t.key===focusKey)??tracks[0];
+ rows=active.rows;threshold=active.config;classes=rows.map((r,k)=>outcome(k,r?.[1]));
+ modelControls();
+ const measured=saved||strategy;
+ const costs=(measured?rows:active.fixed??[]).map(r=>r?.[4]).filter(v=>v!=null).sort((a,b)=>a-b);
+ $("timingTitle").textContent=measured?"单次推理 · 电脑":"当前权重复算 · 电脑";
+ $("latency").textContent=costs.length?"P95 "+costs[Math.ceil(.95*costs.length)-1].toFixed(3)+" ms":"未调用模型";
+ $("date").textContent=c.start.slice(0,10);$("scrub").max=n-1;
+ $("labelTitle").textContent=capture?"日志标注":field?"人工标注":probe?"候选现象":game?"游戏时延":
+   c.events.some(e=>e[2]==="buffer"||e[2]==="freeze")?"播放器记录":"场景标注";
+ $("legend").textContent=$("labelTitle").textContent;
+ $("slow").hidden=!c.fast.some(v=>v?.[1]===1);
+ const dynamic=strategy&&active.key==="modern_tcn";
+ $("scope").textContent=deployed?"生产复测 v2 · 当前秒":dynamic?"动态阈值 + 延续判差":saved||strategy?"当前权重 · 固定阈值":sources[c.split];
+ $("jump").textContent=probe?"下一条线索":game?"下一段高延迟":"下一段卡顿";
+ const inSample=c.split==="cv"&&(saved||strategy);
+ $("hint").textContent="hilog"+" · "+threshold[2]+" 秒历史 · "+(deployed?"":dynamic?"ModernTCN 使用动态阈值和低收包延续。":"固定阈值。")+
+   (probe?"仅核对现象，未提供连续播放真值。":game?"以游戏延迟达到 100 毫秒作对照。":inSample?"当前权重训练用过这些场景，请选回测结果查看留组分数。":c.split==="cv"?"回测分数来自未参与训练的场景。":"留后场景未参与训练。");
+ if(capture){
+  $("hint").textContent="蓝色为未核验时段的报差，灰色为未核验。只有已核验时段参与计分。";
+  $("legend").textContent="日志标注";
+ }
+ if(field)$("hint").textContent="人工断网 "+stamp(c.events[0][0])+" 至 "+stamp(c.events[0][1])+
+   (c.name==="outage"?"，恢复后 10 秒仅观察。该存档缺少原始指标，只能展示历史 ModernTCN 记录。":"，恢复后报差计入误报。本例参与了断流规则设计。");
+ if(deployed)$("hint").textContent+=" 生产复测 v2 的 ModernTCN 使用权重中的固定门限，不延续报警。两棵树保留断流辅助和等级 5 结合有发少收的补报。";
+ if($("assist").checked&&!$("assist").disabled)$("hint").textContent+=" AP 断流辅助已开启，色带包含补报，曲线保留原分数。";
+ if($("levelAssist").checked&&!$("levelAssist").disabled)$("hint").textContent+=" 等级 5 补报已开启，单次应用报慢可能增加误报。";
+ if(tracks.length<3)$("hint").textContent+=" 缺少记录的模型不展示。";
+ if(probe)$("legend").textContent="候选现象 · 蓝色表示报差";
+ $("fields").textContent="三模型共用 15 秒主 Wi-Fi 观测，信号和负载仅供核对。";
+ events=mergedEvents(c.events);
+ const counts={tp:0,fp:0,fn:0,tn:0,skip:0,unknown:0};classes.forEach(v=>counts[v]++);
+ const {tp,fp,fn,tn}=counts;let hits=0;
+ $("events").replaceChildren();
+ events.forEach(([a,b,kind,duration],j)=>{
+   const e=rows.slice(Math.floor(a),Math.ceil(b)).filter(r=>r?.[1]!=null);
+   const bad=e.filter(r=>r[1]).length;
+   if(bad)hits++;
+   const tr=document.createElement("tr");
+   const status=!e.length?"无结果":probe?(bad?"有报差":"未报差"):bad?"命中":"漏报";
+   tr.innerHTML="<td><button>"+stamp(Math.floor(a))+"</button></td><td></td><td>"+(duration??(b-a)).toFixed(2)+" 秒</td><td>"+bad+" / "+e.length+"</td><td class='"+(probe||!e.length?"dim":bad?"good":"bad")+"'>"+status+"</td>";
+   tr.cells[1].textContent=kinds[kind]||(game?"延迟超标":kind);
+   tr.querySelector("button").onclick=()=>seek(Math.floor(a));$("events").append(tr);
+ });
+ $("events").closest("table").querySelector("thead th:nth-child(4)").textContent="报差 / 可判秒";
+ compareNative();
+ $("count").textContent=probe?"未计分 · "+n+" 秒":"计分 "+(tp+fp+fn+tn)+" / "+n+" 秒";
+ const unlabelled=capture&&!c.truth.some(y=>y>=0);
+ $("metrics").innerHTML=unlabelled?stat("可判秒",rows.filter(r=>r?.[1]!=null).length)+stat("报差秒",rows.filter(r=>r?.[1]).length)+stat("计分","未标注")+stat("误报率","—"):probe?stat("候选段",events.length)+stat("有报差",hits+" 段")+stat("全窗报差",rows.filter(r=>r?.[1]).length+" 秒")+stat("缺少输出",counts.unknown+" 秒"):
+ stat("命中段数",hits+" / "+events.length)+stat("卡顿秒召回率",pct(tp,tp+fn))+stat("报差精确率",fp+tn?pct(tp,tp+fp):"—")+stat("正常秒误报率",pct(fp,fp+tn));
+ $("miss").disabled=!fn;$("false").disabled=!fp;$("jump").disabled=!events.length;
+ render();
+}
+function render(){
+ i=Math.min(n-1,Math.max(0,i));const r=rows[i], y=c.truth[i], state=classes[i], x=c.info[i];
+ $("scrub").value=i;$("prev").disabled=i===0;$("next").disabled=i===n-1;
+ set("clock",stamp(i));$("clock").style.fontSize="";
+ $("clock").previousElementSibling.textContent="日志时间";$("elapsed").textContent=(i+1)+" / "+n+" 秒";$("prev").textContent="−1 秒";$("next").textContent="+1 秒";
+ set("truth",actual(i),probe?"dim":y===1?"bad":y===0?"good":"dim");
+ const j=events.findIndex(([a,b])=>i+1>a&&i<b);
+ for(let k=0;k<events.length;k++)$("events").children[k].classList.toggle("active",k===j);
+ $("evidence").textContent=j>=0?(kinds[events[j][2]]||(game?"时延超标":"事件"))+" · 第 "+(j+1)+" 段":probe?"其余秒未知":y<0?"不计入指标":game?"时延低于 100 ms":"业务窗口内近似正常";
+ set("pred",!r?"未知":r[1]==null?"采样中":r[1]?"差":"好",r?.[1]==null?"dim":r[1]?"bad":"good");
+ $("infer").textContent=duration(i);
+ $("ruleNow").textContent="纯规则　"+ruleText(i)+"　·　应用等级 "+(c.report[i]?.[1]??"—");
+ $("appNow").textContent=reportText(i);
+ for(const t of tracks)t.labels.forEach((label,h)=>{
+  const flag=t.rows[i]?.[2*h+1];
+  label.innerHTML=(h?"第 3 秒":"当前秒")+"　<strong class='"+(flag==null?"dim":flag?"bad":"good")+"'>"+scoreText(t,i,h)+"</strong>";
+ });
+ $("score").textContent=!r?(y<0&&!probe?"该秒未计分":"没有有效结果"):r[0]===null?"主接口已断开":"风险分 "+r[0].toFixed(3);
+ if(r?.[0]!=null)$("score").textContent+=r[7]?" · 延续判差":" / 阈值 "+(r[5]??threshold[0]).toFixed(3);
+ const labels={tp:"命中",tn:"一致",fp:"误报",fn:"漏报",skip:"不计分",unknown:"不计分"};
+ set("verdict",labels[state],{tp:"good",tn:"good",fp:"warn",fn:"bad"}[state]||"dim");
+ $("reason").textContent=r?.[8]||(probe?"线索核对":game?"时延对照":c.states[i]===2?"主接口已断开":y<0?"标注不确定":!r?"数据不足":"按当前秒对齐");
+ $("ahead").textContent="第 3 秒 · "+stamp(i+3);
+ set("future",r?.[3]==null?"未知":r[3]?"差":"好",r?.[3]==null?"dim":r[3]?"bad":"good");
+ $("risk").textContent=r?.[2]==null?"没有预测":"分数 "+r[2].toFixed(3)+" / 阈值 "+(r[6]??threshold[1]).toFixed(2);
+ $("poll").textContent=c.states[i]===2?"已断开":!x?"无有效轮询":x[9]?"距轮询 "+x[9]+" 秒":"本秒轮询 "+(c.polls[i]!=null?c.polls[i]+" 次":"");
+ const value=(key,suffix="")=>x?.[key]==null?"—":x[key]+suffix;
+ const rate=x?.[0]==null?"—":x[0]>=1048576?(x[0]/1048576).toFixed(2)+" MiB/s":(x[0]/1024).toFixed(1)+" KiB/s";
+ const fast=c.fast[i];
+ set("rx",fast?stamp(i)+"."+String(fast[0]).padStart(3,"0")+" · "+(fast[1]?"主接口持续低速，独立快提示":"主接口快提示未触发"):"无可用的主接口快速差分",fast?.[1]?"warn":"dim");
+ $("signals").innerHTML=stat("下行流量",rate)+stat("接收包 / 秒",value(1))+stat("发送包 / 秒",value(2))+
+ stat("网络往返原值",value(3))+stat("应用往返原值",value(4))+stat("信号强度",value(5," dBm"))+
+ stat("信道负载",x?(x[6]/10).toFixed(1)+"%":"—")+stat("扫描 / 状态变化",x?(x[7]?"有":"无")+" / "+(x[8]?"有":"无"):"—")+stat("内核匹配",x?(x[10]?"已匹配":"未匹配"):"—");
+ $("signals").innerHTML+=stat("应用等级原值",c.report[i]?.[1]??"—");
+ draw();
+}
+
+const canvas=$("plot"),ctx=canvas.getContext("2d");
+let left,width;
+function draw(){
+ const w=canvas.clientWidth, d=devicePixelRatio||1, h=canvas.clientHeight, large=document.body.classList.contains("expanded");
+ const size=w<500?11:large?15:13;
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);
+ ctx.font=size+'px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
+ const bands=[$("labelTitle").textContent,...tracks.map(t=>t.name),probe?"QoE 报差":"QoE 对照"];
+ bands.push("纯规则","应用等级 5");
+ const spacing=Math.max(28,Math.min(36,Math.floor(h/18)));
+ const bottom=h-91-bands.length*spacing, bandY=j=>bottom+spacing*(1+j);
+ const qoeY=h-50,qoeColor="#086d63";
+ ctx.save();ctx.font="600 "+ctx.font;ctx.textBaseline="middle";
+ left=Math.ceil(Math.max(...bands.concat("当前 QoE").map(s=>ctx.measureText(s).width)))+(w<500?18:28);
+ width=w-left-12;
+ bands.forEach((name,j)=>{
+  ctx.fillStyle=tracks[j-1]?.color??(j===tracks.length+1?qoeColor:"#344b64");ctx.fillText(name,3,bandY(j));
+ });
+ {
+  line(3,qoeY-23,w,qoeY-23,"#e3ebf3");
+  ctx.fillStyle=qoeColor;ctx.fillText("当前 QoE",3,qoeY);
+ }
+ ctx.restore();
+ const len=Math.min(zoom?60:n,n);
+ lo=Math.max(0,Math.min(i-Math.floor(len/2),n-len));hi=lo+len;
+ const x=k=>left+(k-lo)*width/len, y=v=>bottom-v*(bottom-27);
+ function line(a,b,c,e,color,dash=[]){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,e);ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([])}
+ const cut=rows[i]?.[5+horizon]??threshold[horizon];
+ ctx.fillStyle="#63758b";
+ for(const v of [1,.75,.5,.25,0]){
+  if(Math.abs(y(v)-y(cut))>size+2)ctx.fillText(v.toFixed(2),4,y(v)+4);
+  line(left,y(v),left+width,y(v),"#e4ecf4");
+ }
+ const ticks=Math.min(len-1,Math.max(1,Math.min(10,Math.floor(width/110))));
+ for(let j=0;j<=ticks;j++){
+  const k=lo+Math.round((len-1)*j/(ticks||1)),cx=x(k+.5);
+  line(cx,27,cx,h-32,"#e7edf5");ctx.textAlign=j===0?"left":j===ticks?"right":"center";ctx.fillText(stamp(k),cx,h-10)
+ }
+ ctx.textAlign="left";const step=width/len;
+ function band(k,j,bad){
+  if(bad==null)return;
+  ctx.fillStyle=(probe||(c.split==="capture"&&c.truth[k]<0))&&bad?"#275ed8":colors[outcome(k,bad)];
+  ctx.fillRect(x(k),bandY(j)-9,step+.35,18);
+ }
+ for(let k=lo;k<hi;k++){
+  ctx.fillStyle=c.truth[k]===1?"#344b70":c.truth[k]<0?"#c3cbd6":"#eaf0f6";ctx.fillRect(x(k),bandY(0)-9,step+.35,18);
+  tracks.forEach((t,j)=>band(k,j+1,t.rows[k]?.[1]));
+  band(k,tracks.length+1,c.slow[k]);
+  band(k,tracks.length+2,c.rules[k]);
+  band(k,tracks.length+3,c.level[k]);
+ }
+ // Draw the selected curve last. Never connect samples across a gap.
+ const curves=[...tracks.filter(t=>t!==active),active],col=2*horizon;
+ for(const t of curves){
+  ctx.lineWidth=t===active?2.4:1.5;
+  ctx.globalAlpha=t===active?1:.65;
+  for(let k=lo;k<hi;){
+   if(t.rows[k]?.[col]==null){k++;continue}
+   const a=k;ctx.beginPath();ctx.moveTo(x(k),y(t.rows[k][col]));
+   while(k<hi&&t.rows[k]?.[col]!=null){ctx.lineTo(x(k+.5),y(t.rows[k][col]));k++}
+   ctx.lineTo(x(k),y(t.rows[k-1][col]));ctx.strokeStyle=t.color;ctx.stroke();
+   if(t===active){
+    ctx.lineTo(x(k),bottom);ctx.lineTo(x(a),bottom);ctx.closePath();ctx.fillStyle=t.color+"12";ctx.fill();
+   }
+  }
+ }
+ ctx.globalAlpha=1;ctx.lineWidth=1.6;
+ if((strategy&&active.key==="modern_tcn")||($("source").value==="field_trial"&&!horizon)){
+  for(let k=lo;k<hi;k++)if(rows[k]?.[5+horizon]!=null)line(x(k),y(rows[k][5+horizon]),x(k+1),y(rows[k][5+horizon]),"#c67819");
+ }else line(left,y(cut),left+width,y(cut),"#c67819",[6,4]);
+ {
+  ctx.fillStyle=qoeColor;
+  ctx.fillText("1",left-15,qoeY-6);ctx.fillText("0",left-15,qoeY+14);
+  ctx.beginPath();
+  let connected=false;
+  for(let k=lo;k<hi;k++){
+   if(c.slow[k]==null){connected=false;continue}
+   const pos=qoeY+(c.slow[k]?-10:10);
+   if(connected)ctx.lineTo(x(k),pos);else ctx.moveTo(x(k),pos);
+   ctx.lineTo(x(k+1),pos);connected=true;
+  }
+  ctx.strokeStyle=qoeColor;ctx.lineWidth=2;ctx.stroke();
+ }
+ ctx.lineWidth=1;
+ ctx.fillStyle="#915311";ctx.fillText(cut.toFixed(3),4,y(cut)+4);
+ ctx.fillStyle="#126c99";
+ for(let k=lo;k<hi;k++)if(c.fast[k]?.[1]===1)ctx.fillRect(x(k),bandY(tracks.length)+11,Math.max(step,2),4);
+ const cursor=x(i+.5);line(cursor,21,cursor,h-32,"#102f55");
+ const bw=ctx.measureText(stamp(i)).width+15,box=Math.min(w-bw-4,Math.max(left,cursor-bw/2));ctx.fillStyle="#142e50";ctx.fillRect(box,0,bw,22);
+ ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(stamp(i),box+bw/2,16);ctx.textAlign="left";
+ for(const t of curves)if(t.rows[i]?.[col]!=null){
+  ctx.beginPath();ctx.arc(cursor,y(t.rows[i][col]),t===active?5:4,0,Math.PI*2);
+  ctx.fillStyle=t.color;ctx.fill();ctx.strokeStyle="white";ctx.stroke();
+ }
+}
+function pause(){playing=false;$("play").textContent="▶　播放"}
+function seek(k){pause();i=k;render()}
+function tick(){
+ if(!playing)return;
+ const k=Math.min(n-1,offset+Math.floor((performance.now()-origin)*Number($("rate").value)/1000));
+ if(k!==i){i=k;render()}
+ if(i===n-1)pause();else requestAnimationFrame(tick);
+}
+$("play").onclick=()=>{if(playing)return pause();if(i===n-1)seek(0);playing=true;offset=i;origin=performance.now();$("play").textContent="Ⅱ　暂停";tick()};
+$("rate").onchange=()=>{offset=i;origin=performance.now()};
+$("case").onchange=()=>{pause();i=0;refresh()};
+$("nativeLink").onclick=()=>{$("case").value=example;$("case").onchange()};
+$("source").onchange=()=>{pause();preferredSource=$("source").value;refresh()};
+$("assist").onchange=$("levelAssist").onchange=()=>{pause();refresh()};
+$("scrub").oninput=()=>seek(+$("scrub").value);
+$("prev").onclick=()=>seek(i-1);$("next").onclick=()=>seek(i+1);
+$("zoom").onclick=()=>{zoom=!zoom;$("zoom").textContent=zoom?"显示全段":"放大至 60 秒";draw()};
+document.querySelectorAll("[data-horizon]").forEach(b=>b.onclick=()=>{
+ horizon=+b.dataset.horizon;modelControls();render();
+});
+let originalScroll=0;
+$("expand").onclick=()=>{
+ if(!document.body.classList.contains("expanded"))originalScroll=window.scrollY;
+ const expanded=document.body.classList.toggle("expanded");
+ $("expand").textContent=expanded?"退出放大 · Esc":"放大图表";
+ $("expand").setAttribute("aria-pressed",expanded);
+ window.scrollTo(0,expanded?0:originalScroll);draw();
+};
+function jump(list){if(list.length)seek(list.find(k=>k>i)??list[0])}
+$("jump").onclick=()=>jump(events.map(e=>Math.floor(e[0])));
+$("different").onclick=()=>jump(differences);
+$("slow").onclick=()=>jump(c.fast.flatMap((v,k)=>v?.[1]===1&&c.fast[k-1]?.[1]!==1?[k]:[]));
+for(const [id,label] of [["miss","fn"],["false","fp"]])$(id).onclick=()=>jump(classes.flatMap((v,k)=>v===label&&classes[k-1]!==v?[k]:[]));
+function at(e){return Math.min(hi-1,Math.max(lo,Math.floor(lo+(e.clientX-canvas.getBoundingClientRect().left-left)/width*(hi-lo))))}
+canvas.onpointerdown=e=>{seek(at(e));$("hover").style.display="none"};
+canvas.onpointermove=e=>{
+ const k=at(e),h=$("hover");
+ h.textContent=stamp(k)+"  ·  "+$("labelTitle").textContent+"  "+actual(k)+"\n"+(horizon?"第 3 秒":"当前秒")+"　风险分 / 阈值";
+ for(const t of tracks)h.textContent+="\n"+t.name+"　"+scoreText(t,k,horizon);
+ h.textContent+="\n"+reportText(k);
+ h.textContent+="\n纯规则　"+ruleText(k)+"\n应用等级　"+(c.report[k]?.[1]??"无上报")+"\n"+active.name+" · "+$("timingTitle").textContent+"　"+duration(k);
+ h.style.display="block";h.style.left=Math.min(canvas.clientWidth-h.offsetWidth,Math.max(0,e.clientX-canvas.getBoundingClientRect().left+10))+"px";
+};
+canvas.onpointerleave=()=>$("hover").style.display="none";
+window.onresize=draw;
+document.onkeydown=e=>{
+ if(e.key==="Escape"&&document.body.classList.contains("expanded"))return $("expand").click();
+ if(["SELECT","INPUT"].includes(e.target.tagName))return;
+ if(e.key==="ArrowLeft")seek(i-1);else if(e.key==="ArrowRight")seek(i+1);
+ else if(e.key===" "&&e.target.tagName!=="BUTTON"){$("play").click();e.preventDefault()}
+};
+// Open a named example from the offline briefing with no external runtime.
+const requested = new URLSearchParams(location.hash.slice(1));
+$("assist").checked=requested.get("assist")==="1";
+$("levelAssist").checked=requested.get("level")==="1";
+if(requested.get("group")==="1")$("scopeSelect").value="group";
+let preferredSource=["cv","live","strategy","field_trial"].includes(requested.get("source"))?requested.get("source"):
+ requested.get("assist")==="1"||requested.get("level")==="1"?"strategy":"field_trial";
+if(["hist_gbdt","catboost"].includes(requested.get("model")))focusKey=requested.get("model");
+if(["early","native","evidence"].includes(requested.get("metric")))$("metric").value=requested.get("metric");
+const selected = data.findIndex(item=>item.name===requested.get("case"));
+if(selected>=0){
+ $("case").value=String(selected);
+ i=Math.max(0,Math.min(data[selected].truth.length-1,parseInt(requested.get("sec"),10)||0));
+ zoom=true;
+ $("zoom").textContent="显示全段";
+}
+refresh();
+if(selected>=0&&requested.get("play")==="1")$("play").click();
+</script></body></html>

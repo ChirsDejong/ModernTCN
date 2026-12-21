@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi 实时监测 · 多模型对照</title>
+<style>
+:root{--ink:#12293f;--muted:#576f84;--edge:#dce6ee;--blue:#255edb;--teal:#008373;--red:#ca3651;--amber:#a55912}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:var(--ink);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102840;color:#fff}main,header>div{width:min(1760px,96%);margin:auto}
+header>div,.row,.bar,.brand,.controls,.legend{display:flex;align-items:center;gap:12px}
+header>div{min-height:64px}.brand{color:#86e6d5;font-size:18px;letter-spacing:.3px;font-weight:700}.brand svg{width:33px}h1,h2,p{margin:0}h1{font-size:19px;border-left:1px solid #4e667e;padding-left:15px}h2{font-weight:650;font-size:16px}
+header small{color:#c5d6e7}.pill{font-size:13px;padding:4px 11px;border-radius:6px;color:#cee4fa;background:#24415c}
+#source.demo{background:#72401c;color:#ffdea2}.right{margin-left:auto}main{padding:14px 0 42px}
+.box{background:#fff;border:1px solid var(--edge);border-radius:13px;box-shadow:0 2px 4px #183e6504;padding:18px 22px}
+.controls{flex-wrap:wrap;gap:9px}button,select{color:var(--ink);background:#fff;border:1px solid #cbd9e5;border-radius:8px;font:inherit;padding:8px 14px;cursor:pointer;min-height:38px}
+#timing,#manual{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
+#manual{gap:8px 14px}
+#baselineToggle{font-weight:650;color:#bc2746;border-color:#ecb4c1;background:#fff6f8;min-width:108px}
+#baselineToggle[aria-pressed=true]{color:white;background:#be2949;border-color:#be2949}
+#baselineStatus{font-size:13px}
+#exportBaseline{font-size:13px;padding:5px 10px}
+#preview{background:#f1f6fc;border-left:3px solid var(--blue);border-radius:5px;padding:9px 12px;margin-bottom:8px;gap:6px 14px}
+#previewTrees{width:100%;font-size:13px;color:#354e6a}
+#preview[data-state="bad"]{background:#fff6e6;border-color:#d08122}
+button:hover,select:hover{background:#f1f6ff;border-color:#6d9ee9}button:disabled,select:disabled{cursor:default;opacity:.5}
+button.blue{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600}button.blue:hover{background:#154fc8}
+select{min-width:175px;font-weight:500}button:focus-visible,select:focus-visible{outline:3px solid #8ec9fa;outline-offset:2px}
+small,.muted{color:var(--muted);font-size:12px}#connection{font-weight:650;display:flex;align-items:center;gap:9px;min-width:125px}
+#connection:before,.legend i{content:"";width:9px;height:9px;border-radius:50%;display:inline-block;background:currentColor}
+.notes{display:flex;align-items:baseline;gap:2px 16px;flex-wrap:wrap;margin-top:8px}
+#note{font-size:13px;color:var(--muted)}.error{color:var(--red)!important}.ok{color:var(--teal)}.warn{color:var(--amber)}.quiet{color:#627b90}
+#root{font-size:13px}#root:enabled{color:#92500e;border-color:#ecd4b7}
+#alert{color:var(--red);font-weight:600}#alert:not(:empty){margin-top:10px}
+.layout{display:grid;grid-template-columns:clamp(310px,25vw,376px) minmax(0,1fr);gap:15px;margin-top:15px}
+.readings{display:flex;flex-direction:column;gap:12px}
+.hero{background:#102a45;color:white;padding:18px 20px;display:flex;flex-direction:column;gap:7px}
+.hero small{color:#b5cee4}.hero h2{font-weight:500;color:#dbedfc}.number{font-family:Consolas,"Segoe UI",monospace;letter-spacing:.1px}
+#quality{font-weight:700;font-size:clamp(30px,3.2vw,44px);letter-spacing:1px;color:#d6e7f8;line-height:1.35;display:block;margin-top:4px}
+.hero[data-state="good"] #quality{color:#7cedc4}.hero[data-state="bad"] #quality,.hero[data-state="down"] #quality{color:#ff9d98}
+#score{font-weight:650;font-size:19px}.meter{height:8px;border-radius:8px;background:#344d65;position:relative}
+#fill{height:100%;border-radius:inherit;background:#63dfbc;transition:width .25s}#cut{position:absolute;top:-4px;bottom:-4px;background:#f5c47d;width:2px}
+.hero .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid #385069}
+.split b{display:block;font-size:18px;margin-top:3px}.hero .warn{color:#ffc17c}
+.tree{padding:15px 18px}.tree h2{color:var(--accent)}
+.tree .status{padding:3px 10px;border-radius:6px;color:var(--muted);background:#edf2f6;font-weight:650}
+.status[data-bad="true"]{background:#ffe9ef;color:#b21e41}.status[data-bad="false"]{background:#e1f7f0;color:#056b5c}
+.tree .reading{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 12px;align-items:baseline;text-align:right;margin:8px 0}
+.reading b{font-size:17px}.reading span{font-size:13px}.reading :nth-child(3n+1){text-align:left}
+.tree .bar:last-child{border-top:1px solid var(--edge);padding-top:7px}
+.bar{justify-content:space-between;flex-wrap:wrap;gap:6px}.legend{gap:6px 16px;flex-wrap:wrap;color:var(--muted);font-size:13px}.legend span{display:inline-flex;gap:5px;align-items:center}
+.legend i.band{width:14px;border-radius:2px}
+.legend .band+.band{margin-left:8px}
+.layout>section{min-width:0}
+#plot .bar{margin-bottom:8px}
+#expand{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--blue);border-color:#b4cbec;padding:5px 11px;min-height:34px}
+#expand svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+#chart{width:100%;height:clamp(536px,59vh,780px);display:block;margin-top:9px}
+.legend button{display:flex;align-items:center;gap:6px;border:0;font-size:14px;font-weight:600;min-height:30px;padding:3px 6px;color:var(--accent);background:#f4f7fb}
+.legend button[aria-pressed=false]{color:#617184;background:#fff;text-decoration:line-through}
+.legend button:hover{background:#e7f0fd}
+.legend output{font:inherit;min-width:40px}
+#zoom{width:100vw;height:100dvh;max-width:none;max-height:none;inset:0;margin:0;padding:clamp(12px,2vh,24px) clamp(12px,2vw,32px);border:none;color:var(--ink)}
+#zoom[open]{display:grid;grid-template-rows:minmax(500px,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#zoom #plot{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#zoom #chart{height:100%;min-width:0;min-height:0;margin:0}
+#zoom #manual{margin-top:0}
+#zoom h2{font-size:clamp(17px,1.5vw,24px)}
+#zoom .legend button,#zoom #native{font-size:clamp(15px,1.15vw,19px)}
+body:has(#zoom[open]){overflow:hidden}
+#manualCompare{font-size:13px;color:#344b64;margin-top:4px}
+#costs .twrap{max-height:288px}#costs th{position:sticky;top:0;background:#fff}
+#costs td:last-child,#costs th:last-child{text-align:right}
+#native{font-size:13px;margin-top:8px;color:#086d63}
+#agreement{color:var(--ink);font-size:13px;font-weight:600;margin:4px 0}
+#compare{color:#086d63;border-color:#98cfc6}
+.chart-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.legend i.reference{width:15px;height:0;border-radius:0;border-top:2px dashed #879aab}
+.hero #criterion{color:#ffd390}
+.signals{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin:15px 0}
+.signals>div{padding:14px 16px}.signals b{display:block;font-size:21px;line-height:1.45;font-weight:650;white-space:nowrap}
+.signals small{font-size:13px}.signals span{font-size:12px;color:#647d91;margin-left:4px;font-weight:400}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,26%);gap:15px}.lower>section{min-width:0}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px;text-align:left;margin-top:11px}th,td{border-bottom:1px solid #e6edf3;padding:6px 6px}th{color:var(--muted);font-size:12px;font-weight:500}tbody tr:last-child td{border:0}
+.twrap{overflow:auto}#empty{padding:23px 4px;color:var(--muted)}
+dl{margin:9px 0 0;font-size:13px}dl div{display:flex;align-items:baseline;gap:12px;padding:6px 0;justify-content:space-between;border-bottom:1px solid #e6edf3}
+dl div:last-child{border:0}dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:600}
+footer{font-size:12px;display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);margin:16px 3px}
+details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor:pointer;font-weight:600}details p{margin-top:8px}
+[hidden]{display:none!important}
+@media(min-width:1001px) and (max-height:1000px){
+ header>div{min-height:52px}main{padding-top:12px}main>section:first-child{padding:12px 18px}
+ .hero{gap:5px;padding:14px 18px}.tree{padding:12px 16px}.tree .reading{margin:4px 0;row-gap:2px}
+ .tree .bar:last-child{padding-top:5px}#quality{font-size:36px}
+}
+@media(min-width:1001px) and (max-height:820px){
+ main{padding-top:8px}main>section:first-child{padding-block:9px}.layout{margin-top:10px}
+ .controls button,.controls select{min-height:34px;padding-block:5px}
+ .readings{gap:9px}.tree{padding:8px 14px}.tree .reading{margin:2px 0;row-gap:0}
+ .hero{gap:3px;padding:10px 14px}.hero .split{padding-top:6px}#quality{font-size:30px;margin-top:0}
+ .hero>small{display:none}#manual{margin-top:6px;padding-top:6px}
+ #chart{height:max(430px,100dvh - 316px)}
+}
+@media(max-width:1000px){.signals{grid-template-columns:repeat(3,1fr)}.lower,.layout{grid-template-columns:1fr}.readings{display:grid;grid-template-columns:1fr 1fr}.hero{grid-row:span 2;padding:18px}.box:not(.hero){padding:15px}#root{margin-left:0}header small{display:none}}
+@media(max-width:680px){.readings{grid-template-columns:minmax(0,1fr)}.signals{grid-template-columns:repeat(2,1fr)}.hero{min-height:245px}.brand{font-size:14px;gap:5px}.brand svg{width:23px}h1{font-size:15px;padding-left:8px}.pill{font-size:12px;padding:4px 6px}header>div{gap:7px}#connection{width:100%}.controls select{min-width:130px;max-width:100%}button,select{padding:7px 10px}.signals b{font-size:18px}main{padding-top:12px}.controls{gap:7px}.legend{gap:4px 8px}.legend button{font-size:13px}#plot small{display:none}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 10Q16 0 29 10M8 16Q16 9 24 16M12 22Q16 18 20 22"/><circle cx="16" cy="27" r="1.6" fill="currentColor"/></svg>Wi-Fi</div>
+<h1>实时监测 · 模型对照</h1><small class="right">wlan0　/　hilog　/　PC 推理</small><span id="source" class="pill">连接中</span>
+</div></header>
+<main>
+<section class="box">
+<div class="controls">
+<span id="connection" role="status" class="quiet">正在启动</span>
+<select id="device" aria-label="选择 USB 设备"><option value="">自动检测 USB</option></select>
+<button id="usb" class="blue">开始监听</button><button id="stop">停止</button>
+<button id="demo">模拟手机</button><button id="compare" hidden>淘宝直播 · QoE 对照</button><button id="cable" hidden>模拟拔线</button>
+<button id="root" class="right" disabled>请求调试 root</button>
+</div>
+<div class="notes"><p id="note">正在连接本机服务。</p><small id="baseline"></small></div><p id="alert" role="alert"></p>
+<div id="manual" class="controls">
+<b>手动标记</b>
+<button id="baselineToggle" aria-pressed="false" disabled>标记卡顿</button>
+<span id="baselineStatus" role="status">等待日志时间同步</span>
+<button id="exportBaseline" class="right" disabled>导出标注 CSV</button>
+</div>
+<div id="timing" hidden>
+<div id="preview" class="controls">
+<b>ModernTCN 轮询预判</b><span id="previewTime" class="number"></span><b id="previewState"></b>
+<span id="previewScore"></span><span id="previewCost"></span><small class="right">仅作提示，以秒末判断为准</small>
+<span id="previewTrees" hidden></span>
+</div>
+<div class="controls">
+<button id="mark">标记热点断网</button>
+<span id="delays" role="status"></span>
+<small>关闭热点手机蜂窝数据时点击，计时 10 秒，只记录 ModernTCN 秒末报差。</small>
+</div>
+</div>
+</section>
+<div class="layout">
+<div class="readings" id="readings">
+<section class="box hero" id="hero">
+<div class="bar"><h2 id="estimate">ModernTCN</h2><small id="stamp" class="number">--:--:--</small></div>
+<small id="decisionMode">生产复测 v2 · 固定门限</small>
+<strong id="quality" aria-live="polite">等待数据</strong>
+<div class="row"><small>卡顿风险分</small><span id="score" class="right number">—</span></div>
+<div class="meter"><div id="fill"></div><div id="cut"></div></div>
+<div class="bar"><small id="criterion">当前门限 —</small><small id="age"></small></div>
+<div class="bar"><small>秒末推理耗时</small><b class="number" id="infer">—</b></div>
+<div class="split">
+<div><small>第 3 秒预测</small><b id="future">—</b><small id="futureCut"></small></div>
+<div><small id="aux">主接口快提示</small><b id="quick">—</b></div>
+</div>
+</section>
+<template id="treeCard">
+<section class="box tree">
+<div class="bar"><h2></h2><b class="status">等待数据</b></div>
+<div class="reading">
+<small>预测目标</small><small>风险分</small><small>固定阈值</small>
+<span>当前秒</span><b data-key="score"></b><span data-key="threshold"></span>
+<span>第 3 秒</span><b data-key="future"></b><span data-key="future_threshold"></span>
+</div>
+<div class="bar"><small>第 3 秒 <b class="outlook"></b></small><small class="cost"></small></div>
+</section>
+</template>
+</div>
+<section class="box" id="chartBox">
+<div id="plot">
+<div class="bar"><h2>卡顿风险趋势</h2><small>最近 120 秒 · 点击模型名切换曲线</small>
+<label><input type="checkbox" id="fieldTrial" checked> 生产复测 v2</label>
+<label><input type="checkbox" id="assist" disabled> AP 断流辅助</label>
+<label><input type="checkbox" id="levelAssist" disabled> 应用等级 5 补报（实验）</label>
+<button id="expand" aria-haspopup="dialog" aria-controls="zoom"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>放大图表</span></button></div>
+<div class="legend" id="legend">
+<button id="modern_tcn" style="--accent:#275ed8" aria-pressed="true"><i></i>ModernTCN <output>—</output></button>
+<button id="hist_gbdt" style="--accent:#00827b" aria-pressed="true"><i></i>HistGBDT <output>—</output></button>
+<button id="catboost" style="--accent:#ba4b8b" aria-pressed="true"><i></i>CatBoost <output>—</output></button>
+<span id="thresholdKey"><i class="reference"></i>ModernTCN 固定门限</span><span><i class="band" style="color:#db5268"></i>判差<i class="band" style="color:#9cdccc"></i>正常</span></div>
+<canvas id="chart" aria-label="最近两分钟三种模型的风险分和逐秒判定、播放器记录、手动标记与当前 QoE"></canvas>
+<div class="bar" id="native"><b id="nativeNow"></b><small id="duration">每秒滚动更新</small></div>
+</div>
+<details><summary>如何对照三种模型、手动标记和当前 QoE</summary>
+<p><b>播放器记录</b>来自模拟日志配套的缓冲和冻结标注。<b>手动标记</b>按手机日志时间记录，首次标记后单独显示。卡顿时点击“标记卡顿”，恢复时再点一次。红色表示该秒与卡顿时段重叠，浅绿表示恢复。导出仅包含本次监听已结束的卡顿时段，切换设备或重启前请先导出。</p>
+<p><b>三种模型</b>使用同一时刻的 hilog 输入。三款模型各自使用固定门限。色带显示秒末判定，灰色表示缺测或采样中。点击模型名只影响上方曲线。树模型单独显示时，虚线标出该模型的当前阈值。</p>
+<p><b>AP 断流辅助</b>用于手机仍连接 Wi-Fi、外网可能中断的场景。最近 6 秒持续有发少收，且近期有高速下载或收发包明显不对称时，给三种模型的当前判断补报。切换后重算屏幕上的判定和统计，不改变原始风险分、轮询预判和第 3 秒预测。</p>
+<p><b>生产复测 v2</b>中，ModernTCN 只比较模型分数和固定门限。两棵树保留断流辅助和空闲抑制，应用等级为 5、仍发包且下行低于 8 KiB/s 时可补报。</p>
+<p><b>应用等级 5</b>色带按当秒最后一条有效主 Wi-Fi 上报显示，红色为 5，浅绿为 4，空白为无上报。勾选补报后，等级 5 可把原判正常的秒改为报差，可能增加误报。两项辅助同时触发时优先显示断流原因。</p>
+<p><b>当前 QoE</b>以 Wi-Fi 侧收到或处理慢网事件为准。绿色阶梯线为 1 表示触发，0 表示有应用上报但未见触发，空白表示缺少依据。Wi-Fi 侧综合同一应用连续上报、信号和流量等条件。两个辅助开关均不改变这条曲线。</p>
+</details>
+<p id="agreement"></p>
+<p id="manualCompare" hidden></p>
+<div class="chart-note" id="truthStats" hidden><small id="hits"></small><small id="falseAlarms"></small></div>
+<small id="summary">等待有效的主接口信号</small>
+</section>
+</div>
+<div class="signals">
+<div class="box"><small>下行速率</small><b id="rx">—</b></div>
+<div class="box"><small>上行速率</small><b id="tx">—</b></div>
+<div class="box"><small>接收包数</small><b id="pps">—</b></div>
+<div class="box"><small>信号强度</small><b id="signal">—</b></div>
+<div class="box"><small>信道负载</small><b id="load">—</b></div>
+<div class="box"><small>网络 RTT 原值</small><b id="rtt">—</b></div>
+</div>
+<div class="lower">
+<section class="box">
+<div class="bar"><h2>最近判断</h2><small id="historyHint">按手机日志时间倒序</small></div>
+<div class="twrap"><table><thead><tr><th>时间</th><th id="manualCol" hidden>手动标记</th><th>ModernTCN</th><th>HistGBDT</th><th>CatBoost</th><th>当前 QoE</th><th>应用等级</th><th>当前门限</th><th>ModernTCN 第 3 秒</th><th>ModernTCN 耗时 ms</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
+<div id="empty">连接后将显示最近 6 条判断。</div>
+</section>
+<section class="box">
+<h2>输入诊断</h2>
+<dl>
+<div><dt>设备连接工具 hdc</dt><dd id="tool">—</dd></div>
+<div><dt>手机权限</dt><dd id="identity">—</dd></div>
+<div><dt>日志来源</dt><dd id="route">—</dd></div>
+<div><dt>筛选日志 / 原始轮询</dt><dd id="lines">—</dd></div>
+<div><dt>最近主接口更新</dt><dd id="poll">—</dd></div>
+<div><dt>主接口轮询间隔</dt><dd id="interval">—</dd></div>
+<div><dt>Wi-Fi QoE 上报 · 最近 120 秒</dt><dd id="reportCount">—</dd></div>
+<div><dt>模型窗口</dt><dd>15 秒 · 15 个特征</dd></div>
+</dl>
+</section>
+</div>
+<details class="box" id="costs"><summary>ModernTCN 逐次推理耗时 · 最近 120 次</summary>
+<p>按调用顺序倒排。预判标出轮询毫秒，秒末判断标出观测秒。电脑端每次调用模型单独计时，包含输入归一化和两个风险分的计算，不含采集、USB 传输、特征提取、阈值判断和页面刷新。</p>
+<div class="twrap"><table><thead><tr><th>手机观测时间</th><th>推理类型</th><th>耗时 ms</th></tr></thead><tbody id="costRows"></tbody></table></div>
+</details>
+<details><summary>连接帮助与判断口径</summary>
+<p>同秒对照只统计三种模型和当前 QoE 都有结果的秒。采样中、断开或缺测均排除。模拟时用共同秒内的播放器记录核对命中和误报。手动标记单独统计各方有判断的卡顿秒。</p>
+<p>若当前 QoE 轨道留空，请检查设备是否输出 Wi-Fi 慢网处理日志和 NetMgrEnhanced 的 networkQoeChanged 日志。</p>
+<p>ModernTCN 在冷启动或采样断档后，前两秒只显示分数。此后每秒独立判断，风险分达到固定门限即报警，低于门限即解除。第 3 秒预警独立计算。</p>
+<p>真机可在收到主接口轮询时预判。主卡片、曲线、报差统计和热点断网计时只使用秒末判断。主接口断开会立即提示。</p>
+<p>将手机通过 USB 数据线接到电脑，在系统允许的情况下开启 USB 调试，并在手机上确认连接授权。若只有一台已授权设备，启动程序会自动尝试监听。多台时先选设备。停止后可重新连接。</p>
+<p>优先使用当前 shell 权限。只有支持调试 root 的系统才可通过按钮请求 hdc smode，手机调试服务可能短暂重连。没有权限或没有可用的主接口记录时，不作不卡判断。</p>
+<p>卡顿风险分不是实际概率。第 3 秒表示观测秒加 3 秒，扣除收集完整秒的时间后约有 2 秒提前量。主接口快提示来自连续低速收包，独立于模型分数。未取到数据时显示横线。网络 RTT 是数据往返时间，本机保留日志原值。</p>
+<p>USB 真机可按实际体验手动标记，点击时刻按手机日志估算，可能有操作与传输延迟。模拟模式使用华师大复测或淘宝直播的播放器记录。模拟 root 仅是界面标识，不向设备发送命令。页面不保存原始 hilog。</p></details>
+<footer>仅本机可见 · 不改 WiFi 策略 · 关闭全部监测页面 90 秒后服务退出</footer>
+</main>
+<dialog id="zoom" aria-label="卡顿风险趋势大图"></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), states={waiting:"等待设备",unplugged:"模拟 USB 断开",listening:"等待轮询",connecting:"正在连接",live:"正在监听",stale:"数据过期",error:"连接异常",stopped:"已停止",demo:"模拟运行中",done:"演示结束"};
+const quality={good:"不卡",bad:"疑似卡顿",down:"WiFi 已断开",unknown:"数据不足",warming:"采样中"};
+const token="{{TOKEN}}";
+let prev="", busy=false, last=null, run=0, refresh, trial=null;
+const fmt=v=>v==null?"—":Number(v).toFixed(3);
+const hasReport=r=>r?.report?.[1]===4||r?.report?.[1]===5;
+const qoeFlag=r=>r?.qoe_slow??(r?.lag?.[1]&1?"1":hasReport(r)?"0":"NA");
+const system=r=>({"1":true,"0":false})[qoeFlag(r)];
+const reportText=r=>({"1":"已触发","0":"未见触发","NA":"未知"})[qoeFlag(r)];
+const judged=r=>r.score!=null&&(r.state==="good"||r.state==="bad");
+const forecast=r=>r?.future==null||r.state==="warming"?"—":r.forecast?"有风险":"低风险";
+const when=s=>s.slice(11);
+const millis=v=>String(v).padStart(3,"0");
+const duration=v=>v==null?"—":fmt(v)+" ms";
+const trees=["hist_gbdt","catboost"].map(id=>{
+ const button=$(id),name=id==="hist_gbdt"?"HistGBDT":"CatBoost";
+ const card=$("treeCard").content.firstElementChild.cloneNode(true);
+ card.querySelector("h2").textContent=name;
+ card.style.setProperty("--accent",button.style.getPropertyValue("--accent"));
+ $("readings").append(card);
+ const data=r=>r?.trees?.[id];
+ return {name,button,card,data,bad:r=>data(r)?.bad};
+});
+const modern={name:"ModernTCN",button:$("modern_tcn"),data:r=>r,bad:r=>judged(r)?r.state==="bad":null};
+const models=[modern,...trees];
+const detectors=[...models,{name:"当前 QoE",bad:system}];
+const visible=m=>m.button.getAttribute("aria-pressed")==="true";
+for(const m of models){
+ m.color=m.button.style.getPropertyValue("--accent");
+ m.button.onclick=()=>{
+  if(visible(m)&&models.filter(visible).length===1)return;
+  m.button.setAttribute("aria-pressed",String(!visible(m)));
+  if(last)render(last);
+ };
+}
+function renderModels(r,state){
+ for(const m of models){
+  const v=state==="down"?null:m.data(r);
+  m.button.querySelector("output").textContent=fmt(v?.score);
+  if(!m.card)continue;
+  const badge=m.card.querySelector(".status");
+  badge.dataset.bad=String(v?.bad);
+  badge.textContent=v?.aided||(v?.bad!=null?(v.bad?"疑似卡顿":"不卡"):state==="down"?"已断开":r?"暂无判断":"等待数据");
+  for(const cell of m.card.querySelectorAll("[data-key]"))cell.textContent=fmt(v?.[cell.dataset.key]);
+  const future=m.card.querySelector(".outlook");
+  future.textContent=forecast(v);
+  future.className="outlook"+(v?.forecast?" warn":"");
+  m.card.querySelector(".cost").textContent="推理 "+duration(v?.infer_ms);
+ }
+}
+const zoom=$("zoom"),expand=$("expand");
+expand.onclick=()=>{
+ if(zoom.open)return zoom.close();
+ zoom.append($("plot"),$("manual"));
+ expand.querySelector("span").textContent="退出放大 · Esc";
+ zoom.showModal();
+ expand.focus();
+ if(last)render(last);
+};
+zoom.onclose=()=>{
+ $("chartBox").prepend($("plot"));
+ $("timing").before($("manual"));
+ expand.querySelector("span").textContent="放大图表";
+ expand.focus({preventScroll:true});
+ if(last)render(last);
+};
+function renderTimings(){
+ if(!$("costs").open)return;
+ const rows=$("costRows");
+ rows.replaceChildren();
+ for(const [at,ms,cost] of (last?.timings??[]).slice().reverse()){
+  const tr=rows.insertRow();
+  tr.insertCell().textContent=when(at)+(ms==null?"":"."+millis(ms));
+  tr.insertCell().textContent=ms==null?"秒末判断":"轮询预判";
+  tr.insertCell().textContent=fmt(cost);
+ }
+}
+$("costs").ontoggle=renderTimings;
+function metric(key,v,unit=""){
+ const el=$(key);
+ el.textContent=v==null?"—":v;
+ if(v!=null&&unit){let span=document.createElement("span");span.textContent=unit;el.append(span)}
+}
+function rate(key,n){
+ if(n==null)return metric(key,null);
+ return n>=1048576?metric(key,(n/1048576).toFixed(2),"MiB/s"):metric(key,(n/1024).toFixed(1),"KiB/s");
+}
+function draw(rows,baseCut){
+ const canvas=$("chart"),w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;
+ const wide=zoom.open&&w>800;
+ const font=wide?16:w<440?12:13,labelFont='600 '+font+'px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
+ const active=models.filter(visible),hasTCN=active.includes(modern);
+ $("thresholdKey").hidden=!hasTCN;
+ const bands=[...models,{name:"应用等级 5",bad:r=>hasReport(r)?r.report[1]===5:null}];
+ if(rows.some(r=>r.manual!=null))bands.unshift({name:"手动标记",bad:r=>r.manual});
+ if(last.mode==="demo")bands.unshift({name:"播放器记录",color:"#344b70",bad:r=>r.truth==="卡顿"?true:r.truth==="未标卡顿"?false:null});
+ canvas.width=w*d;canvas.height=h*d;
+ const g=canvas.getContext("2d");g.scale(d,d);g.font=labelFont;
+ const left=Math.ceil(g.measureText("ModernTCN").width)+18,width=w-left-14,top=16;
+ const step=wide&&h>550?32:25,base=h-82-step*bands.length;
+ const qoeY=h-46,y=v=>base-v*(base-top);
+ const unix=row=>Date.parse(row.time.replace(" ","T")+"Z")/1000;
+ const end=rows.length?unix(rows.at(-1)):0;
+ const span=rows.length?Math.max(29,Math.min(119,end-unix(rows[0]))):119;
+ const first=end-span;
+ const band=width/(span+1),strip=step-11;
+ const x=t=>left+band*(t-first+.5);
+ const frames=rows.map(r=>({r,t:unix(r)})).filter(f=>f.t>=first);
+ g.font=(wide?15:12)+'px "Segoe UI",sans-serif';
+ function line(x0,y0,x1,y1,c,dash=[]){
+  g.strokeStyle=c;g.setLineDash(dash);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([])
+ }
+ function dot(cx,cy,color,radius){
+  g.fillStyle=color;g.beginPath();g.arc(cx,cy,radius,0,Math.PI*2);g.fill()
+ }
+ for(const v of [1,.75,.5,.25,0]){
+  g.fillStyle="#61768b";g.fillText(String(v),0,y(v)+3);
+  line(left,y(v),w-10,y(v),"#e7edf4")
+ }
+ const nt=Math.max(2,Math.min(8,Math.floor(width/105)+1));
+ for(let j=0;j<nt;j++){
+  const t=first+Math.round(span*j/(nt-1));
+  line(x(t),top,x(t),base,"#eff2f7");
+  g.textAlign=j===0?"left":j===nt-1?"right":"center";
+  g.fillStyle="#61768b";
+  g.fillText(end?new Date(t*1000).toISOString().slice(11,19):Math.round(t)+" s",x(t),h-8)
+ }
+ g.textAlign="left";
+ // Tree thresholds use a different calibration. Only draw one when that model is isolated.
+ const fixed=hasTCN?baseCut:active.length===1?active[0].data(rows.at(-1))?.threshold:null;
+ if(fixed!=null){
+  const color=hasTCN?"#879aab":active[0].color;
+  line(left,y(fixed),w-10,y(fixed),color,[5,4]);
+  g.fillStyle=color;g.fillText(fixed.toFixed(3),left-48,y(fixed)+3);
+ }
+ g.save();g.font=labelFont;g.textBaseline="middle";
+ bands.forEach((m,i)=>{
+  const cy=base+step*(i+1);
+  g.fillStyle=m.color||"#344b64";g.fillText(m.name,0,cy);
+  g.fillStyle="#f2f6fa";g.fillRect(left,cy-strip/2,width,strip);
+  for(const {r,t} of frames){
+   const value=m.bad(r);
+   if(value==null&&!m.button)continue;
+   g.fillStyle=value==null?"#c4d0db":value?"#db5268":"#9cdccc";
+   g.fillRect(x(t)-band/2,cy-strip/2,band+.5,strip);
+  }
+ });
+ line(0,qoeY-21,w,qoeY-21,"#e3ebf3");
+ g.fillStyle="#086d63";g.fillText("当前 QoE",0,qoeY);
+ g.restore();
+ g.fillStyle="#086d63";g.fillText("1",left-14,qoeY-7);g.fillText("0",left-14,qoeY+13);
+ let previous=null;
+ g.beginPath();
+ for(const {r,t} of frames){
+  const high=system(r);
+  if(high==null)continue;
+  const level=qoeY+(high?-10:10);
+  if(previous===t-1)g.lineTo(x(t-.5),level);else g.moveTo(x(t-.5),level);
+  g.lineTo(x(t+.5),level);
+  previous=t;
+ }
+ g.lineWidth=wide?3:2;g.strokeStyle="#086d63";g.stroke();g.lineWidth=1;
+ if(previous==null){
+  g.fillStyle="#61768b";g.fillText("缺少判定依据",left,qoeY+4);
+  line(left+font*7,qoeY,left+width,qoeY,"#cedbe7",[4,4]);
+ }
+ function curve(value,color,dash=[]){
+  let old=null;
+  g.lineWidth=wide?3:2.3;
+  for(const {r,t} of frames){
+   const v=value(r);
+   if(v==null)continue;
+   const cx=x(t),cy=y(v);
+   if(old?.t===t-1)line(old.cx,old.cy,cx,cy,color,dash);
+   else dot(cx,cy,color,2.8);
+   if(t===end)dot(cx,cy,color,wide?5:3.8);
+   old={t,cx,cy};
+  }
+  g.lineWidth=1;
+ }
+ for(const m of active)curve(r=>m.data(r)?.score,m.color);
+ if(!rows.length){
+  g.fillStyle="#718397";g.textAlign="center";g.font='14px "Microsoft YaHei",sans-serif';g.fillText("连接手机或播放本地日志",left+width/2,y(.35));
+ }
+}
+function renderUsb(s,state){
+ const live=s.mode==="usb"&&s.phase==="live";
+ $("timing").hidden=!live;
+ const p=live&&state!=="down"?s.preview:null;
+ $("preview").dataset.state=p?.state||"";
+ $("previewTime").textContent=p?when(p.time)+"."+millis(p.poll_ms):"";
+ $("previewState").textContent=p?(p.state==="warming"?"采样中":p.state==="bad"?"有卡顿风险":"低风险"):state==="down"?"连接已断开":"等待有效轮询";
+ $("previewState").className=p?.state==="bad"?"warn":p?.state==="good"?"ok":"quiet";
+ $("previewCost").textContent=p?"推理耗时 "+duration(p.infer_ms):"";
+ $("previewScore").textContent=p?"风险分 "+fmt(p.score)+"　固定门限 "+fmt(p.threshold)+"　·　第 3 秒"+forecast(p):"";
+ $("previewTrees").hidden=!p?.trees;
+ $("previewTrees").textContent=trees.map(m=>{
+  const v=m.data(p);
+  return m.name+"　"+(v?fmt(v.score)+" / 阈值 "+fmt(v.threshold)+(v.bad?" 有风险":" 低风险")+" · 第 3 秒"+forecast(v)+" · "+duration(v.infer_ms):"—");
+ }).join("　　 ");
+ if(!live||state==="down")trial=null;
+ const elapsed=trial?(performance.now()-trial.start)/1000:0;
+ if(trial&&state==="bad"&&elapsed<=10)trial.delay??=elapsed.toFixed(2)+" 秒";
+ $("mark").disabled=busy||state!=="good"||!!(trial&&!trial.delay&&elapsed<=10);
+ $("delays").textContent=trial?(trial.delay?"首次秒末报差用时 "+trial.delay:elapsed>10?"10 秒内未报差":"计时中…"):"";
+}
+$("mark").onclick=()=>{
+ trial={start:performance.now()};
+ render(last);
+};
+// Backend timestamps are device wall-clock milliseconds. Preserve them without host timezone conversion.
+const deviceStamp=ms=>new Date(ms).toISOString().slice(0,23).replace("T"," ");
+function renderBaseline(s){
+ const ranges=s.baseline||[],current=ranges.at(-1),stalled=current?.[1]===null;
+ const closed=ranges.length-Number(stalled),button=$("baselineToggle");
+ button.disabled=busy||!s.can_mark;
+ button.setAttribute("aria-pressed",String(stalled));
+ button.textContent=stalled?"标记恢复":"标记卡顿";
+ const status=$("baselineStatus");
+ status.className=stalled?"error":current?"ok":"quiet";
+ status.textContent=!current?(s.can_mark?"卡顿时点一次，恢复时再点一次":"等待日志时间同步"):
+   stalled?(s.can_mark?"卡顿中":"未结束")+" · "+when(deviceStamp(current[0]))+" 开始":
+   "已恢复 · "+when(deviceStamp(current[0]))+" 至 "+when(deviceStamp(current[1]))+" · "+fmt((current[1]-current[0])/1000)+" 秒";
+ $("exportBaseline").disabled=!closed;
+ $("exportBaseline").textContent=closed?"导出 "+closed+" 段 CSV":"导出标注 CSV";
+}
+$("baselineToggle").onclick=()=>control(last.baseline.at(-1)?.[1]===null?"recover":"stall");
+$("exportBaseline").onclick=()=>{
+ const rows=last.baseline.filter(([,end])=>end!=null);
+ const id=(last.mode==="usb"?"ap":"demo")+"_"+rows[0][0];
+ const csv=["session,start,end",...rows.map(([a,b])=>[id,deviceStamp(a),deviceStamp(b)].join(","))];
+ const url=URL.createObjectURL(new Blob(["\ufeff"+csv.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ const link=document.createElement("a");link.href=url;link.download=id+".csv";link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+function withAssistance(row){
+ if($("fieldTrial").checked){
+  if(!row.field_trial)return row;
+  const r={...row,trees:{}};
+  for(const [key,v] of Object.entries(row.trees)){
+   const [bad,threshold,reason]=row.field_trial[key];
+   r.trees[key]={...v,threshold,bad,aided:reason==="ap"?"断流补报":reason==="level"?"等级 5 + 少收":null};
+  }
+  return r;
+ }
+ const why=$("assist").checked&&row.outage_hint?"断流补报":
+   $("levelAssist").checked&&row.report?.[1]===5?"等级 5 补报":"";
+ if(!why||row.state==="down")return row;
+ const r={...row,trees:{...row.trees}};
+ if(r.state==="good"){r.state="bad";r.aided=why}
+ for(const [key,v] of Object.entries(r.trees)){
+  if(v.bad===false)r.trees[key]={...v,bad:true,aided:why};
+ }
+ return r;
+}
+$("fieldTrial").onchange=$("assist").onchange=$("levelAssist").onchange=()=>{
+ $("assist").disabled=$("levelAssist").disabled=$("fieldTrial").checked;
+ trial=null;if(last)render(last);
+};
+function render(s){
+ last=s;
+ if($("fieldTrial").checked||$("assist").checked||$("levelAssist").checked)s={...s,rows:s.rows.map(withAssistance)};
+ renderTimings();
+ renderBaseline(s);
+ let demo=s.mode==="demo", active=["live","demo"].includes(s.phase);
+ const r=active?s.rows.at(-1):null;
+ const instant=!demo&&active&&s.poll_age!=null&&s.poll_age<=4.5?s.quick:null;
+ const state=instant?.status==="已断开"?"down":r?.state;
+ renderUsb(s,state);
+ $("source").textContent=demo?"模拟手机":"USB 真机";
+ $("source").className="pill"+(demo?" demo":"");
+ $("connection").textContent=states[s.phase]||"已停止";
+ $("connection").className=active?(demo?"warn":"ok"):s.phase==="error"?"error":"quiet";
+ $("note").textContent=s.note;
+ $("baseline").textContent=demo?(s.compare?"播放器记录来自淘宝直播，已用于训练，仅供演示。":"播放器记录来自复测日志，与手动标记分开统计。"):"手动标记按手机日志时间估算，重启前请先导出。";
+ const keylist=s.mode+s.compare+JSON.stringify(s.devices);
+ if(prev!==keylist){
+  prev=keylist;
+  const menu=$("device");
+  menu.replaceChildren(new Option(demo?(s.compare?"淘宝直播 · 模拟":"Mate90 PM · 模拟"):s.devices.length?"请选择设备":"自动检测 USB",""));
+  for(const d of s.devices)menu.append(new Option(d.label,d.key));
+  menu.value=s.selected&&s.devices.some(d=>d.key===s.selected)?s.selected:"";
+ }
+ $("device").disabled=busy||!s.devices.length;
+ $("cable").hidden=!demo||!["demo","unplugged"].includes(s.phase);
+ $("cable").disabled=busy;
+ $("cable").textContent=s.phase==="unplugged"?"模拟重连":"模拟拔线";
+ $("demo").textContent=demo?(s.compare?"华师大 · 模拟":"重新模拟"):"模拟手机";
+ $("compare").hidden=!demo;$("compare").disabled=busy;
+ $("compare").textContent=s.compare?"重新模拟淘宝直播":"淘宝直播 · QoE 对照";
+ $("usb").textContent=demo?"连接 USB 真机":s.phase==="stopped"?"开始监听":active?"重新连接":"刷新连接";
+ $("root").hidden=demo;
+ $("root").disabled=busy||demo||s.phase==="stopped"||!s.selected||s.identity==="root"||$("device").value!==s.selected;
+ $("stop").disabled=busy||s.phase==="stopped";$("demo").disabled=busy||s.phase==="connecting";$("usb").disabled=busy;
+ $("stamp").textContent=r?when(r.time):"--:--:--";
+ $("estimate").textContent=state==="down"?"主接口状态":"ModernTCN";
+ $("decisionMode").textContent=$("fieldTrial").checked?"生产复测 v2 · 固定门限":"秒末判断 · 固定门限";
+ renderModels(r,state);
+ $("hero").dataset.state=state||"";
+ $("quality").textContent=quality[state]||({unplugged:"连接中断",stopped:"已停止",done:"演示结束",error:"无法判断",stale:"数据不足"}[s.phase]||"等待数据");
+ $("score").textContent=fmt(state==="down"?null:r?.score);
+ $("infer").textContent=duration(state==="down"?null:r?.infer_ms);
+ const scored=state!=="down"&&state!=="warming"&&r?.score!=null;
+ $("criterion").textContent=scored?(r.aided?r.aided+" · 阈值 ": "固定门限 ")+fmt(r.threshold):"当前门限 —";
+ $("age").textContent=r?"更新于 "+s.age.toFixed(1)+" 秒前":"";
+ $("cut").hidden=state==="down"||r?.threshold==null;
+ $("cut").style.left=((r?.threshold??0)*100)+"%";
+ $("fill").style.width=((state==="down"?0:r?.score||0)*100)+"%";
+ $("fill").style.background=state==="bad"?"#ff9d98":"#63dfbc";
+ $("future").textContent=state==="down"?"—":forecast(r);
+ $("futureCut").textContent=scored?"分 "+fmt(r.future)+" · 阈值 "+fmt(r.future_threshold):"";
+ $("future").className=r?.forecast?"warn":"";
+ $("aux").textContent=demo?"播放器记录":"主接口快提示";
+ $("quick").textContent=demo?(r?.truth||"—"):instant?.status||"—";
+ $("quick").className=r?.truth==="卡顿"||instant?.status==="持续低速"?"warn":"";
+ if(demo&&r?.truth&&judged(r)){
+  const match=(state==="bad")===(r.truth==="卡顿");
+  $("quick").textContent=r.truth==="已排除"?"已排除":(r.truth==="卡顿"?"卡顿":"未标卡顿")+" · "+(match?(r.truth==="卡顿"?"命中":"一致"):(r.truth==="卡顿"?"漏报":"误报"));
+  $("quick").style.fontSize="15px";
+ }else $("quick").style.fontSize="";
+ rate("rx",r?.rx);rate("tx",r?.tx);metric("pps",r?.pps,"包/秒");metric("signal",r?.signal,"dBm");
+ metric("load",r?.load==null?null:(r.load/10).toFixed(1),"%");metric("rtt",r?.rtt);
+ $("tool").textContent=demo?"模拟数据流":s.hdc?"已找到":"未检测到";
+ $("identity").textContent=s.identity||"—";$("identity").className=s.identity==="root"?"warn":"";
+ $("route").textContent=demo?"原始 hilog · 模拟 USB":s.route||"—";
+ $("lines").textContent=s.lines+" / "+s.polls;
+ $("poll").textContent=s.poll_age==null?"未识别":s.poll_age.toFixed(1)+" 秒前";
+ $("interval").textContent=active&&s.quick?.interval!=null?s.quick.interval+" ms":"—";
+ $("historyHint").textContent=demo?"播放器记录 · "+(s.compare?"cases.csv":"holdout.csv"):"手动标记按卡顿时段与观测秒的重叠计算";
+ $("lastCol").textContent=demo?"播放器记录":"链路事件";
+ let records=s.rows;
+ if(records.length){
+  const time=s=>Date.parse(s.time.replace(" ","T")+"Z");
+  records=records.filter(x=>time(records.at(-1))-time(x)<120000);
+ }
+ const reports=records.filter(hasReport),logged=reports.at(-1);
+ const native=records.filter(x=>system(x)!=null),paired=native.filter(x=>models.every(m=>m.bad(x)!=null));
+ // A fresh report can arrive while the model still lacks a confirmed wlan0 poll.
+ const current=active||(s.phase==="stale"&&s.age!=null&&s.age<=4)?records.at(-1):null;
+ const report=hasReport(current)?current.report:null;
+ const trigger=system(current);
+ const ms=trigger?current.lag?.[0]:report?.[0];
+ $("nativeNow").textContent="当前 QoE　QOE_SLOW="+qoeFlag(current)+" · "+reportText(current)+
+   (current?"　"+when(current.time)+(ms!=null?"."+millis(ms):""):"");
+ $("nativeNow").className=trigger?"error":"quiet";
+ $("reportCount").textContent=logged?reports.length+" 秒 · 最近 "+when(logged.time):"暂无";
+ const counts=(rows,what)=>what+"　"+detectors.map(m=>m.name+" "+rows.filter(m.bad).length+" 秒").join(" · ");
+ $("agreement").textContent=paired.length?"共同计分 "+paired.length+" 秒　·　"+counts(paired,"报警")+
+   "　·　ModernTCN 与当前 QoE 分歧 "+paired.filter(x=>modern.bad(x)!==system(x)).length+" 秒":
+   native.length?"等待三个模型与当前 QoE 都有判断的秒":"等待慢网触发或 Wi-Fi 应用上报";
+ const marked=records.filter(x=>x.manual);
+ $("manualCompare").hidden=!marked.length;
+ $("manualCompare").textContent="手动标记 "+marked.length+" 秒，命中 / 可判　"+detectors.map(m=>{
+  const known=marked.filter(x=>m.bad(x)!=null);
+  return m.name+" "+(known.length?known.filter(m.bad).length+"/"+known.length:"—");
+ }).join(" · ");
+ $("truthStats").hidden=!demo||!paired.length;
+ let excluded=0;
+ if(demo&&paired.length){
+  const stalled=paired.filter(x=>x.truth==="卡顿"),normal=paired.filter(x=>x.truth==="未标卡顿");
+  excluded=paired.length-stalled.length-normal.length;
+  $("hits").textContent=stalled.length?"播放器记录卡顿 "+stalled.length+" 秒　"+counts(stalled,"命中"):"播放器暂无卡顿记录";
+  $("falseAlarms").textContent=normal.length?"未标卡顿 "+normal.length+" 秒　"+counts(normal,"误报"):"暂无可对照的未标卡顿秒";
+ }
+ $("summary").textContent=records.length?"ModernTCN 可判 "+records.filter(judged).length+" 秒　·　当前 QoE 可判 "+native.length+" 秒　·　主接口断开 "+records.filter(x=>x.state==="down").length+" 秒"+
+   (excluded?"　·　同秒中未计对错 "+excluded+" 秒":""):"等待有效的主接口信号";
+ $("duration").textContent=(demo?"模拟手机":"USB 真机")+" · "+(states[s.phase]||"已停止");
+ draw(records,s.thresholds[0]);
+ $("history").replaceChildren();$("empty").hidden=!!records.length;
+ $("manualCol").hidden=!records.some(x=>x.manual!=null);
+ for(const x of records.slice(-6).reverse()){
+  const tr=document.createElement("tr");
+  const readings=models.map(m=>{
+   const v=m.data(x);
+   const label=v?.aided||(m===modern?quality[x.state]:v?.bad==null?"—":quality[v.bad?"bad":"good"]);
+   return label+(v?.score==null?"":" "+fmt(v.score));
+  });
+  const cells=[when(x.time),x.manual==null?"—":x.manual?"卡顿":"正常",...readings,reportText(x),
+   hasReport(x)?x.report[1]:"—",fmt(x.threshold),forecast(x),fmt(x.infer_ms),
+   x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"];
+  for(const [j,str] of cells.entries()){
+   const td=document.createElement("td");td.textContent=str;
+   if(j===1){td.hidden=$("manualCol").hidden;td.className=x.manual==null?"quiet":x.manual?"error":"ok"}
+   if(j>=2&&j<=4){
+    const bad=models[j-2].bad(x);
+    td.className=bad==null?"quiet":bad?"error":"ok";
+   }
+   if(j===5)td.className=system(x)?"error":"quiet";
+   tr.append(td);
+  }
+  $("history").append(tr);
+ }
+}
+const headers={"X-QoE":token,"Content-Type":"application/json"};
+async function sync(){
+ const seq=++run;
+ try{
+  const h=last?.mode==="usb"&&last.phase==="live"?{...headers,"X-After":last.revision}:headers;
+  const r=await fetch("/state",{headers:h,cache:"no-store",signal:AbortSignal.timeout(3500)});
+  if(!r.ok)throw Error("服务已退出");
+  const result=await r.json(); if(seq===run)render(result);
+ }catch(e){
+  if(seq!==run)return;
+  render({mode:last?.mode||"usb",phase:"error",devices:[],thresholds:[.60,.52],rows:[],note:"本机服务不可达，请重新双击 WiFi-QoE.cmd。",lines:0,polls:0});
+ }finally{
+  if(seq===run&&!busy)refresh=setTimeout(sync,last?.mode==="usb"&&last.phase==="live"?0:500);
+ }
+}
+async function control(action){
+ if(busy)return;
+ if(action==="root"&&!confirm("将对当前选中的 USB 手机请求 hdc 调试 root。设备调试服务可能重连，只有支持此功能的版本才会成功。是否继续？"))return;
+ if(action!=="stall"&&action!=="recover")trial=null;
+ clearTimeout(refresh);++run;
+ busy=true;$("alert").textContent="";
+ if(last)render(last);
+ try{
+  const result=await fetch("/control",{method:"POST",headers,body:JSON.stringify({action,key:$("device").value})});
+  if(!result.ok)throw Error((await result.json()).error||"操作失败，请刷新重试");
+ }catch(e){$("alert").textContent=e.message}
+ finally{busy=false;sync()}
+}
+$("cable").onclick=()=>control(last.phase==="unplugged"?"replug":"unplug");
+for(const key of ["usb","stop","demo","compare","root"])$(key).onclick=()=>control(key);
+$("device").onchange=()=>{if(last)render(last)};
+window.onresize=()=>{if(last)render(last)};
+sync();
+</script>
+</body>
+</html>

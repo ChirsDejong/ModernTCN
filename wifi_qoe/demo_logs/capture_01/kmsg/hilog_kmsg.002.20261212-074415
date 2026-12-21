@@ -1,0 +1,594 @@
+12-12 07:45:21.721 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:101ms
+12-12 07:45:21.721 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:45:21.721 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:22.582 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:852ms
+12-12 07:45:22.748 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[248] noise[-91] snr[16]
+12-12 07:45:22.748 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:23.784 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[802] noise[-87] snr[8]
+12-12 07:45:23.784 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:24.641 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:24.823 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[796] noise[-90] snr[11]
+12-12 07:45:24.823 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:25.298 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:652ms
+12-12 07:45:25.325 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:25.398 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:70ms
+12-12 07:45:25.864 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[796] noise[-90] snr[12]
+12-12 07:45:25.864 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:25.930 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:45:26.072 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:26.905 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[796] noise[-90] snr[11]
+12-12 07:45:26.905 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:26.951 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:876ms
+12-12 07:45:26.952 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:45:26.952 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:27.808 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:855ms
+12-12 07:45:27.944 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[796] noise[-90] snr[5]
+12-12 07:45:27.944 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:28.782 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:28.992 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[676] noise[-91] snr[10]
+12-12 07:45:28.992 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:29.431 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:650ms
+12-12 07:45:29.445 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:29.574 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:129ms
+12-12 07:45:30.030 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[676] noise[-91] snr[14]
+12-12 07:45:30.030 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:31.066 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[707] noise[-90] snr[14]
+12-12 07:45:31.066 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:32.103 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[792] noise[-88] snr[13]
+12-12 07:45:32.103 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:33.143 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[796] noise[-90] snr[14]
+12-12 07:45:33.143 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:34.184 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[612] noise[-89] snr[12]
+12-12 07:45:34.184 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:35.224 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[731] noise[-85] snr[13]
+12-12 07:45:35.224 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:35.763 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:45:35.902 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:36.280 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[731] noise[-85] snr[15]
+12-12 07:45:36.280 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:45:36.755 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:853ms
+12-12 07:45:37.296 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:45:37.304 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[731] noise[-85] snr[16]
+12-12 07:45:37.304 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:37.442 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:38.302 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:851ms
+12-12 07:45:38.303 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:45:38.303 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:45:38.344 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[731] noise[-85] snr[13]
+12-12 07:45:38.344 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:39.160 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:860ms
+12-12 07:45:39.384 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[731] noise[-85] snr[8]
+12-12 07:45:39.384 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:40.423 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[739] noise[-88] snr[15]
+12-12 07:45:40.423 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:41.463 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[726] noise[-89] snr[15]
+12-12 07:45:41.463 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:42.504 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[785] noise[-86] snr[15]
+12-12 07:45:42.504 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:43.544 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[614] noise[-86] snr[15]
+12-12 07:45:43.544 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:44.586 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[808] noise[-88] snr[15]
+12-12 07:45:44.587 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:45.625 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[626] noise[-87] snr[15]
+12-12 07:45:45.625 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:46.665 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[626] noise[-87] snr[15]
+12-12 07:45:46.666 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:47.704 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[756] noise[-88] snr[15]
+12-12 07:45:47.704 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:48.744 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[564] noise[-86] snr[15]
+12-12 07:45:48.744 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:49.785 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[590] noise[-88] snr[15]
+12-12 07:45:49.786 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:50.824 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[666] noise[-87] snr[15]
+12-12 07:45:50.824 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:51.833 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[649] noise[-89] snr[15]
+12-12 07:45:51.833 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:53.005 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[744] noise[-86] snr[15]
+12-12 07:45:53.005 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:53.854 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[690] noise[-86] snr[15]
+12-12 07:45:53.854 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:45:54.875 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[704] noise[-87] snr[15]
+12-12 07:45:54.875 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:55.891 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[758] noise[-87] snr[15]
+12-12 07:45:55.891 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:56.896 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[758] noise[-87] snr[15]
+12-12 07:45:56.896 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:57.909 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[718] noise[-86] snr[15]
+12-12 07:45:57.909 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:58.916 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[740] noise[-85] snr[15]
+12-12 07:45:58.917 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:45:59.927 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[576] noise[-87] snr[15]
+12-12 07:45:59.927 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:00.936 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[624] noise[-88] snr[15]
+12-12 07:46:00.936 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:01.956 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[557] noise[-86] snr[15]
+12-12 07:46:01.956 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:02.974 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[567] noise[-88] snr[15]
+12-12 07:46:02.974 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:03.978 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[717] noise[-85] snr[15]
+12-12 07:46:03.978 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:04.985 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[747] noise[-86] snr[15]
+12-12 07:46:04.985 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:05.458 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:05.517 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:58ms
+12-12 07:46:05.534 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:05.998 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[747] noise[-86] snr[15]
+12-12 07:46:05.998 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:06.189 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:653ms
+12-12 07:46:07.004 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[747] noise[-86] snr[4]
+12-12 07:46:07.004 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:08.008 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[677] noise[-87] snr[4]
+12-12 07:46:08.008 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:09.013 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[727] noise[-83] snr[15]
+12-12 07:46:09.013 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:10.023 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[751] noise[-87] snr[11]
+12-12 07:46:10.023 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:11.032 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[617] noise[-85] snr[12]
+12-12 07:46:11.033 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:12.044 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[632] noise[-88] snr[15]
+12-12 07:46:12.044 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:13.054 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[333] noise[-89] snr[13]
+12-12 07:46:13.054 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:14.060 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[634] noise[-90] snr[12]
+12-12 07:46:14.060 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:14.366 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:46:14.462 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:14.567 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:100ms
+12-12 07:46:14.568 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:46:14.568 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:15.081 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[634] noise[-90] snr[15]
+12-12 07:46:15.081 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:15.420 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:855ms
+12-12 07:46:15.526 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:16.095 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[634] noise[-90] snr[12]
+12-12 07:46:16.095 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:16.223 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:695ms
+12-12 07:46:17.103 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[620] noise[-88] snr[13]
+12-12 07:46:17.103 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:18.112 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[771] noise[-88] snr[5]
+12-12 07:46:18.112 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:19.121 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[771] noise[-88] snr[10]
+12-12 07:46:19.122 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:20.130 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[805] noise[-87] snr[11]
+12-12 07:46:20.130 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:21.144 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[566] noise[-88] snr[7]
+12-12 07:46:21.144 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:22.149 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[643] noise[-90] snr[7]
+12-12 07:46:22.149 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:23.155 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[746] noise[-86] snr[7]
+12-12 07:46:23.155 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:24.166 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[608] noise[-89] snr[7]
+12-12 07:46:24.167 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:25.173 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[635] noise[-89] snr[7]
+12-12 07:46:25.174 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:25.730 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:26.039 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:46:26.185 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[635] noise[-89] snr[7]
+12-12 07:46:26.185 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:26.382 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:651ms
+12-12 07:46:26.399 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:26.468 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:68ms
+12-12 07:46:27.063 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:46:27.192 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[786] noise[-86] snr[7]
+12-12 07:46:27.192 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:27.212 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:28.071 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:850ms
+12-12 07:46:28.202 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[786] noise[-86] snr[7]
+12-12 07:46:28.202 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:29.211 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[620] noise[-86] snr[7]
+12-12 07:46:29.211 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:29.625 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:46:29.772 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:30.223 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[620] noise[-86] snr[7]
+12-12 07:46:30.223 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:30.623 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:851ms
+12-12 07:46:31.239 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[809] noise[-88] snr[4]
+12-12 07:46:31.239 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:32.249 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[809] noise[-88] snr[4]
+12-12 07:46:32.249 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:33.256 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[690] noise[-88] snr[4]
+12-12 07:46:33.257 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:33.761 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:34.279 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[494] noise[-86] snr[4]
+12-12 07:46:34.279 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:34.421 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:659ms
+12-12 07:46:34.460 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:34.538 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:78ms
+12-12 07:46:35.153 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:46:35.288 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[494] noise[-86] snr[4]
+12-12 07:46:35.288 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:35.302 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:36.147 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:844ms
+12-12 07:46:36.300 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[494] noise[-86] snr[4]
+12-12 07:46:36.300 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:37.309 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[741] noise[-87] snr[4]
+12-12 07:46:37.309 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:38.314 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[678] noise[-87] snr[4]
+12-12 07:46:38.314 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:39.322 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[590] noise[-87] snr[4]
+12-12 07:46:39.322 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:40.327 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[740] noise[-89] snr[4]
+12-12 07:46:40.327 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:41.334 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[502] noise[-85] snr[4]
+12-12 07:46:41.334 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:41.863 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:42.341 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[502] noise[-85] snr[4]
+12-12 07:46:42.341 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:42.515 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:651ms
+12-12 07:46:42.554 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:42.599 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:44ms
+12-12 07:46:43.354 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[502] noise[-85] snr[13]
+12-12 07:46:43.354 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:44.367 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[645] noise[-86] snr[13]
+12-12 07:46:44.367 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:46.263 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[680] noise[-89] snr[15]
+12-12 07:46:46.263 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:47.307 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[871] noise[-89] snr[15]
+12-12 07:46:47.307 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:47.751 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:46:47.892 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:48.345 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[687] noise[-89] snr[15]
+12-12 07:46:48.345 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:48.756 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:861ms
+12-12 07:46:49.286 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:46:49.388 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[687] noise[-89] snr[14]
+12-12 07:46:49.388 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:49.436 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:50.286 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:853ms
+12-12 07:46:50.409 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[687] noise[-89] snr[14]
+12-12 07:46:50.409 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:50.907 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:51.416 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[581] noise[-89] snr[14]
+12-12 07:46:51.416 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:51.572 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:665ms
+12-12 07:46:52.438 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[552] noise[-89] snr[14]
+12-12 07:46:52.438 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:53.444 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[608] noise[-89] snr[14]
+12-12 07:46:53.444 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:54.461 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[612] noise[-87] snr[14]
+12-12 07:46:54.461 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:55.472 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[580] noise[-87] snr[14]
+12-12 07:46:55.472 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:46:56.478 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[710] noise[-88] snr[14]
+12-12 07:46:56.479 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:57.489 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[698] noise[-85] snr[15]
+12-12 07:46:57.489 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:58.500 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[698] noise[-85] snr[15]
+12-12 07:46:58.500 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:46:59.114 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:46:59.220 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:59.327 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:103ms
+12-12 07:46:59.328 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:46:59.328 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:46:59.515 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[668] noise[-91] snr[14]
+12-12 07:46:59.515 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:00.143 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:817ms
+12-12 07:47:00.526 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[668] noise[-91] snr[13]
+12-12 07:47:00.526 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:01.536 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[317] noise[-90] snr[5]
+12-12 07:47:01.536 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:02.550 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[323] noise[-90] snr[15]
+12-12 07:47:02.550 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:03.570 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[358] noise[-90] snr[14]
+12-12 07:47:03.570 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:03.960 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:04.615 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:654ms
+12-12 07:47:04.616 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[358] noise[-90] snr[13]
+12-12 07:47:04.616 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[30]
+12-12 07:47:04.703 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:04.782 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:78ms
+12-12 07:47:05.361 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:47:05.436 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:05.531 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:94ms
+12-12 07:47:05.533 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:47:05.533 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:05.629 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[382] noise[-89] snr[11]
+12-12 07:47:05.629 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:06.382 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:851ms
+12-12 07:47:06.641 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[382] noise[-89] snr[11]
+12-12 07:47:06.641 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:07.651 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[398] noise[-90] snr[11]
+12-12 07:47:07.651 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:08.678 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[502] noise[-87] snr[11]
+12-12 07:47:08.678 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:47:09.688 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[670] noise[-86] snr[11]
+12-12 07:47:09.688 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:10.697 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[585] noise[-86] snr[11]
+12-12 07:47:10.697 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:11.707 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[585] noise[-86] snr[11]
+12-12 07:47:11.708 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:12.718 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[686] noise[-85] snr[11]
+12-12 07:47:12.718 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:13.725 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[691] noise[-88] snr[11]
+12-12 07:47:13.725 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:14.739 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[402] noise[-88] snr[11]
+12-12 07:47:14.739 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:47:14.757 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:15.417 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:657ms
+12-12 07:47:15.418 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:47:15.439 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:15.513 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:74ms
+12-12 07:47:15.562 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:15.748 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[402] noise[-88] snr[11]
+12-12 07:47:15.748 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:16.423 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:861ms
+12-12 07:47:16.758 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[402] noise[-88] snr[11]
+12-12 07:47:16.758 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:17.034 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:47:17.182 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:17.782 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[701] noise[-91] snr[10]
+12-12 07:47:17.782 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:18.034 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:852ms
+12-12 07:47:18.793 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[486] noise[-93] snr[10]
+12-12 07:47:18.793 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:47:19.807 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[723] noise[-89] snr[2]
+12-12 07:47:19.807 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:20.814 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[820] noise[-89] snr[13]
+12-12 07:47:20.814 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:21.823 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[683] noise[-88] snr[13]
+12-12 07:47:21.823 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:47:22.844 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[651] noise[-92] snr[13]
+12-12 07:47:22.844 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:23.858 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[651] noise[-92] snr[13]
+12-12 07:47:23.858 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:24.875 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[323] noise[-92] snr[13]
+12-12 07:47:24.875 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:25.897 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[549] noise[-92] snr[13]
+12-12 07:47:25.898 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:47:26.920 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[588] noise[-88] snr[7]
+12-12 07:47:26.922 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:27.798 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:47:27.928 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[728] noise[-90] snr[7]
+12-12 07:47:27.928 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:27.933 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:28.793 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:861ms
+12-12 07:47:28.939 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[728] noise[-90] snr[6]
+12-12 07:47:28.939 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:29.943 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[531] noise[-90] snr[6]
+12-12 07:47:29.943 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:30.964 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[670] noise[-91] snr[14]
+12-12 07:47:30.964 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:31.974 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[656] noise[-93] snr[12]
+12-12 07:47:31.975 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:32.987 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[561] noise[-89] snr[12]
+12-12 07:47:32.988 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:34.000 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[561] noise[-89] snr[12]
+12-12 07:47:34.001 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:35.020 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[545] noise[-90] snr[12]
+12-12 07:47:35.020 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:36.037 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[368] noise[-91] snr[12]
+12-12 07:47:36.037 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:37.046 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[603] noise[-92] snr[12]
+12-12 07:47:37.046 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:38.061 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[288] noise[-93] snr[12]
+12-12 07:47:38.061 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:39.079 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[605] noise[-90] snr[13]
+12-12 07:47:39.079 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:40.089 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[744] noise[-88] snr[15]
+12-12 07:47:40.089 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:41.102 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[417] noise[-93] snr[7]
+12-12 07:47:41.102 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:47:42.108 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[913] noise[-92] snr[7]
+12-12 07:47:42.109 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:43.133 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[913] noise[-92] snr[12]
+12-12 07:47:43.133 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[20]
+12-12 07:47:43.994 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:44.148 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[593] noise[-93] snr[12]
+12-12 07:47:44.148 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:44.653 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:652ms
+12-12 07:47:44.713 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:44.784 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:71ms
+12-12 07:47:45.167 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[593] noise[-93] snr[12]
+12-12 07:47:45.167 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:45.402 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:47:45.543 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:47:46.177 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[857] noise[-91] snr[12]
+12-12 07:47:46.178 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:46.364 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:819ms
+12-12 07:47:47.191 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[857] noise[-91] snr[12]
+12-12 07:47:47.191 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:48.205 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[625] noise[-91] snr[13]
+12-12 07:47:48.205 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:47:49.224 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[698] noise[-89] snr[12]
+12-12 07:47:49.224 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:50.234 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[662] noise[-89] snr[13]
+12-12 07:47:50.234 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:51.246 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[672] noise[-90] snr[14]
+12-12 07:47:51.246 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:52.256 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[310] noise[-90] snr[14]
+12-12 07:47:52.256 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:53.285 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[326] noise[-93] snr[12]
+12-12 07:47:53.286 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:54.297 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[884] noise[-88] snr[15]
+12-12 07:47:54.297 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:55.310 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[884] noise[-88] snr[9]
+12-12 07:47:55.310 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:56.322 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[744] noise[-90] snr[9]
+12-12 07:47:56.322 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:47:57.333 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[646] noise[-88] snr[13]
+12-12 07:47:57.333 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:47:58.348 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[714] noise[-88] snr[13]
+12-12 07:47:58.348 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:48:04.566 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:04.662 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:04.768 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:107ms
+12-12 07:48:04.772 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:48:04.772 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:05.638 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:864ms
+12-12 07:48:09.670 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[413] noise[-90] snr[14]
+12-12 07:48:09.670 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:48:09.673 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:10.291 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:656ms
+12-12 07:48:10.824 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[413] noise[-90] snr[10]
+12-12 07:48:10.824 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:11.863 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[381] noise[-88] snr[10]
+12-12 07:48:11.864 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:12.905 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[369] noise[-91] snr[12]
+12-12 07:48:12.905 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:13.943 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[420] noise[-91] snr[10]
+12-12 07:48:13.944 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:14.985 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[507] noise[-88] snr[10]
+12-12 07:48:14.985 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:16.023 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[459] noise[-88] snr[12]
+12-12 07:48:16.023 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:16.710 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:16.873 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:161ms
+12-12 07:48:16.873 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:16.913 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:17.066 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[585] noise[-89] snr[12]
+12-12 07:48:17.066 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:17.567 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:653ms
+12-12 07:48:17.632 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:17.704 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:71ms
+12-12 07:48:18.104 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[585] noise[-89] snr[12]
+12-12 07:48:18.104 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:18.270 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:18.347 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:18.452 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:106ms
+12-12 07:48:18.457 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:48:18.457 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:19.144 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[585] noise[-89] snr[15]
+12-12 07:48:19.144 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:19.317 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:864ms
+12-12 07:48:20.188 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[565] noise[-90] snr[15]
+12-12 07:48:20.188 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:21.224 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[403] noise[-91] snr[15]
+12-12 07:48:21.224 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:22.264 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[568] noise[-89] snr[15]
+12-12 07:48:22.264 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:23.306 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[733] noise[-90] snr[15]
+12-12 07:48:23.306 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:24.343 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[585] noise[-86] snr[15]
+12-12 07:48:24.343 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:24.649 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:25.278 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:628ms
+12-12 07:48:25.349 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:25.385 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[585] noise[-86] snr[15]
+12-12 07:48:25.385 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:25.432 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:77ms
+12-12 07:48:25.952 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:26.094 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:26.425 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[585] noise[-86] snr[8]
+12-12 07:48:26.425 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:26.950 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:857ms
+12-12 07:48:27.464 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[537] noise[-89] snr[8]
+12-12 07:48:27.464 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:27.492 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:27.561 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:27.656 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:95ms
+12-12 07:48:27.659 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:48:27.659 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:28.508 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:850ms
+12-12 07:48:28.508 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:48:28.509 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:28.518 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[537] noise[-89] snr[13]
+12-12 07:48:28.518 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:29.366 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:857ms
+12-12 07:48:29.544 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[537] noise[-89] snr[13]
+12-12 07:48:29.544 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:30.590 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[745] noise[-90] snr[13]
+12-12 07:48:30.590 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:31.624 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[627] noise[-89] snr[13]
+12-12 07:48:31.625 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:32.664 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[715] noise[-87] snr[13]
+12-12 07:48:32.665 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:33.706 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[715] noise[-87] snr[13]
+12-12 07:48:33.706 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:33.874 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:34.519 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:646ms
+12-12 07:48:34.575 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:34.671 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:95ms
+12-12 07:48:34.744 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[689] noise[-88] snr[11]
+12-12 07:48:34.744 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:35.270 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:35.335 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:35.436 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:97ms
+12-12 07:48:35.437 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[1]
+12-12 07:48:35.437 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:35.784 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[476] noise[-89] snr[16]
+12-12 07:48:35.785 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:36.287 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:849ms
+12-12 07:48:36.824 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[476] noise[-89] snr[16]
+12-12 07:48:36.825 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:37.864 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[500] noise[-88] snr[12]
+12-12 07:48:37.864 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:38.906 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[614] noise[-89] snr[12]
+12-12 07:48:38.906 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:39.930 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[591] noise[-85] snr[12]
+12-12 07:48:39.930 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:48:40.942 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[659] noise[-86] snr[9]
+12-12 07:48:40.942 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:48:41.952 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[691] noise[-87] snr[14]
+12-12 07:48:41.952 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:48:42.977 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[500] noise[-86] snr[14]
+12-12 07:48:42.977 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[20]
+12-12 07:48:44.007 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[523] noise[-91] snr[14]
+12-12 07:48:44.007 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[20]
+12-12 07:48:45.038 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[725] noise[-90] snr[5]
+12-12 07:48:45.038 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:45.102 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:45.242 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:46.060 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[725] noise[-90] snr[5]
+12-12 07:48:46.060 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:46.106 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:863ms
+12-12 07:48:46.640 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:46.782 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:47.070 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[725] noise[-90] snr[5]
+12-12 07:48:47.070 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:47.650 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:867ms
+12-12 07:48:48.075 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-81] chload[717] noise[-87] snr[5]
+12-12 07:48:48.075 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:49.084 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[385] noise[-84] snr[5]
+12-12 07:48:49.084 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:50.096 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[385] noise[-84] snr[5]
+12-12 07:48:50.096 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:51.122 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-80] chload[707] noise[-91] snr[2]
+12-12 07:48:51.122 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:51.163 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:51.831 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:667ms
+12-12 07:48:51.857 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:51.955 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:96ms
+12-12 07:48:52.131 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[707] noise[-91] snr[11]
+12-12 07:48:52.131 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:52.474 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:48:52.622 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:53.148 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[537] noise[-87] snr[11]
+12-12 07:48:53.148 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:48:53.486 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:863ms
+12-12 07:48:54.159 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-75] chload[537] noise[-87] snr[11]
+12-12 07:48:54.159 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:55.169 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-74] chload[537] noise[-87] snr[11]
+12-12 07:48:55.170 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:56.182 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-75] chload[750] noise[-85] snr[11]
+12-12 07:48:56.182 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:48:57.192 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-76] chload[340] noise[-93] snr[11]
+12-12 07:48:57.192 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:57.211 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:57.881 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:667ms
+12-12 07:48:57.894 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:48:57.999 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:104ms
+12-12 07:48:58.199 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[340] noise[-93] snr[11]
+12-12 07:48:58.199 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:48:59.222 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[594] noise[-89] snr[11]
+12-12 07:48:59.222 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[20]
+12-12 07:49:00.227 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-75] chload[397] noise[-89] snr[11]
+12-12 07:49:00.227 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:49:01.235 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-75] chload[745] noise[-82] snr[11]
+12-12 07:49:01.235 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:49:02.270 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-77] chload[646] noise[-88] snr[4]
+12-12 07:49:02.270 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:49:02.319 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:49:02.978 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:658ms
+12-12 07:49:03.000 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:49:03.076 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:76ms
+12-12 07:49:03.229 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:49:03.288 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[646] noise[-88] snr[9]
+12-12 07:49:03.288 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:49:03.372 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
+12-12 07:49:04.224 <1> [MPXX][vap:2]hmac_scan_print_scan_record_info::scan comp duration time:848ms
+12-12 07:49:04.295 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-78] chload[646] noise[-88] snr[9]
+12-12 07:49:04.295 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[0]
+12-12 07:49:05.317 <1> [MPXX][vap:2]wal_cfg80211_get_station::rssi[-79] chload[682] noise[-89] snr[12]
+12-12 07:49:05.317 <1> [MPXX][vap:2]wal_cfg80211_get_station::cost_time[10]
+12-12 07:49:05.479 <1> [MPXX][vap:2]hmac_roam_main_change_state::[0]->[4]
+12-12 07:49:05.622 <1> [MPXX][vap:2]hmac_scan_print_scan_params::Now Scan
