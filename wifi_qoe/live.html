@@ -71,7 +71,7 @@ body:has(#zoom[open]){overflow:hidden}
 #manualCompare{font-size:13px;color:#344b64;margin-top:4px}
 #costs .twrap{max-height:288px}#costs th{position:sticky;top:0;background:#fff}
 #costs td:last-child,#costs th:last-child{text-align:right}
-#native{font-size:13px;margin-top:8px;color:#086d63}
+#native{font-size:13px;margin-top:8px;color:#086d63}#appNow{color:#7646b5}
 #agreement{color:var(--ink);font-size:13px;font-weight:600;margin:4px 0}
 #compare{color:#086d63;border-color:#98cfc6}
 .chart-note{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -169,25 +169,26 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <section class="box" id="chartBox">
 <div id="plot">
 <div class="bar"><h2>卡顿风险趋势</h2><small>最近 120 秒 · 点击模型名切换曲线</small>
-<label><input type="checkbox" id="fieldTrial" checked> 生产复测 v2</label>
-<label><input type="checkbox" id="assist" disabled> AP 断流辅助</label>
-<label><input type="checkbox" id="levelAssist" disabled> 应用等级 5 补报（实验）</label>
+<label title="默认部署配置。取消勾选后可单独试验两项补报。"><input type="checkbox" id="fieldTrial" checked> 生产复测 v2</label>
+<label title="关闭 v2 后，持续有发少收时给三模型补报"><input type="checkbox" id="assist" disabled> AP 断流辅助</label>
+<label title="关闭 v2 后，单次应用报慢即可补报，可能增加误报"><input type="checkbox" id="levelAssist" disabled> qoelevel 5 补报（实验）</label>
 <button id="expand" aria-haspopup="dialog" aria-controls="zoom"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg><span>放大图表</span></button></div>
 <div class="legend" id="legend">
 <button id="modern_tcn" style="--accent:#275ed8" aria-pressed="true"><i></i>ModernTCN <output>—</output></button>
 <button id="hist_gbdt" style="--accent:#00827b" aria-pressed="true"><i></i>HistGBDT <output>—</output></button>
 <button id="catboost" style="--accent:#ba4b8b" aria-pressed="true"><i></i>CatBoost <output>—</output></button>
 <span id="thresholdKey"><i class="reference"></i>ModernTCN 固定门限</span><span><i class="band" style="color:#db5268"></i>判差<i class="band" style="color:#9cdccc"></i>正常</span></div>
-<canvas id="chart" aria-label="最近两分钟三种模型的风险分和逐秒判定、播放器记录、手动标记与当前 QoE"></canvas>
-<div class="bar" id="native"><b id="nativeNow"></b><small id="duration">每秒滚动更新</small></div>
+<canvas id="chart" aria-label="最近两分钟的三模型风险、逐秒判定、播放器记录、手动标记、qoelevel 5 色带及 QOE_SLOW 和 APP_SLOW 曲线"></canvas>
+<div class="bar" id="native"><b id="nativeNow"></b><b id="appNow"></b><small id="duration">每秒滚动更新</small></div>
 </div>
-<details><summary>如何对照三种模型、手动标记和当前 QoE</summary>
+<details><summary>如何选择生产配置、理解补报开关和两条慢网曲线</summary>
+<p><b>生产复测 v2</b> 与部署包一致，建议只勾这一项，先小范围试用 HistGBDT。ModernTCN 使用固定门限 0.60。HistGBDT 和 CatBoost 已包含 AP 断流辅助和空闲抑制，另在 qoelevel 5、仍发包且下行低于 8 KiB/s 时补报。关闭 v2 后，三模型恢复基础门限，可分别试验下列两项补报。</p>
 <p><b>播放器记录</b>来自模拟日志配套的缓冲和冻结标注。<b>手动标记</b>按手机日志时间记录，首次标记后单独显示。卡顿时点击“标记卡顿”，恢复时再点一次。红色表示该秒与卡顿时段重叠，浅绿表示恢复。导出仅包含本次监听已结束的卡顿时段，切换设备或重启前请先导出。</p>
 <p><b>三种模型</b>使用同一时刻的 hilog 输入。三款模型各自使用固定门限。色带显示秒末判定，灰色表示缺测或采样中。点击模型名只影响上方曲线。树模型单独显示时，虚线标出该模型的当前阈值。</p>
 <p><b>AP 断流辅助</b>用于手机仍连接 Wi-Fi、外网可能中断的场景。最近 6 秒持续有发少收，且近期有高速下载或收发包明显不对称时，给三种模型的当前判断补报。切换后重算屏幕上的判定和统计，不改变原始风险分、轮询预判和第 3 秒预测。</p>
-<p><b>生产复测 v2</b>中，ModernTCN 只比较模型分数和固定门限。两棵树保留断流辅助和空闲抑制，应用等级为 5、仍发包且下行低于 8 KiB/s 时可补报。</p>
-<p><b>应用等级 5</b>色带按当秒最后一条有效主 Wi-Fi 上报显示，红色为 5，浅绿为 4，空白为无上报。勾选补报后，等级 5 可把原判正常的秒改为报差，可能增加误报。两项辅助同时触发时优先显示断流原因。</p>
-<p><b>当前 QoE</b>以 Wi-Fi 侧收到或处理慢网事件为准。绿色阶梯线为 1 表示触发，0 表示有应用上报但未见触发，空白表示缺少依据。Wi-Fi 侧综合同一应用连续上报、信号和流量等条件。两个辅助开关均不改变这条曲线。</p>
+<p><b>qoelevel 5</b>色带按当秒最后一条有效主 Wi-Fi 上报显示，红色为 5，浅绿为 4，空白为无上报。勾选补报后，qoelevel 5 可把原判正常的秒改为报差，可能增加误报。两项辅助同时触发时优先显示断流原因。</p>
+<p><b>QOE_SLOW</b> 记录 Wi-Fi 服务收到 WIFIPRO_QOE_SLOW 的时刻。<b>APP_SLOW</b> 记录有网状态机收到或处理 EVENT_QOE_APP_SLOW（消息 13）的时刻。两者属于同一条通知链，不能合计成两次卡顿。</p>
+<p>1 表示有该阶段的日志，0 表示当秒有 Wi-Fi 应用上报但两阶段均未见事件。只记录一个阶段时，另一条线留空。两个阶段和应用上报都缺失时，两条线均留空。部分系统版本不打印服务接收日志。</p>
 </details>
 <p id="agreement"></p>
 <p id="manualCompare" hidden></p>
@@ -206,7 +207,7 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <div class="lower">
 <section class="box">
 <div class="bar"><h2>最近判断</h2><small id="historyHint">按手机日志时间倒序</small></div>
-<div class="twrap"><table><thead><tr><th>时间</th><th id="manualCol" hidden>手动标记</th><th>ModernTCN</th><th>HistGBDT</th><th>CatBoost</th><th>当前 QoE</th><th>应用等级</th><th>当前门限</th><th>ModernTCN 第 3 秒</th><th>ModernTCN 耗时 ms</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
+<div class="twrap"><table><thead><tr><th>时间</th><th id="manualCol" hidden>手动标记</th><th>ModernTCN</th><th>HistGBDT</th><th>CatBoost</th><th>QOE_SLOW</th><th>APP_SLOW</th><th>qoelevel</th><th>当前门限</th><th>ModernTCN 第 3 秒</th><th>ModernTCN 耗时 ms</th><th>下行 KiB/s</th><th id="lastCol">链路事件</th></tr></thead><tbody id="history"></tbody></table></div>
 <div id="empty">连接后将显示最近 6 条判断。</div>
 </section>
 <section class="box">
@@ -228,8 +229,8 @@ details{margin-top:12px;font-size:13px;color:var(--muted)}details summary{cursor
 <div class="twrap"><table><thead><tr><th>手机观测时间</th><th>推理类型</th><th>耗时 ms</th></tr></thead><tbody id="costRows"></tbody></table></div>
 </details>
 <details><summary>连接帮助与判断口径</summary>
-<p>同秒对照只统计三种模型和当前 QoE 都有结果的秒。采样中、断开或缺测均排除。模拟时用共同秒内的播放器记录核对命中和误报。手动标记单独统计各方有判断的卡顿秒。</p>
-<p>若当前 QoE 轨道留空，请检查设备是否输出 Wi-Fi 慢网处理日志和 NetMgrEnhanced 的 networkQoeChanged 日志。</p>
+<p>同秒对照要求三种模型都有判断。两条慢网曲线各自跳过缺测秒，分母为该阶段的可对照秒数。模拟时用播放器记录核对命中和误报。手动标记单独统计各方有判断的卡顿秒。</p>
+<p>若曲线留空，请检查 networkQoeChanged 上报、WifiProService 接收日志和 WifiProStateMachine 的消息 13 或 app qoe slow 处理日志。</p>
 <p>ModernTCN 在冷启动或采样断档后，前两秒只显示分数。此后每秒独立判断，风险分达到固定门限即报警，低于门限即解除。第 3 秒预警独立计算。</p>
 <p>真机可在收到主接口轮询时预判。主卡片、曲线、报差统计和热点断网计时只使用秒末判断。主接口断开会立即提示。</p>
 <p>将手机通过 USB 数据线接到电脑，在系统允许的情况下开启 USB 调试，并在手机上确认连接授权。若只有一台已授权设备，启动程序会自动尝试监听。多台时先选设备。停止后可重新连接。</p>
@@ -247,9 +248,7 @@ const token="{{TOKEN}}";
 let prev="", busy=false, last=null, run=0, refresh, trial=null;
 const fmt=v=>v==null?"—":Number(v).toFixed(3);
 const hasReport=r=>r?.report?.[1]===4||r?.report?.[1]===5;
-const qoeFlag=r=>r?.qoe_slow??(r?.lag?.[1]&1?"1":hasReport(r)?"0":"NA");
-const system=r=>({"1":true,"0":false})[qoeFlag(r)];
-const reportText=r=>({"1":"已触发","0":"未见触发","NA":"未知"})[qoeFlag(r)];
+const stageValue=(r,name)=>r?.slow_events?.[name]!=null?1:r?.qoe_slow==="0"?0:null;
 const judged=r=>r.score!=null&&(r.state==="good"||r.state==="bad");
 const forecast=r=>r?.future==null||r.state==="warming"?"—":r.forecast?"有风险":"低风险";
 const when=s=>s.slice(11);
@@ -266,7 +265,9 @@ const trees=["hist_gbdt","catboost"].map(id=>{
 });
 const modern={name:"ModernTCN",button:$("modern_tcn"),data:r=>r,bad:r=>judged(r)?r.state==="bad":null};
 const models=[modern,...trees];
-const detectors=[...models,{name:"当前 QoE",bad:system}];
+const qoe={name:"QOE_SLOW",bad:r=>stageValue(r,"QOE_SLOW"),color:"#086d63"};
+const app={name:"APP_SLOW",bad:r=>stageValue(r,"APP_SLOW"),color:"#7646b5"};
+const detectors=[...models,qoe,app];
 const visible=m=>m.button.getAttribute("aria-pressed")==="true";
 for(const m of models){
  m.color=m.button.style.getPropertyValue("--accent");
@@ -334,14 +335,14 @@ function draw(rows,baseCut){
  const font=wide?16:w<440?12:13,labelFont='600 '+font+'px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
  const active=models.filter(visible),hasTCN=active.includes(modern);
  $("thresholdKey").hidden=!hasTCN;
- const bands=[...models,{name:"应用等级 5",bad:r=>hasReport(r)?r.report[1]===5:null}];
+ const bands=[...models,{name:"qoelevel 5",bad:r=>hasReport(r)?r.report[1]===5:null}];
  if(rows.some(r=>r.manual!=null))bands.unshift({name:"手动标记",bad:r=>r.manual});
  if(last.mode==="demo")bands.unshift({name:"播放器记录",color:"#344b70",bad:r=>r.truth==="卡顿"?true:r.truth==="未标卡顿"?false:null});
  canvas.width=w*d;canvas.height=h*d;
  const g=canvas.getContext("2d");g.scale(d,d);g.font=labelFont;
- const left=Math.ceil(g.measureText("ModernTCN").width)+18,width=w-left-14,top=16;
- const step=wide&&h>550?32:25,base=h-82-step*bands.length;
- const qoeY=h-46,y=v=>base-v*(base-top);
+ const left=Math.ceil(Math.max(...[...bands,qoe,app].map(m=>g.measureText(m.name).width)))+24,width=w-left-14,top=16;
+ const step=wide&&h>550?32:25,base=h-126-step*bands.length;
+ const y=v=>base-v*(base-top);
  const unix=row=>Date.parse(row.time.replace(" ","T")+"Z")/1000;
  const end=rows.length?unix(rows.at(-1)):0;
  const span=rows.length?Math.max(29,Math.min(119,end-unix(rows[0]))):119;
@@ -388,25 +389,30 @@ function draw(rows,baseCut){
    g.fillRect(x(t)-band/2,cy-strip/2,band+.5,strip);
   }
  });
- line(0,qoeY-21,w,qoeY-21,"#e3ebf3");
- g.fillStyle="#086d63";g.fillText("当前 QoE",0,qoeY);
  g.restore();
- g.fillStyle="#086d63";g.fillText("1",left-14,qoeY-7);g.fillText("0",left-14,qoeY+13);
- let previous=null;
- g.beginPath();
- for(const {r,t} of frames){
-  const high=system(r);
-  if(high==null)continue;
-  const level=qoeY+(high?-10:10);
-  if(previous===t-1)g.lineTo(x(t-.5),level);else g.moveTo(x(t-.5),level);
-  g.lineTo(x(t+.5),level);
-  previous=t;
+ function slowCurve(m,cy){
+  line(0,cy-21,w,cy-21,"#e3ebf3");
+  g.save();g.font=labelFont;g.textBaseline="middle";g.fillStyle=m.color;g.fillText(m.name,0,cy);
+  g.restore();
+  g.fillStyle=m.color;g.fillText("1",left-14,cy-7);g.fillText("0",left-14,cy+13);
+  let previous=null;
+  g.beginPath();
+  for(const {r,t} of frames){
+   const high=m.bad(r);
+   if(high==null)continue;
+   const level=cy+(high?-10:10);
+   if(previous===t-1)g.lineTo(x(t-.5),level);else g.moveTo(x(t-.5),level);
+   g.lineTo(x(t+.5),level);
+   previous=t;
+  }
+  g.lineWidth=wide?3:2;g.strokeStyle=m.color;g.stroke();g.lineWidth=1;
+  if(previous==null){
+   g.fillStyle="#61768b";g.fillText("暂无记录",left,cy+4);
+   line(left+font*5,cy,left+width,cy,"#cedbe7",[4,4]);
+  }
  }
- g.lineWidth=wide?3:2;g.strokeStyle="#086d63";g.stroke();g.lineWidth=1;
- if(previous==null){
-  g.fillStyle="#61768b";g.fillText("缺少判定依据",left,qoeY+4);
-  line(left+font*7,qoeY,left+width,qoeY,"#cedbe7",[4,4]);
- }
+ slowCurve(qoe,h-90);
+ slowCurve(app,h-46);
  function curve(value,color,dash=[]){
   let old=null;
   g.lineWidth=wide?3:2.3;
@@ -482,12 +488,12 @@ function withAssistance(row){
   const r={...row,trees:{}};
   for(const [key,v] of Object.entries(row.trees)){
    const [bad,threshold,reason]=row.field_trial[key];
-   r.trees[key]={...v,threshold,bad,aided:reason==="ap"?"断流补报":reason==="level"?"等级 5 + 少收":null};
+   r.trees[key]={...v,threshold,bad,aided:reason==="ap"?"断流补报":reason==="level"?"qoelevel 5 + 少收":null};
   }
   return r;
  }
  const why=$("assist").checked&&row.outage_hint?"断流补报":
-   $("levelAssist").checked&&row.report?.[1]===5?"等级 5 补报":"";
+   $("levelAssist").checked&&row.report?.[1]===5?"qoelevel 5 补报":"";
  if(!why||row.state==="down")return row;
  const r={...row,trees:{...row.trees}};
  if(r.state==="good"){r.state="bad";r.aided=why}
@@ -498,6 +504,7 @@ function withAssistance(row){
 }
 $("fieldTrial").onchange=$("assist").onchange=$("levelAssist").onchange=()=>{
  $("assist").disabled=$("levelAssist").disabled=$("fieldTrial").checked;
+ if($("fieldTrial").checked)$("assist").checked=$("levelAssist").checked=false;
  trial=null;if(last)render(last);
 };
 function render(s){
@@ -577,26 +584,23 @@ function render(s){
   records=records.filter(x=>time(records.at(-1))-time(x)<120000);
  }
  const reports=records.filter(hasReport),logged=reports.at(-1);
- const native=records.filter(x=>system(x)!=null),paired=native.filter(x=>models.every(m=>m.bad(x)!=null));
+ const paired=records.filter(x=>models.every(m=>m.bad(x)!=null));
  // A fresh report can arrive while the model still lacks a confirmed wlan0 poll.
  const current=active||(s.phase==="stale"&&s.age!=null&&s.age<=4)?records.at(-1):null;
- const report=hasReport(current)?current.report:null;
- const trigger=system(current);
- const ms=trigger?current.lag?.[0]:report?.[0];
- $("nativeNow").textContent="当前 QoE　QOE_SLOW="+qoeFlag(current)+" · "+reportText(current)+
-   (current?"　"+when(current.time)+(ms!=null?"."+millis(ms):""):"");
- $("nativeNow").className=trigger?"error":"quiet";
+ for(const [m,id] of [[qoe,"nativeNow"],[app,"appNow"]]){
+  const ms=current?.slow_events?.[m.name];
+  $(id).textContent=m.name+"="+(m.bad(current)??"NA")+(ms==null?"":"　"+when(current.time)+"."+millis(ms));
+  $(id).className=ms==null?"":"error";
+ }
  $("reportCount").textContent=logged?reports.length+" 秒 · 最近 "+when(logged.time):"暂无";
- const counts=(rows,what)=>what+"　"+detectors.map(m=>m.name+" "+rows.filter(m.bad).length+" 秒").join(" · ");
- $("agreement").textContent=paired.length?"共同计分 "+paired.length+" 秒　·　"+counts(paired,"报警")+
-   "　·　ModernTCN 与当前 QoE 分歧 "+paired.filter(x=>modern.bad(x)!==system(x)).length+" 秒":
-   native.length?"等待三个模型与当前 QoE 都有判断的秒":"等待慢网触发或 Wi-Fi 应用上报";
- const marked=records.filter(x=>x.manual);
- $("manualCompare").hidden=!marked.length;
- $("manualCompare").textContent="手动标记 "+marked.length+" 秒，命中 / 可判　"+detectors.map(m=>{
-  const known=marked.filter(x=>m.bad(x)!=null);
+ const counts=(rows,what)=>what+" / 可判　"+detectors.map(m=>{
+  const known=rows.filter(x=>m.bad(x)!=null);
   return m.name+" "+(known.length?known.filter(m.bad).length+"/"+known.length:"—");
  }).join(" · ");
+ $("agreement").textContent=paired.length?"三模型共同可判 "+paired.length+" 秒　·　"+counts(paired,"报警"):"等待三模型都可判的秒";
+ const marked=records.filter(x=>x.manual);
+ $("manualCompare").hidden=!marked.length;
+ $("manualCompare").textContent="手动标记 "+marked.length+" 秒　"+counts(marked,"命中");
  $("truthStats").hidden=!demo||!paired.length;
  let excluded=0;
  if(demo&&paired.length){
@@ -605,7 +609,11 @@ function render(s){
   $("hits").textContent=stalled.length?"播放器记录卡顿 "+stalled.length+" 秒　"+counts(stalled,"命中"):"播放器暂无卡顿记录";
   $("falseAlarms").textContent=normal.length?"未标卡顿 "+normal.length+" 秒　"+counts(normal,"误报"):"暂无可对照的未标卡顿秒";
  }
- $("summary").textContent=records.length?"ModernTCN 可判 "+records.filter(judged).length+" 秒　·　当前 QoE 可判 "+native.length+" 秒　·　主接口断开 "+records.filter(x=>x.state==="down").length+" 秒"+
+ const differences=[qoe,app].map(m=>{
+  const known=paired.filter(x=>m.bad(x)!=null);
+  return m.name+" "+(known.length?known.filter(x=>modern.bad(x)!==!!m.bad(x)).length+" 秒":"—");
+ });
+ $("summary").textContent=records.length?"ModernTCN 可判 "+records.filter(judged).length+" 秒　·　与 ModernTCN 分歧　"+differences.join(" · ")+"　·　主接口断开 "+records.filter(x=>x.state==="down").length+" 秒"+
    (excluded?"　·　同秒中未计对错 "+excluded+" 秒":""):"等待有效的主接口信号";
  $("duration").textContent=(demo?"模拟手机":"USB 真机")+" · "+(states[s.phase]||"已停止");
  draw(records,s.thresholds[0]);
@@ -618,7 +626,7 @@ function render(s){
    const label=v?.aided||(m===modern?quality[x.state]:v?.bad==null?"—":quality[v.bad?"bad":"good"]);
    return label+(v?.score==null?"":" "+fmt(v.score));
   });
-  const cells=[when(x.time),x.manual==null?"—":x.manual?"卡顿":"正常",...readings,reportText(x),
+  const cells=[when(x.time),x.manual==null?"—":x.manual?"卡顿":"正常",...readings,qoe.bad(x)??"NA",app.bad(x)??"NA",
    hasReport(x)?x.report[1]:"—",fmt(x.threshold),forecast(x),fmt(x.infer_ms),
    x.rx==null?"—":(x.rx/1024).toFixed(1),demo?x.truth:x.state==="down"?"断开":x.scan?"开始扫描":x.change?"连接变化":"—"];
   for(const [j,str] of cells.entries()){
@@ -628,7 +636,7 @@ function render(s){
     const bad=models[j-2].bad(x);
     td.className=bad==null?"quiet":bad?"error":"ok";
    }
-   if(j===5)td.className=system(x)?"error":"quiet";
+   if(j===5||j===6)td.className=+str===1?"error":"quiet";
    tr.append(td);
   }
   $("history").append(tr);

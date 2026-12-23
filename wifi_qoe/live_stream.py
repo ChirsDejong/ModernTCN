@@ -166,7 +166,7 @@ def compared_frames(rows, model, history, *, state=None, recent=None, start=None
         for row, bucket in observed_features(rows, state=state, on_disconnect=history.reset):
             if recent is not None:
                 recent.append(row)
-            evidence = {key: bucket[key] for key in ("qoe", "report", "lag") if key in bucket}
+            evidence = {key: bucket[key] for key in ("qoe", "report", "lag", "slow_events") if key in bucket}
             yield row
 
     for item in frames(closed(), model, start, end, history):

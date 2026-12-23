@@ -2,7 +2,7 @@
 
 用同一份 OpenHarmony hilog 比较 **ModernTCN、HistGBDT 和 CatBoost**。回放、实时看板和部署包默认使用 `field_trial_v2`，每秒只判断当前是否卡顿。ModernTCN 使用权重中保存的固定门限 0.60，前两秒只采样。两棵树保留断流和应用等级辅助。看板另有第 3 秒预警，供历史对照。
 
-[打开 24 个历史窗口的离线回放](wifi_qoe/results/replay.html) · [三模型回测结果](wifi_models/results/FIELD_TRIAL.md) · [端侧 ONNX 包](wifi_models/results/WiFi-field-v2.zip) · [Windows 启动说明](wifi_qoe/LAUNCH.md)
+[打开 24 个历史窗口的离线回放](wifi_qoe/results/replay.html) · [三模型回测结果](wifi_models/results/FIELD_TRIAL.md) · [端侧 ONNX 包](wifi_models/results/WiFi-field-v2.zip) · [macOS 和 Windows 一键启动、配置与批量验证](wifi_qoe/LAUNCH.md)
 
 ## 第一次运行
 
@@ -24,7 +24,7 @@ python -m pip install -r requirements.txt
 python -m wifi_qoe.annotate --input wifi_qoe/demo_logs/capture_08
 ```
 
-**批处理或暂时没有标注时**，直接生成三模型结果。有标注可在同一命令后加 `--labels 导出文件.csv`。每份采集使用不同的输出目录，重跑会更新该目录的三份结果。
+**直接生成三模型结果时**，每次传入一份采集。有标注可在同一命令后加 `--labels 导出文件.csv`。[批量回放](wifi_qoe/LAUNCH.md#批量验证支持到哪一步)可循环调用，每份采集使用不同的输出目录，重跑会更新该目录的三份结果。
 
 ```bash
 python -m wifi_qoe.intake wifi_qoe/demo_logs/capture_08 --out wifi_qoe/work/replay/capture_08

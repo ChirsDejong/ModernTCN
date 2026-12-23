@@ -27,6 +27,7 @@ INTERFACE = re.compile(rb"(?:ifName|ifaceName|iface)\s*[:=]\s*(wlan\d+)\b")
 PRO_REPORT = re.compile(rb"\bWifiProService:\s*(?:\[[^\]]*\]\s*)?WIFIPRO_QOE_SLOW received\s*$")
 PRO_STATE = re.compile(rb"\bWifiProStateMachine:\s*(?:\[[^\]]*\]\s*)?"
                        rb"(?:WifiHasNetState-msgCode=13 is received\.|wifi to wifi, app qoe slow)\s*$")
+SLOW_EVENTS = ("QOE_SLOW", "APP_SLOW")
 # communication_wifi MODE_STATE_OPEN=1, MODE_STATE_CLOSE=2. The scan snapshot also prints a legend.
 SCREEN_EVENT = re.compile(
     rb"(?:^|[\s/])(?:(?:StaInterface:\s*(?:\[[^]]*\]\s*)?Enter OnScreenStateChanged, screenState="
@@ -38,12 +39,13 @@ SCREEN_EVENT = re.compile(
 
 
 def lag_event(line):
-    """Only accept a confirmed service event or its state machine handler."""
+    """Name the observed stage without inferring the timestamp of the other stage."""
     # HandleQoeReport forwards WIFIPRO_QOE_SLOW as EVENT_QOE_APP_SLOW (13).
-    # Builds without the service log expose the message or its handler instead.
-    if b"WifiPro" in line and (PRO_REPORT.search(line) or PRO_STATE.search(line)):
-        return 1
-    return 0
+    if b"WifiProService:" in line and PRO_REPORT.search(line):
+        return "QOE_SLOW"
+    if b"WifiProStateMachine:" in line and PRO_STATE.search(line):
+        return "APP_SLOW"
+    return None
 
 
 def seconds(value):
@@ -163,7 +165,11 @@ def buckets(streams, source, on_signal=None, half=False):
                         on_signal(current, line, bucket)
             elif event := lag_event(line):
                 if line[15:18].isdigit():
-                    marker = (int(line[15:18]), event)
+                    ms = int(line[15:18])
+                    events = bucket.setdefault("slow_events", {})
+                    events[event] = min(events.get(event, ms), ms)
+                    # CLI and historical backtests count either stage only once.
+                    marker = (ms, 1)
                     bucket["lag"] = min(bucket.get("lag", marker), marker)
             elif b"networkQoeChanged:" in line:
                 level = wifi_qoe_level(line)

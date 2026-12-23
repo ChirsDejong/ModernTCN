@@ -29,6 +29,7 @@ class IntakeTest(unittest.TestCase):
         self.source = START + b"".join(poll(i, i*50) for i in range(6))
         self.source += line(5, "networkQoeChanged:level=5,channel=2")
         self.source += line(5, "WifiProService: WIFIPRO_QOE_SLOW received")
+        self.source += line(5, "WifiProStateMachine: wifi to wifi, app qoe slow").replace(b".250", b".351")
         self.log.write_bytes(self.source)
 
     def export(self, reviewed, ranges):
@@ -56,7 +57,9 @@ class IntakeTest(unittest.TestCase):
         page = (self.out / "replay.html").read_text(encoding="utf-8")
         panels, _ = json.JSONDecoder().raw_decode(page.split("const data=", 1)[1])
         self.assertEqual(panels[0]["truth"], [-1]*6)
+        self.assertEqual(panels[0]["slow_events"], {"5": {"QOE_SLOW": 250, "APP_SLOW": 351}})
         row = self.rows()[-1]
+        self.assertEqual((row["qoe_received_ms"], row["app_slow_ms"]), ("250", "351"))
         self.assertEqual((row["truth"], row["qoeLevel"], row["qoe_slow"]), ("", "5", "1"))
         for model in MODELS:
             self.assertIsNone(result["models"][model]["fp"])

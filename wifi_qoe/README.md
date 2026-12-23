@@ -36,7 +36,7 @@ python -m wifi_qoe.intake wifi_qoe/demo_logs/LOG_2026_1221_120336 --labels wifi_
 | `tp`、`fn`、`fp`、`tn` | 命中、漏报、误报、正确判正常的秒数。没有相应对照数据时为 `null` |
 | `recall`、`false_positive_rate` | 命中秒 / 可判卡顿秒，误报秒 / 可判正常秒。分母为零时为 `null` |
 
-`seconds.csv` 中 `truth` 空白表示未标注或已排除，`state` 区分 `scored`、`down` 和 `unknown`。每种模型的 `stalled` 是当前秒最终判定。`reason` 为 `model` 时按模型分数判断，`ap` 为树模型断流补报，`level` 为等级 5 结合有发少收补报，`idle` 为窗口内没有有效收发。`qoeLevel` 和 `qoe_slow` 分别表示应用等级与系统确认的慢网事件，详见[判定说明](LIVE.md)。
+`seconds.csv` 中 `truth` 空白表示未标注或已排除，`state` 区分 `scored`、`down` 和 `unknown`。每种模型的 `stalled` 是当前秒最终判定。`reason` 为 `model` 时按模型分数判断，`ap` 为树模型断流补报，`level` 为等级 5 结合有发少收补报，`idle` 为窗口内没有有效收发。`qoeLevel` 是应用上报等级，`qoe_slow` 沿用服务接收或状态机处理任一命中就计 1 的合并口径。末尾两列 `qoe_received_ms`、`app_slow_ms` 对应看板的 `QOE_SLOW`、`APP_SLOW`，记录各阶段在本秒内首次出现的毫秒值，空白表示未见该阶段日志。详见[判定说明](LIVE.md)。
 
 ModernTCN 从连续取得的第 3 个样本起按固定门限 0.60 逐秒判定。冷启动或断档后头两秒的 `modern_tcn_reason` 为 `warming`，保留风险分，`modern_tcn_stalled` 留空，统计时跳过。树模型可在同一秒出结果，三者的可判秒数可能不同。回放下方对比表只统计三者都可判的秒。
 

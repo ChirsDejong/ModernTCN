@@ -66,7 +66,7 @@ def features_by_time(raw, fields, native=None):
     for (t, x, down), bucket in observed_features(raw):
         result[t] = (None if x is None else x[:len(fields)], down)
         if native is not None and ("qoe" in bucket or "report" in bucket or "lag" in bucket):
-            native[t] = (bucket.get("qoe"), bucket.get("report"), bucket.get("lag"))
+            native[t] = (bucket.get("qoe"), bucket.get("report"), bucket.get("lag"), bucket.get("slow_events"))
     return result
 
 

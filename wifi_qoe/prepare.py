@@ -9,7 +9,7 @@ import numpy as np
 from . import log_paths
 from .fast import ImmediateRx
 from .rules import packet_rules
-from .stream import FUSED, observed_features, recordings, wall
+from .stream import FUSED, SLOW_EVENTS, observed_features, recordings, wall
 
 
 WORK = Path(__file__).parent / "work"
@@ -48,6 +48,7 @@ def extract(root):
         rows = recordings(device, kernel if any(kernel.glob("hilog_kmsg.*")) else None,
                           on_signal=ImmediateRx(receive))
         times, values, down, qoe, reports, polls, lag = [], [], [], [], [], [], []
+        slow_events = []
         observations, primary = tee(observed_features(rows))
         decisions = packet_rules((row[0], bucket) for row, bucket in primary)
         rules, rule_hits, resets = [], [], []
@@ -61,6 +62,8 @@ def extract(root):
             qoe.append((ms, slow, -1 if score is None else score))
             reports.append(bucket.get("report", (-1, -1)))
             lag.append(bucket.get("lag", (-1, 0)))
+            events = bucket.get("slow_events", {})
+            slow_events.append([events.get(key, -1) for key in SLOW_EVENTS])
             down.append(disconnected)
             times.append(t)
             values.append([np.nan] * len(FUSED) if x is None else x)
@@ -71,6 +74,7 @@ def extract(root):
         quick = np.array([updates.get(t, (-1, -1)) for t in times], dtype=np.int16)
         np.savez_compressed(dest, t=times, x=x, down=down, fields=FUSED, quick=quick, resets=resets,
                             qoe=np.asarray(qoe, dtype=np.int16), report=np.asarray(reports, dtype=np.int16),
+                            slow_events=np.asarray(slow_events, dtype=np.int16),
                             lag=np.asarray(lag, dtype=np.int16), polls=polls, rules=np.asarray(rules, dtype=np.int8),
                             rule_hits=np.asarray(rule_hits, dtype=bool))
         print(dest.stem, wall(times[0]), wall(times[-1]), "observed", len(times),

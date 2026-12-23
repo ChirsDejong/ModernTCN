@@ -40,7 +40,7 @@ select,button,input{font:inherit;cursor:pointer;color:inherit}button,select{back
 #chartScope{font-size:13px;color:var(--soft)}
 .chart details{margin:0 0 6px}
 #infer{font-variant-numeric:tabular-nums;font-size:18px}#latency{color:var(--soft);font-size:12px}
-#nativeNow{color:#086d63;font-weight:600;display:flex;flex-wrap:wrap;column-gap:16px}#nativeLink{color:#086d63;border-color:#98cfc6;font-size:13px}
+#nativeNow{color:#086d63;font-weight:600;display:flex;flex-wrap:wrap;column-gap:16px}#appNow{color:#7646b5}#nativeLink{color:#086d63;border-color:#98cfc6;font-size:13px}
 #paired{margin-top:13px;padding:14px 20px;font-size:13px}
 #paired table{margin:5px 0;font-variant-numeric:tabular-nums}#paired td:not(:first-child),#paired th:not(:first-child){text-align:right}
 #paired td:first-child{font-weight:600;color:var(--color)}
@@ -80,8 +80,8 @@ details{margin-top:16px;color:var(--soft);font-size:13px}summary{cursor:pointer;
 <div class="flex toolbar">
 <label for="case">场景</label><select id="case" aria-label="回放案例"></select>
 <select id="source" aria-label="回放来源"><option value="strategy">历史对照 · 动态门限与延续</option><option value="cv">回测结果</option><option value="live">当前权重 · 固定阈值</option><option value="field_trial">生产复测 v2</option></select>
-<label><input id="assist" type="checkbox"> AP 断流辅助</label>
-<label><input id="levelAssist" type="checkbox"> 应用等级 5 补报（实验）</label>
+<label title="切换到基础固定阈值等来源后，可试验持续有发少收时补报"><input id="assist" type="checkbox"> AP 断流辅助</label>
+<label title="切换到基础固定阈值等来源后，可试验单次应用报慢直接补报"><input id="levelAssist" type="checkbox"> qoelevel 5 补报（实验）</label>
 </div>
 <div class="summary box">
 <div><span>日志时间</span><strong id="clock"></strong><small id="date"></small></div>
@@ -100,34 +100,34 @@ details{margin-top:16px;color:var(--soft);font-size:13px}summary{cursor:pointer;
 </div></div>
 <div id="models" aria-label="选择主模型，切换阈值线、逐秒判断与事件列表"></div>
 <div class="stathead">
-<div class="legend"><span style="--color:#c67819" id="cutLegend"></span><span style="--color:#344b70" id="legend">播放器记录</span><span style="--color:#088677">命中</span><span style="--color:#e28c31">误报</span><span style="--color:#db5268">漏报</span><span style="--color:#c3cbd6">不计分</span><span style="--color:#086d63" id="qoeLegend">当前 QoE</span></div>
+<div class="legend"><span style="--color:#c67819" id="cutLegend"></span><span style="--color:#344b70" id="legend">播放器记录</span><span style="--color:#088677">命中</span><span style="--color:#e28c31">误报</span><span style="--color:#db5268">漏报</span><span style="--color:#c3cbd6">不计分</span><span style="--color:#086d63">QOE_SLOW</span><span style="--color:#7646b5">APP_SLOW</span></div>
 <small id="modelHint"></small>
 </div>
-<div class="graph"><canvas id="plot" aria-label="模型风险、逐秒对照和当前 QoE 时间线，可点击定位"></canvas><div id="hover"></div></div>
-<div class="stathead"><span id="nativeNow"><span id="appNow"></span></span><span id="ruleNow"></span><small id="coverage"></small><button id="nativeLink" hidden>查看淘宝直播的当前 QoE</button></div>
+<div class="graph"><canvas id="plot" aria-label="模型风险、逐秒对照、qoelevel 5 色带及 QOE_SLOW 和 APP_SLOW 曲线，可点击定位"></canvas><div id="hover"></div></div>
+<div class="stathead"><span id="nativeNow"><span id="qoeNow"></span><span id="appNow"></span></span><span id="ruleNow"></span><small id="coverage"></small><button id="nativeLink" hidden>查看淘宝直播的 APP_SLOW</button></div>
 <input id="scrub" type="range" min="0" value="0" aria-label="按日志秒定位">
 <div class="buttons"><button class="primary" id="play">▶　播放</button><button id="prev" title="左方向键">−1 秒</button><button id="next" title="右方向键">+1 秒</button>
 <select id="rate" aria-label="播放速度"><option value="1">1× 原速</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option><option value="30">30×</option></select>
 <small id="elapsed"></small><button id="different" class="right">下一处分歧</button><button id="jump">下一段卡顿</button><button id="miss">下一处漏报</button><button id="false">下一处误报</button><button id="slow" hidden>下一处低速</button><button id="zoom">放大至 60 秒</button></div>
 <div class="stathead"><p class="note" id="hint"></p><small style="color:#126c99">━　主接口快提示 · 不改变模型分数</small></div>
-<details><summary>纯规则的具体门限与应用等级 5</summary>
+<details><summary>纯规则的具体门限与 qoelevel 5</summary>
 <p>纯规则只看主接口收发计数，以下三项任一满足就报差。同一秒可命中多项，悬停曲线能看到具体原因。取相邻两秒末次轮询，间隔须在 0.75–1.5 秒内，链路一致且计数不回退。缺测、断开或差分无效时留空并清除连续记录。</p>
 <p><b>有发无收</b>　两次轮询之间发送至少 2 包，收到 0 包。</p>
 <p><b>持续少收</b>　连续 4 秒下行均低于 2,048 B/s，至少 2 秒仍有发包，且这 4 秒都未出现连接状态机记录。</p>
 <p><b>持续低速</b>　连续 3 秒每秒接收 20–150 包、31,250–156,250 字节，平均每包至少 700 字节。三秒速率最高值不超过最低值的 1.6 倍，在当前秒之前第 3 至第 15 秒内曾达到三秒中位速率的 2 倍。</p>
-<p><b>应用等级 5</b>　取当前秒最后一条有效的主 Wi-Fi 应用上报。5 表示应用报慢，4 表示正常，无上报时留空。勾选补报后，当秒为 5 且模型原判正常才补报，缺报和等级 4 均不撤销原报警。此实验可能增加误报，不改变纯规则和系统确认事件。</p>
+<p><b>qoelevel 5</b>　取当前秒最后一条有效的主 Wi-Fi 应用上报。5 表示应用报慢，4 表示正常，无上报时留空。勾选补报后，当秒为 5 且模型原判正常才补报，缺报和等级 4 均不撤销原报警。此实验可能增加误报，不改变纯规则和系统确认事件。</p>
 </details>
-<details><summary>模型阈值与系统慢网判定说明</summary>
+<details><summary>生产配置、补报开关和两条慢网曲线</summary>
 <p>点选模型后，顶部判断、橙色阈值线、逐段对照和跳转按钮跟随该模型。风险曲线可在当前秒和第 3 秒之间切换，横轴均为观测秒，下方判定色带始终对照当前秒。生产复测 v2 用当前秒得分判断，预警只供对照。</p>
 <p>ModernTCN 默认只比较当前分数和固定门限。冷启动前两秒只显示分数。选择“历史对照 · 动态门限与延续”时，ModernTCN 综合动态阈值和低收包延续规则。HistGBDT 和 CatBoost 始终使用各自固定阈值。纯规则独立检查主接口，至少发 2 包且收 0 包、持续有发少收、持续低速提示中任一项即可触发。</p>
 <p><b>AP 断流辅助</b>在最近 6 秒持续有发少收，并有近期高速下载或明显收发不对称时补报。仅调整已有当前判断的秒，模型原始风险分、阈值和第 3 秒预警保持不变。仅限 hilog 整秒结果，12 月 17 日的存档缺少完整输入。</p>
-<p><b>当前 QoE</b>以系统接收或处理慢网事件为准。手机会检查亮屏状态、同一应用的连续上报、Wi-Fi 主流量、信号和速率等条件。应用等级 5 单列显示，两个辅助开关均不改变系统曲线。</p>
-<p>绿色阶梯线的 1 表示已触发慢网事件，0 表示有应用上报但未见触发，不能据此保证网络正常。两者均无时留空，不计分。色带对照各模型和当前 QoE 与播放器记录或相应场景标注的差异。</p>
+<p><b>QOE_SLOW</b> 记录 Wi-Fi 服务收到 WIFIPRO_QOE_SLOW 的时刻。<b>APP_SLOW</b> 记录有网状态机收到或处理 EVENT_QOE_APP_SLOW（消息 13）的时刻。两者属于同一条通知链，不能合计成两次卡顿。</p>
+<p>1 表示有该阶段的日志，0 表示当秒有 Wi-Fi 应用上报但两阶段均未见事件。只记录一个阶段时，另一条线留空。两个阶段和应用上报都缺失时，两条线均留空。部分系统版本不打印服务接收日志。</p>
 </details>
 </section>
 <section class="box" id="paired" hidden>
 <div class="stathead"><div class="flex"><h2 id="pairedTitle">同一批样本对照</h2>
-<select id="metric" aria-label="对比目标"><option value="now">当前秒</option><option value="early">预警 · 当前正常的第 3 秒</option><option value="native">选中模型与当前 QoE</option><option value="evidence">纯规则与应用等级 5</option></select>
+<select id="metric" aria-label="对比目标"><option value="now">当前秒</option><option value="early">预警 · 当前正常的第 3 秒</option><option value="native">选中模型与 QOE_SLOW</option><option value="app">选中模型与 APP_SLOW</option><option value="evidence">纯规则与 qoelevel 5</option></select>
 <select id="scopeSelect" aria-label="对比范围"><option value="one">当前场景</option><option value="group">同组汇总</option></select></div>
 <small id="pairedCount"></small></div>
 <div style="overflow:auto"><table><thead><tr><th>判断来源</th><th>命中段 / 总段</th><th>命中秒</th><th>漏报秒</th><th>误报秒</th><th>召回率</th><th>精确率</th><th>误报率</th><th>F1</th></tr></thead><tbody id="pairedRows"></tbody></table></div>
@@ -158,6 +158,8 @@ const data=/*DATA*/;
 const $=id=>document.getElementById(id);
 const sources={capture:"导入日志",holdout:"留后验证",field:"实盘断网",cv:"留组回测",proxy:"游戏时延对照",probe:"候选现象核查"};
 const colors={tp:"#088677",fn:"#db5268",fp:"#e28c31",tn:"#eaf0f6",skip:"#c3cbd6",unknown:"#8c9db0"};
+const qoe={key:"qoe_received",title:"QOE_SLOW",color:"#086d63"};
+const app={key:"app_slow",title:"APP_SLOW",color:"#7646b5"};
 const kinds={manual:"标注卡顿",outage:"人工断网",buffer:"播放缓冲",freeze:"画面冻结",audio_pause:"候选暂停",roam_timeout:"漫游超时",roam_slow:"漫游慢",dns_wait:"解析迟答",dns_timeout:"解析超时"};
 let c, n, i=0, lo=0, hi, rows, threshold, classes, events, probe, game, saved, strategy, differences, playing=false, zoom=false, origin, offset;
 const pct=(a,b)=>b?(100*a/b).toFixed(1)+"%":"—";
@@ -168,9 +170,14 @@ data.forEach((item,j)=>{
  // Older bundles carry a receipt bit and a separate raw application report.
  item.fast??=[];
  item.slow??=item.report.map((q,k)=>(item.lag?.[k]?.[1]&1)?1:q?0:null);
+ // A legacy aggregate hit cannot identify which stage was logged.
+ for(const t of [qoe,app]){
+  item[t.key]=item.slow.map((v,k)=>item.slow_events?.[k]?.[t.title]!=null?1:v===0?0:null);
+ }
  item.level=item.report.map(q=>q?.[1]===5?1:q?.[1]===4?0:null);
  if(!groupMap[item.split]){const g=document.createElement("optgroup");g.label=sources[item.split];$("case").append(g);groupMap[item.split]=g}
- groupMap[item.split].append(new Option(item.title+(item.slow.some(v=>v!=null)?" · 当前 QoE":""),j));
+ const signals=[qoe,app].filter(t=>item[t.key].includes(1)).map(t=>t.title);
+ groupMap[item.split].append(new Option([item.title,...signals].join(" · "),j));
 });
 function modelTracks(item){
  const source=$("source").value;
@@ -198,7 +205,7 @@ function modelTracks(item){
     if(!trial)return null;
     const [bad,cut,why]=trial,copy=r.slice();
     copy[1]=bad==null?null:+bad;copy[5]=cut;
-    copy[8]=({warming:"采样中",ap:"断流补报",level:"等级 5 + 少收",idle:"窗口无有效收发"})[why]||"生产复测 v2";
+    copy[8]=({warming:"采样中",ap:"断流补报",level:"qoelevel 5 + 少收",idle:"窗口无有效收发"})[why]||"生产复测 v2";
     return copy;
    });
   }
@@ -209,7 +216,7 @@ function modelTracks(item){
   for(const track of result){
    track.rows=track.rows.map((r,k)=>{
     if(r?.[1]!==0||item.states[k]===2)return r;
-    const why=ap&&item.outage_seconds?.includes(k)?"断流补报":level&&item.level[k]?"等级 5 补报":"";
+    const why=ap&&item.outage_seconds?.includes(k)?"断流补报":level&&item.level[k]?"qoelevel 5 补报":"";
     if(!why)return r;
     const aided=r.slice();aided[1]=1;aided[8]=why;return aided;
    });
@@ -222,8 +229,10 @@ function outcome(k,bad){
  if(c.truth[k]<0||probe)return "skip";
  return c.truth[k]?(bad?"tp":"fn"):(bad?"fp":"tn");
 }
-const reportText=k=>"当前 QoE　"+(c.slow[k]===1?"1 · 已触发慢网":c.slow[k]===0?"0 · 未见触发":"— · 无记录")+
-  (c.slow[k]===1&&c.lag?.[k]? " · "+stamp(k)+"."+String(c.lag[k][0]).padStart(3,"0"):"");
+function stageText(t,k){
+ const ms=c.slow_events?.[k]?.[t.title];
+ return t.title+"="+(c[t.key][k]??"NA")+(ms==null?"":" · "+stamp(k)+"."+String(ms).padStart(3,"0"));
+}
 function ruleText(k){
  if(c.rules[k]==null)return "无有效差分";
  if(!c.rules[k])return "未报差";
@@ -231,7 +240,7 @@ function ruleText(k){
 }
 const timing=k=>rows[k]?.[4]??active.fixed?.[k]?.[4];
 const duration=k=>timing(k)==null?"—":timing(k).toFixed(3)+" ms";
-const example=data.findIndex(item=>item.name==="taobao_w1"&&item.slow.some(v=>v!=null));
+const example=data.findIndex(item=>item.name==="taobao_w1"&&item.app_slow.includes(1));
 function mergedEvents(list){
  const merged=[];
  for(const [a,b,kind] of list){
@@ -241,25 +250,26 @@ function mergedEvents(list){
  return merged;
 }
 function compareNative(){
- const available=c.slow.filter(v=>v!=null).length;
- const paired=c.slow.flatMap((v,k)=>v!=null&&rows[k]?.[1]!=null&&(probe||game||c.truth[k]>=0)?[k]:[]);
- differences=paired.filter(k=>!!c.slow[k]!==!!rows[k][1]);
+ const metric=$("metric").value,early=metric==="early",evidence=metric==="evidence";
+ const native=metric==="native"||metric==="app",ref=metric==="native"?qoe:app;
+ const values=c[ref.key],available=values.filter(v=>v!=null).length;
+ const paired=values.flatMap((v,k)=>v!=null&&rows[k]?.[1]!=null&&(probe||game||c.truth[k]>=0)?[k]:[]);
+ differences=paired.filter(k=>!!values[k]!==!!rows[k][1]);
  $("different").disabled=!differences.length;
- $("different").title=active.title+" 与当前 QoE 的下一处分歧";
- $("nativeLink").hidden=!!available||example<0;
- $("coverage").textContent=!available?"该场景缺少当前 QoE 记录":
-   "有记录 "+available+" / "+n+" 秒　·　触发 "+c.slow.filter(v=>v===1).length+" 秒　·　"+(game||probe?"共同出分 ":"共同计分 ")+paired.length+" 秒　·　与 "+active.name+" 分歧 "+differences.length+" 秒";
+ $("different").title=active.title+" 与 "+ref.title+" 的下一处分歧";
+ $("nativeLink").hidden=!!available||example<0||c===data[example];
+ $("coverage").textContent=!available?"该场景缺少 "+ref.title+" 记录":
+   ref.title+" 可对照 "+available+" / "+n+" 秒　·　事件 "+values.filter(v=>v===1).length+" 秒　·　"+(game||probe?"共同出分 ":"共同计分 ")+paired.length+" 秒　·　与 "+active.name+" 分歧 "+differences.length+" 秒";
  $("paired").hidden=probe||game;
  if($("paired").hidden)return;
- const native=$("metric").value==="native", early=$("metric").value==="early", evidence=$("metric").value==="evidence";
  const scope=$("scopeSelect");
  const group=c.split==="field"||c.split==="capture"?[c]:data.filter(v=>v.split===c.split);
  scope.hidden=group.length<2;
  scope.options[1].textContent=(c.split==="cv"?"开发集":"留后验证")+" · "+group.length+" 场";
  const cases=!scope.hidden&&scope.value==="group"?group:[c];
  let labelled=0,common=0,positive=0,total=0,covered=0,both=0;
- const series=evidence?[{key:"rules",title:"纯规则",color:"#275ed8"},{key:"level",title:"应用等级 5",color:"#99468d"}]:
-   native?[active,{key:"native",title:"当前 QoE",color:"#086d63"}]:tracks;
+ const series=evidence?[{key:"rules",title:"纯规则",color:"#275ed8"},{key:"level",title:"qoelevel 5",color:"#99468d"}]:
+   native?[active,ref]:tracks;
  const counters=series.map(()=>({tp:0,fp:0,hits:0}));
  for(const item of cases){
   const availableTracks=modelTracks(item);
@@ -270,8 +280,7 @@ function compareNative(){
    if(y<0||(early&&item.truth[k]!==0))return null;
    labelled++;
    const decisions=series.map((t,j)=>{
-    if(evidence)return item[t.key][k];
-    if(t.key==="native")return item.slow[k];
+    if(evidence||t===ref)return item[t.key][k];
     const r=predictions[j]?.[k];
     if(r?.[early?2:0]==null)return null;
     return r[early?3:1];
@@ -290,18 +299,21 @@ function compareNative(){
    counters.forEach((v,j)=>{if(hits[j])v.hits++});
   }
  }
- $("pairedTitle").textContent=evidence?"纯规则与应用等级 5":native?active.title+" 对比当前 QoE":early?"第 3 秒预警对照":"当前秒判断对照";
+ $("pairedTitle").textContent=evidence?"纯规则与 qoelevel 5":native?active.title+" 对比 "+ref.title:early?"第 3 秒预警对照":"当前秒判断对照";
  $("pairedCount").textContent="共同计分 "+common+" / "+labelled+" 秒　·　覆盖 "+covered+" / "+total+" 段";
  $("paired").style.setProperty("--columns",series.length+1);
  $("pairedRows").innerHTML=counters.map(({tp,fp,hits},j)=>{
    const cells=[series[j].title,...(common?[hits+" / "+total,positive?tp:"—",positive?positive-tp:"—",common>positive?fp:"—",pct(tp,positive),common>positive?pct(tp,tp+fp):"—",pct(fp,common-positive),common>positive&&positive?pct(2*tp,positive+tp+fp):"—"]:Array(8).fill("—"))];
    return '<tr style="--color:'+series[j].color+'"><td>'+cells.join("</td><td>")+"</td></tr>";
  }).join("");
- $("pairedEvents").textContent=native&&covered?"双方命中 "+both+" 段　·　仅模型命中 "+(counters[0].hits-both)+" 段　·　仅系统命中 "+(counters[1].hits-both)+" 段　·　双方漏掉 "+(covered-counters[0].hits-counters[1].hits+both)+" 段":"";
+ $("pairedEvents").textContent=native&&covered?"双方命中 "+both+" 段　·　仅模型命中 "+(counters[0].hits-both)+" 段　·　仅 "+ref.title+" 命中 "+(counters[1].hits-both)+" 段　·　双方漏掉 "+(covered-counters[0].hits-counters[1].hits+both)+" 段":"";
  $("pairedNote").textContent=(!common?"没有可比秒。":(c.split==="field"?"断网 ":"卡顿 ")+positive+" 秒，正常对照 "+(common-positive)+" 秒。")+
-   (evidence?"只计规则和应用上报均有效的秒，辅助开关不影响此表。":early?"当前正常时，按第 3 秒标注计分。":native?"仅统计有慢网事件或原始上报的秒。":"各模型均有分数时计分。")+
+   (evidence?"只计规则和应用上报均有效的秒，辅助开关不影响此表。":early?"当前正常时，按第 3 秒标注计分。":native?"仅统计模型和 "+ref.title+" 均有判断的秒。":"各模型均有分数时计分。")+
    (!evidence&&c.split==="cv"&&(strategy||saved)?"当前权重训练用过这些场景，仅供回看。":"缺测与排除时段不计对错。")+
    (cases.length>1?"时间线只显示所选场景。":"");
+ if(native&&ref===qoe&&!cases.some(item=>item.qoe_received.includes(1))){
+  $("pairedNote").textContent="未见独立的服务接收日志，部分版本不打印该日志，无法据此判断实际检出率。"+$("pairedNote").textContent;
+ }
  if(evidence){
   const all=cases.flatMap(item=>item.truth.flatMap((v,k)=>v===1?[{rules:item.rules[k],level:item.level[k]}]:[]));
   $("pairedNote").textContent+=" 全部 "+all.length+" 个标注阳性秒中，"+series.map(t=>
@@ -358,6 +370,7 @@ function refresh(){
  n=c.truth.length;
  $("assist").disabled=deployed||!c.outage_seconds;
  $("levelAssist").disabled=deployed;
+ if(deployed)$("assist").checked=$("levelAssist").checked=false;
  tracks=modelTracks(c);
  active=tracks.find(t=>t.key===focusKey)??tracks[0];
  rows=active.rows;threshold=active.config;classes=rows.map((r,k)=>outcome(k,r?.[1]));
@@ -383,9 +396,9 @@ function refresh(){
  }
  if(field)$("hint").textContent="人工断网 "+stamp(c.events[0][0])+" 至 "+stamp(c.events[0][1])+
    (c.name==="outage"?"，恢复后 10 秒仅观察。该存档缺少原始指标，只能展示历史 ModernTCN 记录。":"，恢复后报差计入误报。本例参与了断流规则设计。");
- if(deployed)$("hint").textContent+=" 生产复测 v2 的 ModernTCN 使用权重中的固定门限，不延续报警。两棵树保留断流辅助和等级 5 结合有发少收的补报。";
+ if(deployed)$("hint").textContent+=" 生产复测 v2 与部署包一致。ModernTCN 使用固定门限 0.60，两棵树已包含 AP 断流辅助和 qoelevel 5 结合有发少收的补报。切换至“当前权重 · 固定阈值”可单独试验两项补报。";
  if($("assist").checked&&!$("assist").disabled)$("hint").textContent+=" AP 断流辅助已开启，色带包含补报，曲线保留原分数。";
- if($("levelAssist").checked&&!$("levelAssist").disabled)$("hint").textContent+=" 等级 5 补报已开启，单次应用报慢可能增加误报。";
+ if($("levelAssist").checked&&!$("levelAssist").disabled)$("hint").textContent+=" qoelevel 5 补报已开启，单次应用报慢可能增加误报。";
  if(tracks.length<3)$("hint").textContent+=" 缺少记录的模型不展示。";
  if(probe)$("legend").textContent="候选现象 · 蓝色表示报差";
  $("fields").textContent="三模型共用 15 秒主 Wi-Fi 观测，信号和负载仅供核对。";
@@ -423,8 +436,9 @@ function render(){
  $("evidence").textContent=j>=0?(kinds[events[j][2]]||(game?"时延超标":"事件"))+" · 第 "+(j+1)+" 段":probe?"其余秒未知":y<0?"不计入指标":game?"时延低于 100 ms":"业务窗口内近似正常";
  set("pred",!r?"未知":r[1]==null?"采样中":r[1]?"差":"好",r?.[1]==null?"dim":r[1]?"bad":"good");
  $("infer").textContent=duration(i);
- $("ruleNow").textContent="纯规则　"+ruleText(i)+"　·　应用等级 "+(c.report[i]?.[1]??"—");
- $("appNow").textContent=reportText(i);
+ $("ruleNow").textContent="纯规则　"+ruleText(i)+"　·　qoelevel "+(c.report[i]?.[1]??"—");
+ $("qoeNow").textContent=stageText(qoe,i);
+ $("appNow").textContent=stageText(app,i);
  for(const t of tracks)t.labels.forEach((label,h)=>{
   const flag=t.rows[i]?.[2*h+1];
   label.innerHTML=(h?"第 3 秒":"当前秒")+"　<strong class='"+(flag==null?"dim":flag?"bad":"good")+"'>"+scoreText(t,i,h)+"</strong>";
@@ -445,7 +459,7 @@ function render(){
  $("signals").innerHTML=stat("下行流量",rate)+stat("接收包 / 秒",value(1))+stat("发送包 / 秒",value(2))+
  stat("网络往返原值",value(3))+stat("应用往返原值",value(4))+stat("信号强度",value(5," dBm"))+
  stat("信道负载",x?(x[6]/10).toFixed(1)+"%":"—")+stat("扫描 / 状态变化",x?(x[7]?"有":"无")+" / "+(x[8]?"有":"无"):"—")+stat("内核匹配",x?(x[10]?"已匹配":"未匹配"):"—");
- $("signals").innerHTML+=stat("应用等级原值",c.report[i]?.[1]??"—");
+ $("signals").innerHTML+=stat("qoelevel 原值",c.report[i]?.[1]??"—");
  draw();
 }
 
@@ -456,21 +470,15 @@ function draw(){
  const size=w<500?11:large?15:13;
  canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);
  ctx.font=size+'px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif';
- const bands=[$("labelTitle").textContent,...tracks.map(t=>t.name),probe?"QoE 报差":"QoE 对照"];
- bands.push("纯规则","应用等级 5");
+ const bands=[$("labelTitle").textContent,...tracks.map(t=>t.name),"纯规则","qoelevel 5"];
  const spacing=Math.max(28,Math.min(36,Math.floor(h/18)));
- const bottom=h-91-bands.length*spacing, bandY=j=>bottom+spacing*(1+j);
- const qoeY=h-50,qoeColor="#086d63";
+ const bottom=h-135-bands.length*spacing, bandY=j=>bottom+spacing*(1+j);
  ctx.save();ctx.font="600 "+ctx.font;ctx.textBaseline="middle";
- left=Math.ceil(Math.max(...bands.concat("当前 QoE").map(s=>ctx.measureText(s).width)))+(w<500?18:28);
+ left=Math.ceil(Math.max(...bands.concat(qoe.title,app.title).map(s=>ctx.measureText(s).width)))+28;
  width=w-left-12;
  bands.forEach((name,j)=>{
-  ctx.fillStyle=tracks[j-1]?.color??(j===tracks.length+1?qoeColor:"#344b64");ctx.fillText(name,3,bandY(j));
+  ctx.fillStyle=tracks[j-1]?.color??"#344b64";ctx.fillText(name,3,bandY(j));
  });
- {
-  line(3,qoeY-23,w,qoeY-23,"#e3ebf3");
-  ctx.fillStyle=qoeColor;ctx.fillText("当前 QoE",3,qoeY);
- }
  ctx.restore();
  const len=Math.min(zoom?60:n,n);
  lo=Math.max(0,Math.min(i-Math.floor(len/2),n-len));hi=lo+len;
@@ -496,9 +504,8 @@ function draw(){
  for(let k=lo;k<hi;k++){
   ctx.fillStyle=c.truth[k]===1?"#344b70":c.truth[k]<0?"#c3cbd6":"#eaf0f6";ctx.fillRect(x(k),bandY(0)-9,step+.35,18);
   tracks.forEach((t,j)=>band(k,j+1,t.rows[k]?.[1]));
-  band(k,tracks.length+1,c.slow[k]);
-  band(k,tracks.length+2,c.rules[k]);
-  band(k,tracks.length+3,c.level[k]);
+  band(k,tracks.length+1,c.rules[k]);
+  band(k,tracks.length+2,c.level[k]);
  }
  // Draw the selected curve last. Never connect samples across a gap.
  const curves=[...tracks.filter(t=>t!==active),active],col=2*horizon;
@@ -519,19 +526,25 @@ function draw(){
  if((strategy&&active.key==="modern_tcn")||($("source").value==="field_trial"&&!horizon)){
   for(let k=lo;k<hi;k++)if(rows[k]?.[5+horizon]!=null)line(x(k),y(rows[k][5+horizon]),x(k+1),y(rows[k][5+horizon]),"#c67819");
  }else line(left,y(cut),left+width,y(cut),"#c67819",[6,4]);
- {
-  ctx.fillStyle=qoeColor;
-  ctx.fillText("1",left-15,qoeY-6);ctx.fillText("0",left-15,qoeY+14);
+ function slowCurve(t,cy){
+  line(3,cy-22,w,cy-22,"#e3ebf3");
+  ctx.fillStyle=t.color;
+  ctx.save();ctx.font="600 "+ctx.font;ctx.textBaseline="middle";ctx.fillText(t.title,3,cy);ctx.restore();
+  ctx.fillText("1",left-15,cy-6);ctx.fillText("0",left-15,cy+14);
   ctx.beginPath();
-  let connected=false;
+  let connected=false,seen=false;
   for(let k=lo;k<hi;k++){
-   if(c.slow[k]==null){connected=false;continue}
-   const pos=qoeY+(c.slow[k]?-10:10);
+   const value=c[t.key][k];
+   if(value==null){connected=false;continue}
+   const pos=cy+(value?-10:10);
    if(connected)ctx.lineTo(x(k),pos);else ctx.moveTo(x(k),pos);
-   ctx.lineTo(x(k+1),pos);connected=true;
+   ctx.lineTo(x(k+1),pos);connected=seen=true;
   }
-  ctx.strokeStyle=qoeColor;ctx.lineWidth=2;ctx.stroke();
+  ctx.strokeStyle=t.color;ctx.lineWidth=2;ctx.stroke();
+  if(!seen){ctx.fillStyle="#61768b";ctx.fillText("暂无记录",left,cy+4)}
  }
+ slowCurve(qoe,h-94);
+ slowCurve(app,h-50);
  ctx.lineWidth=1;
  ctx.fillStyle="#915311";ctx.fillText(cut.toFixed(3),4,y(cut)+4);
  ctx.fillStyle="#126c99";
@@ -555,7 +568,7 @@ function tick(){
 $("play").onclick=()=>{if(playing)return pause();if(i===n-1)seek(0);playing=true;offset=i;origin=performance.now();$("play").textContent="Ⅱ　暂停";tick()};
 $("rate").onchange=()=>{offset=i;origin=performance.now()};
 $("case").onchange=()=>{pause();i=0;refresh()};
-$("nativeLink").onclick=()=>{$("case").value=example;$("case").onchange()};
+$("nativeLink").onclick=()=>{$("case").value=example;$("metric").value="app";$("case").onchange();seek(c.app_slow.indexOf(1))};
 $("source").onchange=()=>{pause();preferredSource=$("source").value;refresh()};
 $("assist").onchange=$("levelAssist").onchange=()=>{pause();refresh()};
 $("scrub").oninput=()=>seek(+$("scrub").value);
@@ -583,8 +596,8 @@ canvas.onpointermove=e=>{
  const k=at(e),h=$("hover");
  h.textContent=stamp(k)+"  ·  "+$("labelTitle").textContent+"  "+actual(k)+"\n"+(horizon?"第 3 秒":"当前秒")+"　风险分 / 阈值";
  for(const t of tracks)h.textContent+="\n"+t.name+"　"+scoreText(t,k,horizon);
- h.textContent+="\n"+reportText(k);
- h.textContent+="\n纯规则　"+ruleText(k)+"\n应用等级　"+(c.report[k]?.[1]??"无上报")+"\n"+active.name+" · "+$("timingTitle").textContent+"　"+duration(k);
+ h.textContent+="\n"+stageText(qoe,k)+"\n"+stageText(app,k);
+ h.textContent+="\n纯规则　"+ruleText(k)+"\nqoelevel　"+(c.report[k]?.[1]??"无上报")+"\n"+active.name+" · "+$("timingTitle").textContent+"　"+duration(k);
  h.style.display="block";h.style.left=Math.min(canvas.clientWidth-h.offsetWidth,Math.max(0,e.clientX-canvas.getBoundingClientRect().left+10))+"px";
 };
 canvas.onpointerleave=()=>$("hover").style.display="none";
@@ -603,7 +616,7 @@ if(requested.get("group")==="1")$("scopeSelect").value="group";
 let preferredSource=["cv","live","strategy","field_trial"].includes(requested.get("source"))?requested.get("source"):
  requested.get("assist")==="1"||requested.get("level")==="1"?"strategy":"field_trial";
 if(["hist_gbdt","catboost"].includes(requested.get("model")))focusKey=requested.get("model");
-if(["early","native","evidence"].includes(requested.get("metric")))$("metric").value=requested.get("metric");
+if(["early","native","app","evidence"].includes(requested.get("metric")))$("metric").value=requested.get("metric");
 const selected = data.findIndex(item=>item.name===requested.get("case"));
 if(selected>=0){
  $("case").value=String(selected);

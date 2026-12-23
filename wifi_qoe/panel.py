@@ -16,7 +16,7 @@ from .field_trial import trial_frame
 from .model import HERE, window_rows
 from .predict import Predictor, timed_score
 from .prepare import cache_name
-from .stream import FUSED, qoe_slow, seconds, wall
+from .stream import FUSED, SLOW_EVENTS, qoe_slow, seconds, wall
 
 MODES = ("hilog",)
 TITLES = {
@@ -178,6 +178,12 @@ def bundle(root, results, cases_file="cases.csv", holdout_file="holdout.csv"):
                     polls = {int(t): int(count) for t, count in zip(ts, f["polls"]) if lo <= t < hi}
                 if "lag" in f:
                     lag = {int(t): v.tolist() for t, v in zip(ts, f["lag"]) if lo <= t < hi and v[1]}
+                slow_events = {}
+                if "slow_events" in f:
+                    for t, stamps in zip(ts, f["slow_events"], strict=True):
+                        if lo <= t < hi and int(t) in lag:
+                            slow_events[int(t)-lo] = {key: int(ms) for key, ms in zip(SLOW_EVENTS, stamps, strict=True)
+                                                      if ms >= 0}
                 if "rules" in f:
                     rules = {int(t): int(v) for t, v in zip(ts, f["rules"]) if lo <= t < hi and v >= 0}
                 rule_hits = {}
@@ -232,6 +238,8 @@ def bundle(root, results, cases_file="cases.csv", holdout_file="holdout.csv"):
                                saved=[[*model.thresholds, model.config["window"]]],
                                cv=archived, strategy=strategy,
                                live=[fixed]))
+            if slow_events:
+                panels[-1]["slow_events"] = slow_events
     for panel in panels:
         panel["slow"] = slow_flags(panel)
     panels.sort(key=lambda c: (["holdout", "field", "cv", "proxy", "probe"].index(c["split"]),

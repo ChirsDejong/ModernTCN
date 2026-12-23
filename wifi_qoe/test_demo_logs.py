@@ -95,12 +95,14 @@ class DemoLogsTest(unittest.TestCase):
             f.write(b"11-19 20:02:01.824 AdaBoostPredict# Ada,index:2,NisPsSlow:1,NProba:663,rssi:-61,rtt:0\n")
             f.write(b"11-19 20:02:01.825 networkQoeChanged:level=4,channel=2\n")
             f.write(b"11-19 20:02:01.910 WifiProService: WIFIPRO_QOE_SLOW received\n")
+            f.write(b"11-19 20:02:01.940 WifiProStateMachine: wifi to wifi, app qoe slow\n")
         with patch.object(prepare, "WORK", self.raw.parent / "cache"), redirect_stdout(io.StringIO()):
             prepare.extract(self.raw)
             with np.load(prepare.cache_name(self.device, self.raw)) as f:
                 self.assertEqual(f["qoe"].tolist(), [[-1, -1, -1], [824, 1, 663]])
                 self.assertEqual(f["report"].tolist(), [[-1, -1], [825, 4]])
                 self.assertEqual(f["lag"].tolist(), [[-1, 0], [910, 1]])
+                self.assertEqual(f["slow_events"].tolist(), [[-1, -1], [910, 940]])
                 self.assertEqual(f["polls"].tolist(), [1, 1])
                 self.assertEqual(f["x"].shape, (2, len(prepare.FUSED)))
 

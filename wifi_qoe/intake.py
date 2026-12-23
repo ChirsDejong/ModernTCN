@@ -15,7 +15,7 @@ from .model import HERE
 from .panel import observations, slow_flags, strategy_replay
 from .predict import Predictor
 from .rules import packet_rules
-from .stream import EPOCH, observed_features, recordings, seconds, wall
+from .stream import EPOCH, SLOW_EVENTS, observed_features, recordings, seconds, wall
 
 
 MODELS = ("modern_tcn", "hist_gbdt", "catboost")
@@ -89,7 +89,7 @@ def capture_spans(source, year):
             span = []
         hits = [bool(flags[k]) for k in ("zero", "sustained", "fast_rx")]
         span.append((row, b.get("main_disconnect"), b.get("report"), b.get("lag"),
-                     len(b["polls"]), flags["combined"], hits))
+                     len(b["polls"]), flags["combined"], hits, b.get("slow_events")))
     if span:
         yield span
 
@@ -99,11 +99,11 @@ def replay(model, span, index, window, events, ignored):
     n = hi - lo
     rows, reports, resets, outages = [], {}, set(), []
     p = dict(name=f"capture_{index}", title=f"导入日志 · {wall(lo)}", start=wall(lo), split="capture",
-             truth=[-1]*n, states=[0]*n, events=[], rule_hits={}, outage_seconds=outages,
+             truth=[-1]*n, states=[0]*n, events=[], rule_hits={}, slow_events={}, outage_seconds=outages,
              saved=[[*model.thresholds.tolist(), model.config["window"]]])
     for key in ("info", "report", "lag", "polls", "rules", "field_trial"):
         p[key] = [None]*n
-    for row, reset, report, lag, polls, rule, hits in span:
+    for row, reset, report, lag, polls, rule, hits, slow_events in span:
         t, x, down = row
         rows.append(row)
         i = t - lo
@@ -114,6 +114,8 @@ def replay(model, span, index, window, events, ignored):
         p["states"][i] = 2 if down else 1
         p["info"][i] = observations(x) if x is not None else None
         p["report"][i], p["lag"][i], p["polls"][i], p["rules"][i] = report, lag, polls, rule
+        if slow_events:
+            p["slow_events"][i] = slow_events
         if rule:
             p["rule_hits"][i] = hits
         if window and window[0] <= t and t+1 <= window[1]:
@@ -141,7 +143,8 @@ def export_seconds(panels, path):
         writer = csv.writer(f)
         writer.writerow(["time", "truth", "state", "polls", "qoeLevel", "qoe_slow", "rx_Bps", "rx_pps",
                          "tx_pps", "rtt", "app_rtt", "rssi"] +
-                        [f"{m}_{v}" for m in MODELS for v in ("score", "threshold", "stalled", "reason")])
+                        [f"{m}_{v}" for m in MODELS for v in ("score", "threshold", "stalled", "reason")] +
+                        ["qoe_received_ms", "app_slow_ms"])
         for p in panels:
             lo = seconds(p["start"])
             for k, trial in enumerate(p["field_trial"]):
@@ -163,7 +166,8 @@ def export_seconds(panels, path):
                     if truth >= 0:
                         outcome = ("tp" if bad else "fn") if truth else ("fp" if bad else "tn")
                         count[outcome] += 1
-                writer.writerow(row)
+                stamps = p["slow_events"].get(k, {})
+                writer.writerow(row + [stamps.get(key) for key in SLOW_EVENTS])
             for a, b, _ in p["events"]:
                 event = p["field_trial"][floor(a):ceil(b)]
                 for name, count in totals.items():

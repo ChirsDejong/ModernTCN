@@ -198,6 +198,22 @@ class LiveTest(unittest.TestCase):
         self.assertIsNone(rows[0]["infer_ms"])
         self.assertNotIn("report", rows[0])
 
+    def test_service_and_app_events_keep_their_own_second_and_first_timestamp(self):
+        service = "WifiProService: WIFIPRO_QOE_SLOW received"
+        message = "WifiProStateMachine: WifiHasNetState-msgCode=13 is received."
+        handled = "WifiProStateMachine: wifi to wifi, app qoe slow"
+        lines = [line(0, service).replace(b".250", b".999"),
+                 line(1, handled), line(1, message).replace(b".250", b".000"),
+                 line(2, service), line(2, handled).replace(b".250", b".460"),
+                 line(3, "networkQoeChanged:level=5,channel=2"),
+                 line(3, "AdaBoostPredict# Ada_app,index:2,NisPsSlow:1,rssi:-65,rtt:0"),
+                 line(4, handled + ", try scan"), main_poll(4, 100, 1)]
+        rows = []
+        live_stream.phone_frames(filter(relevant, lines), 2026, self.model, threading.Event(), rows.append, Mock())
+        self.assertEqual([r.get("slow_events") for r in rows],
+                         [{"QOE_SLOW": 999}, {"APP_SLOW": 0}, {"QOE_SLOW": 250, "APP_SLOW": 460}, None, None])
+        self.assertEqual([r["qoe_slow"] for r in rows], ["1", "1", "1", "0", "NA"])
+
     def test_native_qoe_is_same_second_only_and_never_changes_scores(self):
         def decision(t, slow, score, ms):
             message = f"QOE: AdaBoostPredict# Ada,index:2,NisPsSlow:{slow},NProba:{score},rssi:-65,rtt:0"
@@ -270,6 +286,7 @@ class LiveTest(unittest.TestCase):
         self.assertEqual(rows[0]["time"], "2026-11-19 19:59:56")
         self.assertEqual(rows[0]["qoe"], (883, 1, 623))
         self.assertEqual(rows[0]["report"], (884, 5))
+        self.assertEqual(rows[0]["slow_events"], {"APP_SLOW": 895})
 
     def test_hotspot_loses_upstream_while_wifi_stays_connected(self):
         session = live.Session("usb", self.model, HERE)
